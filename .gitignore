@@ -1,0 +1,18 @@
+site/
+__pycache__/
+*.pyc
+.venv/
+
+# Raw evidence and extracted firmware NEVER belong in this repo (see docs/legal.md):
+*.img
+*.bin
+*.i64
+*.dll
+*.exe
+*.vbf
+*.pat
+*.psr
+inventory/
+capture*/
+DSK0*
+nor-*

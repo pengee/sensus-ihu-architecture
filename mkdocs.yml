@@ -1,0 +1,58 @@
+site_name: Volvo Sensus IHU Architecture
+site_description: Static-analysis reference for the Volvo Sensus IHU (SPA 3.x, Windows CE 7 on Renesas R-Car) — systems, data flows, and available interfaces.
+site_url: https://pengee.github.io/sensus-ihu-architecture/
+repo_url: https://github.com/pengee/sensus-ihu-architecture
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - search.suggest
+  palette:
+    - scheme: default
+      primary: blue grey
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Legal & Ethics: legal.md
+  - Contributing: contributing.md
+  - Hardware & Storage: hardware-storage.md
+  - Boot & OS: boot-os.md
+  - IPC & Buses: ipc-buses.md
+  - Vehicle Data Plane: vehicle-data.md
+  - App Platform & HMI: app-platform.md
+  - Connectivity: connectivity.md
+  - Media & Graphics: media-graphics.md
+  - Diagnostics & Updates: diagnostics-updates.md
+  - Security: security.md
+  - Methodology & Tooling: methodology.md
+  - Open Questions: open-questions.md
+  - Sources & Credits: sources.md
+  - Modules:
+      - Module Index: modules/index.md
+      - OS File Index: modules/files-index.md
+      - Dossier Template: modules/TEMPLATE.md

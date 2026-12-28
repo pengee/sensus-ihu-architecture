@@ -1,0 +1,51 @@
+# Boot & OS
+
+Evidence base: IHU 3.2 dump (banks A/B) + OpenIHU boot-chain notes.
+
+## Boot chain
+
+```mermaid
+flowchart TD
+    A[AppLoader.exe] -->|mounts \\SD, \\SD2| B[Startup.exe 'SYMBIO']
+    B -->|group table, event-gated| C[g1 HMIManager]
+    B --> D[g2 VehicleFunction]
+    B --> E[g3 TOM/AMM · g4 Navi/BT/RSM · g5 Player/Radio · …]
+    B --> F[g11 QtArbiter — runs Qt tile apps]
+    B --> G[g19 WatchDog]
+```
+[community: OpenIHU `system-notes.md`]
+
+HMIManager, VehicleFunction and Navi are in the OS image itself; the rest of the app set lives on the eMMC app partitions (`\SD2\APL\*.exe`) [community].
+
+## OS images in the eMMC tail (A/B banks)
+
+The unpartitioned tail holds Volvo frame-table containers (4 MiB slots, LZ4): **SWDL / SWDL2** (recovery kernels, NAND items 0x09 / 0x0c) and **RAMIMAGE / RAMIMAGE2** (main WEC7 OS, OTA banks 0x39/0x3f), with the active bank selected via the NOR boot selector [analysis: `manifest.json`, `extract.log`; community: ihu-emmc-dump README].
+
+| Bank | Modules | Files | Role |
+|---|---:|---:|---|
+| RAMIMAGE / RAMIMAGE2 | 407 | 150 | main CE7 OS (OTA A/B) — identical name sets [analysis: bank diff] |
+| SWDL / SWDL2 | 307 | 136 | recovery kernel (identical name sets) |
+| Δ | 103 modules exist only in RAMIMAGE | | media/connectivity pieces absent from recovery |
+
+Extraction: `extract-regions.py` (community toolchain, see [Methodology](methodology.md)) — 0 failures across all banks on the primary image.
+
+### SWDL frame protocol — [community/analysis: SensusProbe `analysis_swdl_frames_20261226.md`] {#swdl-frames}
+
+Slot size `0x400000`; per-frame 12-byte header `{sum32, decoded size, frame size}`; payload raw LZ4 with checksum. **Open:** who writes SWDL frames on the device (OTA path candidate; UDS/CAN hypothesis listed, unproven).
+
+## Registry hives — dead end without the OEM key
+
+`boot.hv`, `default.hv`, `user.hv` in the ROM file section are **MIKE-encrypted** WEC7 hives (`MIKE` magic at offset 8). `HKLM\Drivers\BuiltIn` enumeration via hives is not possible without the OEM MIKE key; driver registration knowledge must come from module study instead [analysis: moonlight-ihu-feasibility §8 item 10]. This is why driver-load facts on this wiki carry `[field]` tags where they exist.
+
+## OS profile & quirks (3.2)
+
+- Windows CE 7 **build 2824**; debug Qt DLLs present in `\HDD3\Qt\Essential` [field: SensusProbe `platform_notes.md`]
+- coredll has no `SetEvent`/`ResetEvent` exports — use `EventModify(h, 3)` / `EventModify(h, 2)` [community: OpenIHU `system-notes.md`]
+- Watchdog resets the unit on certain audio-video paths (observed in field) [field: SensusProbe]
+- Display: 768×1024 portrait center stack; Qt apps get EGL/GLES surfaces [community: OpenIHU]
+
+## Open questions
+
+1. SWDL frame writer identity (OTA gateway? `OTAManager`?).
+2. Recovery flow: how SWDL banks are entered from the boot selector.
+3. Any MIKE key derivation attempts beyond "magic at offset 8" — none recorded; treat as closed unless new material appears.
