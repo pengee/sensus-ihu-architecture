@@ -4,9 +4,10 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Vehicle data (W3)
 
-1. **Live fuel level location** — *sharpened 2026-12-28 (W3):* APS provably has **no** fuel-level field (no setter exists); the gauge value travels the event path only. Test = the two-part runtime procedure (region dump + `NSubCpuEvent` EventID logger) → [runtime procedure](vehicle-data.md#runtime-test-procedure-pending-car-trip). *(runtime — one trip)*
+1. **RESOLVED 2026-12-29:** live fuel level does not exist on the IHU — no APS field (setter census) and `AE99 FuelLevelIndication` is a flag, "NOT a level", per the community message table ([§5](vehicle-data.md#community-message-table)). Proxy: `B38E DistanceToEmpty` (range).
 2. **PARTIAL 2026-12-28 (W3):** APS layouts — 1,118/2,429 accessor offsets recovered statically → generated [APS field layout](modules/aps-layout.md). **Remaining:** the 1,311 computed-index/multi-field accessors (profile arrays, strings) — recover by region dump correlation (same runtime trip).
-3. VF→IPI numeric signal ID catalog; iccom message encoding (shared with W2). *W3 note: the M-CPU-side handle is `NSubCpuEvent` EventIDs ([NDeviceLib](modules/NDeviceLib.md)) — a logger app captures the space; static half = VF dispatch table (IDA pass owed).*
+3. Message-ID catalog — **largely resolved 2026-12-29 by community:** [ihu32-messages.csv](vehicle-data.md#community-message-table) (224 IDs + layouts, 88 live-observed) cross-verified against `VehicleFunction.exe` (161/208 verbatim; misses all other-receiver rows). **Remaining:** confirm IDs == `NSubCpuEvent` EventIDs 1:1 (runtime logger, one trip); decode the table's unnamed IDs; SH-side (VCPU→SH) encoding still open (6d follow-ons).
+3b. VIN delivery path: `VehicleIdentificationNumber` VF handler has no message-table row, yet VF writes `SetVINCurrent` — which message/boot exchange carries VIN? IDA pass on the handler + watch unnamed IDs at first boot.
 4. Odometer/distance travel: any app-facing surface?
 5. Can RPM really be found in an ICCom raw buffer? *(bench experiment via PhysicalMemory mapping — fragile, documentation only)*
 

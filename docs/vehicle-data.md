@@ -77,9 +77,37 @@ The Qt API has **no fuel level / odometer / RPM getters** [analysis] — the sup
 
 **No address filtering, no credentials, no per-process restriction on any path.** Established users: `GraphicsLib.dll` (maps the "HMIManager UGM"/"Navi UGM" physical graphics buffers), `DTDVideoRenderer.dll`, `NStandardLib::NExtendedMemory` (via sibling `PhysicalMemory2.dll`) [analysis: string + import evidence].
 
-Search evidence for RPM [analysis, 2026-12-28]: no `RPM`/`EngineSpeed`/`tachometer` signal string in any of the 407 ROM modules, the VF catalog, the APS API, or the Qt API; the single literal `RPM` hit (`shm.dll`) is the audio file `REC_RPMIC_OUT.pcm` — false positive. **Conclusion (revised 2026-12-29 — see Retractions):** RPM *does* reach the head unit — but only as far as the **SH core**, on the VCPU→SH link, and never into M-CPU software. Community measurement [community]: the VCPU sends RPM to the SH core inside a **35-byte message, bytes 5–6 little-endian, ÷2**; 912 samples matched OBD-II typically within ±2 RPM. Our static side corroborates the pathway: the SH-4 firmware banks were located in the eMMC tail (`0x166000000`/`0x167000000` — [hardware & storage](hardware-storage.md)), and the VCPU feeds the core (UART/CPUCOM mailbox `CPM1:`, [cpucom](modules/cpucom.md)). The original "not in the unit at all" reading applied to the **M-CPU API surface**, which stands: no RPM getter exists in VF/APS/QIVI. Anyone reporting RPM via `PhysicalMemory.dll` was reading the SH-side message flow or SH work buffers out of RAM — now a *specific, reproducible target* (decode the 35-byte VCPU messages in the SH banks), though still fragile per firmware.
+Search evidence for RPM [analysis, 2026-12-28]: no `RPM`/`EngineSpeed`/`tachometer` signal string in any of the 407 ROM modules, the VF catalog, the APS API, or the Qt API; the single literal `RPM` hit (`shm.dll`) is the audio file `REC_RPMIC_OUT.pcm` — false positive. **Conclusion (revised 2026-12-29 — see Retractions):** RPM *does* reach the head unit — but only as far as the **SH core**, on the VCPU→SH link, and never into M-CPU software. Community measurement [community]: the VCPU sends RPM to the SH core inside a **35-byte message, bytes 5–6 little-endian, ÷2**; 912 samples matched OBD-II typically within ±2 RPM. Our static side corroborates the pathway: the SH-4 firmware banks were located in the eMMC tail (`0x166000000`/`0x167000000` — [hardware & storage](hardware-storage.md)), and the VCPU feeds the core (UART/CPUCOM mailbox `CPM1:`, [cpucom](modules/cpucom.md)). The original "not in the unit at all" reading applied to the **M-CPU API surface**, which stands: no RPM getter exists in VF/APS/QIVI. Anyone reporting RPM via `PhysicalMemory.dll` was reading the SH-side message flow or SH work buffers out of RAM — now a *specific, reproducible target* (decode the 35-byte VCPU messages in the SH banks), though still fragile per firmware. Added corroboration 2026-12-29: the community's live-observed message table — 224 IDs incl. 88 watched arriving on a real car — contains **no RPM-shaped message for any M-CPU process** ([community message table](#community-message-table)).
 
 Related: [Security](security.md#process-level-access), and the module dossier will land in W3.
+
+## 5. The message table (community) — cross-verified {#community-message-table}
+
+**Source: [Enzo-Amorim/sensus-apps — `docs/ihu32-messages.csv`](https://github.com/Enzo-Amorim/sensus-apps/blob/main/docs/ihu32-messages.csv)** (MIT, Dec 2026): **224 messages** with 4-hex-digit IDs, byte layouts, value semantics, receiver process, and per-row provenance — "read in code" vs **88 rows observed live in the author's car**. This is the message plane W3 predicted: numeric IDs dispatched to M-CPU processes — the consumer-facing face of the `NSubCpuEvent` EventID space ([NDeviceLib](modules/NDeviceLib.md)).
+
+**Cross-verification against our dump (2026-12-29) [analysis]:** 161 of 208 named rows appear **verbatim as strings in `VehicleFunction.exe`**; every one of the 47 non-matches is a row the table itself assigns to *another* receiver (Navi's 12xx sensor block, camera/PAS 53xx/54xx, QtArbiter tiles…) — each receiver dispatches under its own class names, exactly as our import graph says. 121 of our 141 `VF*Handler` classes have a table row; the uncovered set is internal `*Timer` state machines (not messages) plus `VehicleIdentificationNumber`. **Verdict: high confidence; treat as the reference decode table.**
+
+**Confirms (hardening earlier findings):**
+
+- **Fuel level — CLOSED.** `AE99 FuelLevelIndication` is a **flag (0/1), "NOT a level"** — no fuel-percentage message exists anywhere. The gauge % stays cluster-side; the best IHU-visible proxy is `B38E DistanceToEmpty` (range, → QtArbiter+Navi). Consistent with the APS finding: no fuel-level setter, because no fuel-level *data* arrives.
+- **RPM — third corroboration:** zero RPM rows across the catalog *including the 88 live-watched* — nothing RPM-shaped dispatches to any M-CPU process ([verdict](#rpm-claim)).
+
+**New reach the table opens (beyond our VF-centric view)** [community: sensus-apps]:
+
+| Signal | ID · encoding | Receiver |
+|---|---|---|
+| Wheel pulses / yaw gyro / **steering angle** (multi-sample blocks) | `1204` / `120A` / `120E` | **Navi** — raw dynamics on the M-CPU! |
+| Odometer | `AD94 TotalDistance` 3 B LE, km | DLNA process |
+| Speed | `A985` BE raw×391/100000 m/s; `B389` 0.1 km/h + unit byte (screen-lock) | VF,HMI / HMI,Navi |
+| Engine oil **level** | `AF8B` raw ÷ 2, cap 120, % | VF |
+| Tire pressure per wheel | `AE86–89` ×2.5 kPa + state byte | QtArbiter+VF |
+| Car clock (settable semantics) | `A288` y/m/d/h/min/s + flag | QtArbiter+VF |
+| Doors locked | `AD93` state + cause byte | VF |
+| Windows / sunroof / air quality | `A395` (byte per window) / `A396` / `A397` (7 B packed) | QtArbiter |
+
+Several IDs are deliberately left unnamed by the author — the table is honest about its unknowns, and bands `96xx/C4xx/D8xx/DBxx` hold remaining mysteries.
+
+**For homebrew:** the runtime EventID logger ([procedure below](#runtime-test-procedure-pending-car-trip)) now has a decoder ring — subscribe (no ACL), log `(id, bytes)`, diff against the table; the 88 live-verified rows are the safest first targets. Open sub-question: confirm the IDs match `NSubCpuEvent` EventIDs 1:1 on the NEvent side (runtime).
 
 ## Runtime test procedure (pending car trip) {#runtime-test-procedure-pending-car-trip}
 
@@ -95,7 +123,7 @@ Two parts, one native test app (same delivery lane as SensusProbe — a WEC7 `.e
 
 1. Link `NDeviceLib.dll`; register an `NSubCpuEventCallback`, log `EventID` + packed payload + timestamp (also capture `NSubCpuHandlerProxy::UnKnown EventID` output).
 2. **Refuel with ignition on** (or watch the gauge drop across the trip): the fuel-level changes must appear as some EventID's payload — byte-compare pre/post-refuel payloads to pin it (expect 0–100 % or 0.5 %/L steps like the community RPM encoding).
-3. Same session: watch for RPM-ish counters in payloads as a free cross-check of the SH-side 35-byte message path ([the RPM claim](#rpm-claim)).
+3. Diff captured `(id, payload)` against the [community message table](#community-message-table) — confirm IDs map 1:1; log anything unnamed as a new discovery.
 
 Output feeds: layout page corrections, EventID↔signal table (OQ3), fuel-level answer (OQ1). *(runtime — one trip; pair with the SensusProbe RF glance-check and PadLink VBF test, same outing.)*
 
@@ -105,16 +133,17 @@ Output feeds: layout page corrections, EventID↔signal table (OQ3), fuel-level 
 |---|---|---|
 | Qt (store apps) | VIN, config, tire pressure, doors, power mode, ADAS state, GNSS, route | none — official API |
 | APS shared memory (native) | config block incl. fuel *type*/tank volume (offsets: [layout](modules/aps-layout.md)), consumption/tire/VIN mirrors, units | knows region name; no ACL — read-only etiquette; 46 % of fields mapped statically, rest via trip dump |
-| IPI bus events | whatever events you subscribe to (e.g. low fuel) | process not whitelisted for FDB only; IPI/NEvent lanes ungated [analysis] |
+| IPI bus events | 224 known message IDs with byte layouts — speed, tire pressures, oil level, clock, doors, windows, range; **no fuel level, no RPM** ([table](#community-message-table)) | subscribe via NEvent, no ACL; community decode table covers most IDs [analysis + community] |
 | `PhysicalMemory.dll` | everything in RAM, incl. mailboxes | nothing — deliberately not recommended |
 
 ## Open questions (feeds backlog)
 
-1. Live fuel level: **not in APS** (proven 2026-12-28) — capture as `NSubCpuEvent` per [the procedure](#runtime-test-procedure-pending-car-trip).
+1. **RESOLVED 2026-12-29:** live fuel level does **not** exist on the IHU — APS has no field (setter census) and `AE99 FuelLevelIndication` is a flag, "NOT a level" ([community table](#community-message-table)). Use `B38E DistanceToEmpty` (range) as the proxy.
 2. APS layouts: [generated](modules/aps-layout.md) for 1,118 accessors; remaining 1,311 via trip-dump correlation.
-3. VF→IPI numeric signal ID mapping; iccom message catalog — static handle now exists: `NSubCpuEvent` EventIDs + VF dispatch table (IDA pass) + logger app ([NDeviceLib](modules/NDeviceLib.md)).
-4. Is odometer/distance-travelled exposed anywhere app-facing? (`DistanceTravelled` handler exists upstream.)
-5. Tire pressure values in APS: live or last-calibrated? (runtime check.)
+3. Message-ID catalog: **community-published + statically cross-verified** ([table](#community-message-table)); remaining: confirm IDs == `NSubCpuEvent` EventIDs 1:1 (runtime logger), decode the table's unnamed IDs.
+4. Odometer: `AD94 TotalDistance` **exists** (3 B LE km) — but its receiver is the DLNA process; is there an app-facing mirror? (runtime check alongside APS dump.)
+5. Tire pressure values in APS: live or last-calibrated? (runtime check; `AE86–89` shows live values do arrive at QtArbiter+VF.)
+6. **VIN delivery path:** the `VehicleIdentificationNumber` VF handler has **no message-table row**, yet VF writes `SetVINCurrent` to APS — VIN likely rides a config/user-data message among the table's unnamed IDs (or an early-boot exchange). Worth an IDA pass on the handler.
 
 ## Retractions (the record demands these)
 

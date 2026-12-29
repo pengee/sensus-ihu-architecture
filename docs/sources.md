@@ -18,6 +18,7 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 | [Sasdallas Sensus SDK](https://github.com/sasdallas/Sensus) | sasdallas | CMake WinCE7 SDK + Qt headers + `.def` files (incl. `IVIExtension`, `QtVictoriaIF`) |
 | [sensus-ihu](https://github.com/pengee/sensus-ihu) | pengee | GraphicsLib screen capture, touch console, firewall manager utilities |
 | [Moonlight Overdrive](https://github.com/pengee/Moonlight-Overdrive) | pengee | network/firewall field measurements (PoC-0 UDP/TCP), WLAN.exe SH-core findings |
+| [sensus-apps](https://github.com/Enzo-Amorim/sensus-apps) | Enzo-Amorim | **IHU 3.2 message table** (`docs/ihu32-messages.csv` — 224 IDs, byte layouts, live-car-verified rows), MIT — the decode reference for the vehicle-data plane ([cross-check](vehicle-data.md#community-message-table)) |
 | [SensusProbe… this wiki's dump](https://pengee.github.io/sensus-ihu-architecture/) | pengee | QZ full capture + 2026-12 analysis session |
 
 ## Method credits
