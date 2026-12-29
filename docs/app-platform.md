@@ -38,7 +38,7 @@ See [Vehicle Data Plane](vehicle-data.md) §2–3: Qt apps use QIVI/QVICIF; nati
 
 ## Breaking the APL partition open (2026-12-29)
 
-`\SD2\APL` (FAT p3) has never been enumerated statically until a cycle-safe FAT walk (2026-12-29) recovered the first binary from it: **`DIMManager.exe`** — the cluster content host ([dossier](modules/DIMManager.md)) — plus Navi's cluster/HUD `.symb` theme files. The partition also carries the Qt runtime (`Qt/`, `qml/`, `plugins/`) referenced by store apps. Extending this to a full APL import-graph pass closes OQ9b.
+`\SD2\APL` (FAT p3) has never been enumerated statically — until a cycle-safe FAT walk (2026-12-29) recovered **the entire OEM app suite**: 34 executables + full Qt 5 runtime, 352 MiB, all carvable. See the inventory: **[APL App Suite](apl-partition.md)** (`QtArbiter.exe`, `Diag.exe`, `AndroidAuto.exe`, `WLAN.exe`, `DIMManager.exe` [dossier](modules/DIMManager.md) already carved). Remaining for W4: import-graph pass over the carved set + `ManifestFile.ini` hunt.
 
 ## Open questions
 

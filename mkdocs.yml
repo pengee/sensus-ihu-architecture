@@ -45,6 +45,7 @@ nav:
   - IPC & Buses: ipc-buses.md
   - Vehicle Data Plane: vehicle-data.md
   - App Platform & HMI: app-platform.md
+  - APL App Suite: apl-partition.md
   - Connectivity: connectivity.md
   - Media & Graphics: media-graphics.md
   - Diagnostics & Updates: diagnostics-updates.md
