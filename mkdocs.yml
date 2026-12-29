@@ -70,5 +70,6 @@ nav:
       - "Dossiers: AppSettingLib": modules/AppSettingLib.md
       - "Dossiers: VehicleFunction": modules/VehicleFunction.md
       - "Dossiers: PhysicalMemory": modules/PhysicalMemory.md
+      - "Dossiers: DIMManager": modules/DIMManager.md
       - APS Field Layout: modules/aps-layout.md
       - Dossier Template: modules/TEMPLATE.md

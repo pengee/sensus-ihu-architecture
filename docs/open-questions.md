@@ -37,6 +37,13 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 14. Dump `UI_WLAN_SECURE` + remaining NOR areas via key walk.
 15. GPU identity per generation (SGX vs Rogue across 3.0/3.2).
 
+## Cluster / DIM (opened 2026-12-29, deep-dive W4)
+
+32. DIM zone channel: can a non-Volvo process post `ITEM_UPDATE`/notification items (FDB queues + IPI DIM are ACL-free at transport — does anything authenticate above it?) *(runtime experiment)* → [DIMManager](modules/DIMManager.md)
+33. FullAppScreen video transport (how AA content reaches the APIX2 serializer) — capture with `EnableAPIX2Log` → [media & graphics](media-graphics.md#cluster-display-link-apix2-added-2026-12-29)
+34. DIM ECU side: gauge-layout customization storage + DIM firmware reachability (the DIM sends diag commands itself — `IPI_DiagReplyDiagCommandFromDIMEvent`; UDS path?) — W7 cross-tie.
+35. `DIMManager.exe` deep pass (W4): `WS2` usage, zone wire format from `.csc` templates, keepalive/session state machine.
+
 ## App platform (W4)
 
 16. QtArbiter package validation rules (signature? path checks?).

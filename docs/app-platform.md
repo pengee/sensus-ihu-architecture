@@ -36,8 +36,14 @@ VBF container: block framing + CRC16-CCITT/CRC-32 [community: OpenIHU `deploymen
 
 See [Vehicle Data Plane](vehicle-data.md) §2–3: Qt apps use QIVI/QVICIF; native apps can read `APS_SharedMem*` regions. HMI-registered screens are closed to new process names — tiles or own-window are the lanes.
 
+## Breaking the APL partition open (2026-12-29)
+
+`\SD2\APL` (FAT p3) has never been enumerated statically until a cycle-safe FAT walk (2026-12-29) recovered the first binary from it: **`DIMManager.exe`** — the cluster content host ([dossier](modules/DIMManager.md)) — plus Navi's cluster/HUD `.symb` theme files. The partition also carries the Qt runtime (`Qt/`, `qml/`, `plugins/`) referenced by store apps. Extending this to a full APL import-graph pass closes OQ9b.
+
 ## Open questions
 
 1. QtArbiter package validation rules (signature? path sanity?) — W4.
 2. IVIExtension widget-state handshake details beyond qt-apps.md — W4.
 3. Store (`SPAppstore`) dispatch internals on-unit — W4.
+4. APL full inventory + import graph (walk works now — DIMManager proof) — W4.
+5. DIM zone channel: do FDB/IPI DIM update queues authenticate senders, or only filter FDB *server registrations*? (cluster-content experiment — [DIMManager](modules/DIMManager.md)) — runtime.

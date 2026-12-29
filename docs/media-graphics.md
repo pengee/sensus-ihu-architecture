@@ -13,6 +13,10 @@ Evidence base: IHU 3.2 dump study. **Status: stub — wave W6.**
 
 `DTDVideoRenderer.dll` (the DT-mode video sink) also maps physical memory via the same pattern for frame delivery; decode filters present: H264, MPEG-2/4, VC-1, DivX(+PULL), AVI/MKV/MP4/MPG/ASF splitters [analysis: module index buckets].
 
+## Cluster display link (APIX2) — added 2026-12-29
+
+The driver display (DIM) is **not** driven by its own SoC graphics from the vehicle side: the IHU composes cluster content zones and streams them over an **APIX2 serial display link** through an **INAP375T** serializer/deserializer — kernel status via `IOControl(SYS_GET_INAP375T_STAT)` (`NEventWatcher` diag surface), app-side link parameters in APS (`APIXTimeoutIHU`, `APIXRetryIHU`, keepalive timer/frequency, `EnableAPIX2Log`). Zone composition = `DIMManager.exe` (GLES + offscreen surfaces through `GraphicsLib`) — see [DIMManager dossier](modules/DIMManager.md). No display/APIX driver appears in the `Drivers` registry, so serializer setup lives in OAL/early boot (open). Base gauge rendering (speed/RPM/fuel) is DIM-ECU-local — the IHU only fills content zones [analysis: DIMManager has zero gauge strings/subscriptions].
+
 ## Audio
 
 - CSR Bluetooth chips (`FW_PATCH_CSR8311A08/A12.psr`, `DSP_PATCH_CSR8311A08.pat` in ROM files) → BT audio path on CSR silicon [analysis].
@@ -26,3 +30,5 @@ Evidence base: IHU 3.2 dump study. **Status: stub — wave W6.**
 2. Whether third parties can allocate UGM buffers or only map known ones.
 3. Audio pipeline from tuner/CD to amps (bus routing unknown).
 4. Camera/rear-view path (`CamEvRecv.exe` present) — W6.
+5. APIX2 frame format & FullAppScreen video transport (GLES→serializer path; trigger `EnableAPIX2Log` on a test build to capture wire traffic).
+6. OAL-side serializer setup for INAP375T (no `Drivers` registry entry exists).
