@@ -19,6 +19,10 @@ MBR layout of the captured unit [analysis: `extract.log`, `manifest.json`]:
 | p3 | 3,145,728 | 640 MiB | FAT32. Holds `\APL` application binaries — `QtVictoriaIF.dll`, `IVIExtension.dll` were carved from here [analysis] |
 | p4 | 4,456,448 | ~3.0 GiB | FAT32. Includes `phonetizer`, `Trash` |
 | **OS tail** | 10,747,904 | ~1.3 GiB | **Unpartitioned.** Volvo frame-table containers: SWDL, SWDL2, RAMIMAGE, RAMIMAGE2 — see [Boot & OS](boot-os.md) |
+| **SH-core banks** | byte offset `0x166000000` / `0x167000000` | 16 MiB slots | **SH-4 firmware ×2 (A/B builds)** — verified 2026-12-29: LE-mode SH-4 image at base `0x80080000` (header LE pointers to `0x80082000`, entry `0x8008010c`, banner `RT_001` + `Dec 21 2018 13:51:46`; clean capstone decode at `0x80083370` incl. delay-slot branches); ~560 KiB real content each. This is the blob `cpucom.dll` requires as **`SH.bin`** [analysis; corroborated independently by community — same offsets on another car]. Runs ANC noise-cancelling + warning sounds, matching shm.dll's SH4A/audio-register monitoring (W2) |
+| **FGHD container** | `0x168000000`+ | ~18 MiB (+ 7 MiB cluster further out) | Magic `FGHD`, embedded serial-like string `0558191113:`; 16-bit table data at `0x169000000`; contents not yet surveyed → [open questions](open-questions.md) |
+
+Device end: `0x19A000000` (6560 MiB). Beyond the SH banks the tail is mostly zero except the FGHD regions — a province outside the MBR **and** outside the four CE banks; the W0 region inventory stops at RAMIMAGE2 (~`0x164000000`), so these offsets were previously unmapped.
 
 The `p1 = \SD, \SD2 = ?` mount mapping is **open** (AppLoader mounts `\SD`/`\SD2` [community: OpenIHU `system-notes.md`]).
 

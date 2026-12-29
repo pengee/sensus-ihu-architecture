@@ -16,7 +16,7 @@ Stream-driver surface `CPM_Init / CPM_Open / CPM_Close / CPM_Deinit / CPM_IOCont
 
 - Imports `CEDDK.dll` (cache maintenance — non-cached/uncached handling of shared buffers).
 - Uses `MemoryMappingEx` / `MmMapIoSpace` (maps the SICR + shared SRAM), OALR-sourced SYSINTR IST; helpers `cpucom_lib_PWriteSharedMem / PReadSharedMem / Sicr_int / Pintr` — the SICR is the SH↔R-Car interrupt register. [analysis: symbol strings]
-- Init error string **`SH.bin is not loaded. Register value [%#08x]`** → the SH-core firmware blob `SH.bin` must be resident before `CPM_Init`; **no `SH.bin` in the RAMIMAGE files section** — it comes from elsewhere (boot stage / another region — [open question](../open-questions.md), prime lead for SH-core code).
+- Init error string **`SH.bin is not loaded. Register value [%#08x]`** → the SH-core firmware blob `SH.bin` must be resident before `CPM_Init`. **UPDATE 2026-12-29: found — the SH-4 firmware is in the eMMC dump after all**: two A/B image banks at byte offsets `0x166000000`/`0x167000000` (SH-4 **little-endian**, base `0x80080000`, `RT_001 · Dec 21 2018` banner; verified by capstone decode + LE header pointer table; community reports identical offsets on their car). Outside the MBR and outside the four CE banks; the boot loader stages one into the SH core (exact loader untraced). Residual: image header format spec + loader path (backlog).
 
 ## MIKE note (doctrine update)
 

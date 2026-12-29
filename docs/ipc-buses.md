@@ -43,7 +43,7 @@ The R-Car's multicore framework (**RTDS**, Renesas) bridges M-CPU ↔ SH core th
 - **Memory** — `SharedMem.dll`: `rtds_memory_drv_app_init(size, physaddr)` (4 KiB-aligned) → `IOCTL_CPUCOM_MEMALLOC` (code 5); plus VA↔phys translation helpers for handing addresses to the SH core.
 - `shm.dll` composes both: registry-driven config (`HKLM\<path>` → `Key` → subkey with `Prefix=SHM`; tuning incl. **`RecAreaPhysAddr`** recording-ring base), a monitor thread, and fatal-error hooks. [analysis: shm dossier]
 
-The SH core is where CAN is decoded and the radio stack lives (see [Hardware & Storage](hardware-storage.md), [Connectivity](connectivity.md)); from the M-CPU's view it is *only* these ICCom/mailbox interfaces. Message-ID space is SH-core-side → open.
+The vehicle-side chain is **CAN → VCPU (decoder) → SH core → ICCom → M-CPU**: the VCPU decodes CAN and feeds the SH core over serial (shm.dll carries `[UART][VCPU]`-tagged error ledgers [analysis]); the SH core (SH-4, firmware in the eMMC tail — [hardware & storage](hardware-storage.md)) relays pre-decoded scalars, with UDS tunneled as events. The radio stack also lives SH-side (see [Connectivity](connectivity.md)). From the M-CPU's view the whole vehicle is *only* these ICCom/mailbox interfaces. Message-ID space is VCPU/SH-side → open (community has partial empirical tables, e.g. RPM in a 35-byte message — [vehicle data](vehicle-data.md#rpm-claim)).
 
 ## L2 — `NProcSharedMemory`: named mappings, no ACL
 

@@ -21,7 +21,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Registry & drivers (new from W2 — doctrine changed)
 
-6d. **`SH.bin` provenance** — `cpucom.dll` refuses init without it; absent from ROM files → carve eMMC/NOR candidates; this blob is the SH-core firmware (would answer half of the message-ID question). *(analysis-side, high value)*
+6d. **RESOLVED 2026-12-29:** `SH.bin` = the **SH-4 firmware image banks in the eMMC tail** at byte offsets `0x166000000`/`0x167000000` (LE-mode SH-4, base `0x80080000`, `RT_001 · Dec 21 2018 13:51:46`, entry `0x8008010c`; ~560 KiB content each; verified by capstone decode + header LE pointer table; community reports identical offsets on a second car). See [hardware & storage](hardware-storage.md). **Follow-ons:** (a) image header/container format spec + which stage loads which bank; (b) full SH-4 RE — VCPU→SH **35-byte message table** incl. RPM at bytes 5–6 LE ÷2 (community-measured vs OBD ±2 RPM, 912 samples) — would unlock the message-ID question; (c) inventory the **`FGHD` container at `0x168000000`** (~18 MiB + 7 MiB cluster, embedded `0558191113:` serial) and the 16-bit tables at `0x169000000`; (d) SH→M-CPU IPI relay catalog (which scalars actually cross over).
 6e. Ship `tools/hive_strings.py`: neighborhood extractor for `Drivers\BuiltIn` (`Prefix/Dll/Index/DisplayName/Key`) over plaintext cells of `default.hv`; publish the driver table (device name ↔ DLL ↔ order) as a generated page.
 6f. Full MIKE cell parser (only if extractor proves insufficient).
 
