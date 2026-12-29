@@ -41,6 +41,7 @@ nav:
   - Legal & Ethics: legal.md
   - Contributing: contributing.md
   - Hardware & Storage: hardware-storage.md
+  - IHU Generations: ihu-generations.md
   - Boot & OS: boot-os.md
   - IPC & Buses: ipc-buses.md
   - Vehicle Data Plane: vehicle-data.md

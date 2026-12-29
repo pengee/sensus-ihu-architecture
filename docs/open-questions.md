@@ -88,4 +88,4 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Meta
 
-31. Version-drift policy: acquire a second firmware version and diff banks? (community ihu-emmc-dump captures from other cars make this feasible.)
+31. Version-drift policy: acquire a second firmware version and diff banks? (community ihu-emmc-dump captures from other cars make this feasible.) Cross-generation view (3.0/3.1 vs 3.2 deltas + detection recipe) is now tracked on its own page → [IHU Generations](ihu-generations.md); a 3.0/3.1 dump would feed both.

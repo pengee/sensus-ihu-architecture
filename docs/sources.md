@@ -15,6 +15,7 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 | [vcm-simulator](https://github.com/sls13n/vcm-simulator) | sls13n | VCM WiFi protocol wire format |
 | [SensusDoom](https://github.com/aaayd/SensusDoom) | aaayd | proven app-port template; Gracenote VBF practice; store tooling |
 | [SPAppstore / homebrew store](https://github.com/aaayd/SPAppstore) | aaayd et al. | store distribution lane |
+| [SensusAndroidAutoPlus](https://github.com/aaayd/SensusAndroidAutoPlus) | aaayd | production CarPlay receiver for the IHU — the only shipping cross-generation app: `docs/DETAILS.md` + `src/video.c` carry the 3.0-vs-3.2 hardware deltas (`VDP1:`/`CPM1:` second-processor decoder lane, DIM text-only on 3.0) and the per-generation repo channels — backbone of [IHU generations](ihu-generations.md) |
 | Sasdallas Sensus SDK | sasdallas | CMake WinCE7 SDK + Qt headers + `.def` files (incl. `IVIExtension`, `QtVictoriaIF`). **Upstream `github.com/sasdallas/Sensus` returned 404 on 2026-12-29** (repo removed or made private; account still active) — content cited here is from our local clone `D:\DEV\VS Projects\sensus\SasdallasSensusSDK` (git head fetched while live) |
 | [sensus-ihu](https://github.com/sls13n/sensus-ihu) | sls13n | GraphicsLib screen capture, touch console, firewall manager utilities |
 | [Moonlight Overdrive](https://github.com/pengee/Moonlight-Overdrive) | pengee | network/firewall field measurements (PoC-0 UDP/TCP), WLAN.exe SH-core findings |
@@ -22,6 +23,6 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 
 ## Method credits
 
-House style (claim tags, dated evidence, retractions) adopted from SensusProbe/aoihu practice; the sensitive-content guard concept from aoihu's PII checks; legal posture mirrors OpenIHU's "no Volvo files are distributed".
+House style (claim tags, dated evidence, retractions) adopted from SensusProbe/aoihu practice; the sensitive-content guard concept from aoihu's PII checks; legal posture mirrors OpenIHU's "no Volvo files are distributed". Generation-history facts (unit swapability + VIDA certificate reload, mic analog→digital change, third-party performance claims) originate in **spaycetech forum** threads, cited as relayed by aoihu's `RESEARCH.md` — we cite the relay, not the threads directly.
 
 *This list is part of the record — add missing predecessors by PR.*

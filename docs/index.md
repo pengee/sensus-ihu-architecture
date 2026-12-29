@@ -21,6 +21,7 @@ Claims on pages carry tags — `[field:]` measured on hardware, `[analysis:]` fr
 | Page | Subsystem | Status |
 |---|---|---|
 | [Hardware & Storage](hardware-storage.md) | SoC, eMMC/NOR maps, protect zone | consolidated (W1) |
+| [IHU Generations](ihu-generations.md) | 3.0/3.1/3.2 developer deltas, runtime detection | new — community ask (W8) |
 | [Boot & OS](boot-os.md) | boot chain, ROM banks, SWDL frames, hives | consolidated (W1) |
 | [IPC & Buses](ipc-buses.md) | NProcSharedMemory, IPILib, ICCom/CPUCOM (`CPM1:`), shm, FDB | **W2 done** (interface level; runtime follow-ups tracked) |
 | [Vehicle Data Plane](vehicle-data.md) | VehicleFunction, APS shared memory, QIVI, PhysicalMemory | solid seed (W3 pending) |
