@@ -33,9 +33,9 @@ Extraction: `extract-regions.py` (community toolchain, see [Methodology](methodo
 
 Slot size `0x400000`; per-frame 12-byte header `{sum32, decoded size, frame size}`; payload raw LZ4 with checksum. **Open:** who writes SWDL frames on the device (OTA path candidate; UDS/CAN hypothesis listed, unproven).
 
-## Registry hives — dead end without the OEM key
+## Registry hives — "encrypted" needs an asterisk {#registry-hives}
 
-`boot.hv`, `default.hv`, `user.hv` in the ROM file section are **MIKE-encrypted** WEC7 hives (`MIKE` magic at offset 8). `HKLM\Drivers\BuiltIn` enumeration via hives is not possible without the OEM MIKE key; driver registration knowledge must come from module study instead [analysis: moonlight-ihu-feasibility §8 item 10]. This is why driver-load facts on this wiki carry `[field]` tags where they exist.
+`boot.hv`, `default.hv`, `user.hv` carry the **`MIKE`** magic at offset 8 — but **2026-12-28 re-examination proved the cell bodies are plaintext**: `Drivers\BuiltIn` entries (`CPUCOM` → `cpucom.dll`, `SHM` → `shm.dll` + its `RecArea*` values, `MMNGR` → `MmngrDrv.dll`, `FDPML` → `FdpmDrv.dll`, …) are readable as plain UTF-16 strings inside `default.hv` [analysis: byte-verified]. The old doctrine ("dead end without the OEM key") applied to *formal hive parsing*; it does **not** apply to data recovery — a BuiltIn extractor over string neighborhoods is sufficient for most driver-registry questions, and a proper cell parser is backlog. This unblocks driver-registration facts that previously had to be `[field]`-only.
 
 ## OS profile & quirks (3.2)
 

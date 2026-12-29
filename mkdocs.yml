@@ -55,4 +55,14 @@ nav:
   - Modules:
       - Module Index: modules/index.md
       - OS File Index: modules/files-index.md
+      - IPI Event Catalog: modules/ipi-event-catalog.md
+      - Bus Import Graph: modules/import-graph.md
+      - "Dossiers: iccom_if": modules/iccom_if.md
+      - "Dossiers: cpucom": modules/cpucom.md
+      - "Dossiers: MmngrDrv": modules/MmngrDrv.md
+      - "Dossiers: SharedMem": modules/SharedMem.md
+      - "Dossiers: shm": modules/shm.md
+      - "Dossiers: NStandardLib": modules/NStandardLib.md
+      - "Dossiers: NEventBaseLib": modules/NEventBaseLib.md
+      - "Dossiers: IPILib": modules/IPILib.md
       - Dossier Template: modules/TEMPLATE.md

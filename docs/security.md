@@ -14,7 +14,7 @@ Consequence for threat model on a modified unit: any installed native app ≈ fu
 
 ## Encrypted / sealed content
 
-- **Registry hives are MIKE-encrypted** (`boot.hv`/`default.hv`/`user.hv`, `MIKE` magic at offset 8); no key-derivation attempt has published results → hive-based config recovery is a dead end [analysis: moonlight-ihu-feasibility §8].
+- **Registry hives carry `MIKE` framing but cells are plaintext** (`boot.hv`/`default.hv`/`user.hv`, `MIKE` magic at offset 8) — `Drivers\BuiltIn` and value data recover by string extraction; byte-verified 2026-12-28 (`cpucom.dll`, `shm.dll` registrations read directly from `default.hv`). Treat "hive encryption" as **obfuscation, not protection** [analysis; supersedes earlier moonlight §8 conclusion — Retractions below].
 - `UI_COM_SECURE_*` NOR regions: 4 KiB empty stubs on this unit [analysis]; `UI_WLAN_SECURE` mapped but never dumped (open).
 - PII at rest: NOR backup-key envelopes contain cleartext-adjacent PII (phone numbers) — audit exists (SensusProbe `analysis_backup_keys_format`); data stays stick-private [field].
 
@@ -28,9 +28,13 @@ Consequence for threat model on a modified unit: any installed native app ≈ fu
 
 Platform drops UDP egress (see [Connectivity](connectivity.md)); firewall modules `bfe.dll`/`fwpuclnt.dll` studied, incl. a hard-permit flag [analysis].
 
+## Retractions (the record demands these)
+
+- 2026-12-28 — earlier stance "MIKE hives = dead end without OEM key" was wrong about data availability: framing is encrypted-flagged but cells are plaintext. Kept as doctrine change, not deletion.
+
 ## Open questions
 
-1. Secure boot chain state (needs first-stage material — beyond current dump scope).
-2. MIKE — closed unless keys surface; no further effort planned.
+1. Secure boot chain state (needs first-stage material — beyond current dump scope; `SH.bin` provenance is now the concrete entry point — see backlog).
+2. MIKE — what does the framing actually protect (dirty/change regions)? Low priority now that cell data is readable.
 3. Certificate store contents & trust anchors (`autopriv.p7b` readable as PKCS#7 — W7).
 4. Whether any signature verification happens for `\SD2\APL` binaries at load.

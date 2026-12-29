@@ -6,7 +6,7 @@ Evidence base: IHU 3.2 (single unit, SPA), full eMMC + NOR captures of 2026-12-2
 
 - **Renesas R-Car H2**, quad Cortex-A15, ~2 GiB RAM [community: OpenIHU README; field: SensusProbe `platform_notes.md`]
 - GPU: **PowerVR family — generation-dependent**: 3.0 documentation records SGX / OpenGL ES 2.0 [community: OpenIHU `system-notes.md`], while the 3.2 unit's field notes report a Rogue-class GPU with GLES 3.0 [field: SensusProbe `platform_notes.md`] → **open**: exact mapping per generation.
-- A second real-time processor ("SH core", SH-CORE/`SHCORE` regions) handles vehicle-side / radio-side duties — see [IPC & Buses](ipc-buses.md#the-m-cpu-and-the-sh-core) [analysis].
+- A second real-time processor ("SH core", SH-CORE/`SHCORE` regions) handles vehicle-side / radio-side duties — see [IPC & Buses](ipc-buses.md#sh-core) [analysis].
 
 ## eMMC (DSK0) — 6,878,658,560 B
 

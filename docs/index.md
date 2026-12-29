@@ -22,7 +22,7 @@ Claims on pages carry tags — `[field:]` measured on hardware, `[analysis:]` fr
 |---|---|---|
 | [Hardware & Storage](hardware-storage.md) | SoC, eMMC/NOR maps, protect zone | consolidated (W1) |
 | [Boot & OS](boot-os.md) | boot chain, ROM banks, SWDL frames, hives | consolidated (W1) |
-| [IPC & Buses](ipc-buses.md) | NProcSharedMemory, IPILib, iccom, shm, FDB | seeded — deep dive W2 |
+| [IPC & Buses](ipc-buses.md) | NProcSharedMemory, IPILib, ICCom/CPUCOM (`CPM1:`), shm, FDB | **W2 done** (interface level; runtime follow-ups tracked) |
 | [Vehicle Data Plane](vehicle-data.md) | VehicleFunction, APS shared memory, QIVI, PhysicalMemory | solid seed (W3 pending) |
 | [App Platform & HMI](app-platform.md) | Qt tiles, HMIManager, install channels | cross-linked stub — W4 |
 | [Connectivity](connectivity.md) | WLAN/SH-core, telematics, firewall, BT | seeded — W5 |

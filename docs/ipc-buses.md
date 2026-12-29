@@ -1,81 +1,104 @@
 # IPC & Buses
 
-Evidence base: IHU 3.2 RAMIMAGE module exports/strings (static study, 2026-12-28). **Status: seeded — deep dive planned as wave W2.** This page is the connective tissue of the whole platform: nearly every data flow in this wiki rides one of these layers.
+Evidence base: IHU 3.2 RAMIMAGE modules — Hex-Rays + export/string analysis 2026-12-28 (wave **W2**). Module-level detail lives in the dossiers: [iccom_if](modules/iccom_if.md) · [SharedMem](modules/SharedMem.md) · [shm](modules/shm.md) · [NStandardLib/NProcSharedMemory](modules/NStandardLib.md) · [NEventBaseLib](modules/NEventBaseLib.md) · [IPILib](modules/IPILib.md) (+ [generated IPI catalog](modules/ipi-event-catalog.md), [import graph](modules/import-graph.md)).
+
+The platform's IPC stack, bottom-up — **all four layers proven** at interface level:
 
 ## Topology
 
 ```mermaid
-flowchart LR
-    subgraph M-CPU ["M-CPU (WEC7)"]
-        subgraph apps [Applications]
-            VF[VehicleFunction.exe]
-            HMI[HMIManager]
-            NAV[Navi]
-            QT[Qt apps via QtArbiter]
-        end
-        IPILib[IPILib.dll — typed events]
-        NEV[NEventBaseLib + NProcSharedMemory]
-        SHM[shm.dll]
-        ICCOM[iccom_if.dll]
+flowchart TB
+    subgraph XC ["SH core side (RTDS peer)"]
+        SHC[ICCom + shared memory endpoints]
     end
-    SH[SH-core — CAN / radio / real-time]
-    SH <-->|ICCom mailboxes| ICCOM --> SHM
-    IPILib --> NEV
-    VF & HMI & NAV & QT --> IPILib
-    VF -->|named regions APS_SharedMem*| APS[(shared memory)]
+    subgraph M ["M-CPU (WEC7)"]
+        subgraph L4 ["L4 — app-facing"]
+            APS[AppSettingLib<br/>APS_SharedMem*]
+            IPI[IPILib.dll — typed events]
+        end
+        subgraph L3 ["L3 — event bus"]
+            NEV[NEventBaseLib.dll<br/>NEventQueue + proc bitmask<br/>NProcMsgForwarder/Receiver]
+        end
+        subgraph L2 ["L2 — shared primitives"]
+            NPSM[NProcSharedMemory<br/>= named CreateFileMappingW]
+        end
+        subgraph L1 ["L1 — cross-core (RTDS CpuCom)"]
+            SHM[shm.dll] --> SMEM[SharedMem.dll]
+            SHM --> ICC[iccom_if.dll]
+        end
+        DRV[("CPM1: kernel driver")]
+    end
+    IPI --> NEV --> NPSM
+    APS --> NPSM
+    SMEM --> DRV
+    ICC --> DRV
+    DRV <--> XC
 ```
 
-## The M-CPU and the SH-core
+## L1 — RTDS CpuCom: the cross-core channel {#sh-core}
 
-The R-Car side ("M-CPU") runs WEC7 and all apps documented here. A second **SH core** owns real-time vehicle interfaces (CAN gateway side) and the radio stack; there is **no 802.11 driver and no CAN decoder in the 407-module ROM** — zero known Wi-Fi chipset signatures appear anywhere in the image [analysis: full-image signature scan, moonlight-ihu-feasibility §8]. Vehicle data therefore arrives from `SHCORE` already decoded, as events/messages.
+The R-Car's multicore framework (**RTDS**, Renesas) bridges M-CPU ↔ SH core through **two** kernel stream devices, both present in ROM: **[cpucom.dll](modules/cpucom.md)** (`CPM1:` — CpuCom messages + shared-memory plumbing, interrupt via SICR/SYSINTR) and **[MmngrDrv.dll](modules/MmngrDrv.md)** (`MEM0:` — shared-memory allocator + IPMMU translations, used by FDPM/OMX buffer paths). Both are registered in `Drivers\BuiltIn` (readable as plaintext strings inside `default.hv` — see the MIKE correction in [Boot & OS](boot-os.md#registry-hives) and the [cpucom dossier](modules/cpucom.md)). `cpucom.dll` init additionally requires the SH-core firmware **`SH.bin`** to be resident — it is *not* in the ROM file section (open question, prime lead for SH-side code). Two user-mode faces of `CPM1:`, both studied: [analysis]
 
-**`iccom_if.dll`** is the M-CPU endpoint of the inter-core channel. Exports [analysis]:
+- **Messages** — `iccom_if.dll`: `iccom_drv_app_new` opens `CPM1:`; `iccom_drv_app_send_message` does `IOCTL_CPUCOM_SEND` (code 1; 36-byte request: destination, sender `procId` from `GetKData(8)`, payload ≤ **2020 B**, optional reply buffer) → waits on the named reply event **`EVENT_NAME_<procId>`** (10 s timeout) → `IOCTL_CPUCOM_RECEIVE` (code 2). Synchronous request/reply. Cross-core liveness via `watch/terminate_fatal_error`.
+- **Memory** — `SharedMem.dll`: `rtds_memory_drv_app_init(size, physaddr)` (4 KiB-aligned) → `IOCTL_CPUCOM_MEMALLOC` (code 5); plus VA↔phys translation helpers for handing addresses to the SH core.
+- `shm.dll` composes both: registry-driven config (`HKLM\<path>` → `Key` → subkey with `Prefix=SHM`; tuning incl. **`RecAreaPhysAddr`** recording-ring base), a monitor thread, and fatal-error hooks. [analysis: shm dossier]
 
-| Export | Role |
-|---|---|
-| `iccom_drv_app_new` / `iccom_drv_app_delete` | register an app endpoint on the ICCom transport |
-| `iccom_drv_app_send_message` | send to the peer core |
-| `iccom_drv_app_watch_fatal_error` / `terminate_fatal_error` | cross-core liveness |
+The SH core is where CAN is decoded and the radio stack lives (see [Hardware & Storage](hardware-storage.md), [Connectivity](connectivity.md)); from the M-CPU's view it is *only* these ICCom/mailbox interfaces. Message-ID space is SH-core-side → open.
 
-`shm.dll` (exports `SHM_Init/Open/Close/IOControl`) sits on top of ICCom + `SharedMem.dll` and presents named shared regions as a stream device [analysis]. **Open:** the backing kernel driver, mailbox physical layout, and numeric message ID space (→ [open questions](open-questions.md)).
+## L2 — `NProcSharedMemory`: named mappings, no ACL
 
-## Named shared memory — `NProcSharedMemory`
+The whole in-M-CPU world shares memory through `NProcSharedMemory` (`NStandardLib.dll`): [analysis — proven]
 
-The foundation layer, in `NStandardLib.dll`: `Alloc(name, size)` / `Open(name)` / `Close` — **name-addressed shared regions, no access control** (WEC7 has no per-process memory ACLs) [analysis: consumer call-sites in AppSettingLib, IPILib]. Any process that knows a region name can open it. This single fact drives the security posture across this wiki.
+- `Open(name)` = `CreateFileMappingW(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, name)` + `MapViewOfFile` — **plain WEC7 named page-file mapping, no security attributes** → any process knowing the name gets read-write access.
+- `Alloc(name,size)` writes a **4-byte size header**; the usable region starts after it.
 
-## Event bus — `NEventBaseLib` + `IPILib.dll`
+This is why the [Security](security.md) posture says "shared memory is unguarded" — it is now proven, not inferred.
 
-`IPILib.dll` is the platform's typed message bus built on NEvent objects over `NProcSharedMemory`. Its ~1,300 exports are event classes with a consistent shape [analysis]:
+## L3 — `NEventBaseLib`: the event bus
 
-- **Pattern:** `IPI_<Domain>Request…Event` / `IPI_<Domain>Reply…Event` / `IPI_<Domain>Notify…Event`, matched by `IPI_<Domain>RequestEventReceiver` / `ReplyEventReceiver` subclasses; `IPI_RESULT` return codes; ExtIF message parsers per domain.
-- **Domains** (`IPI_APLNAME_*`): ADB (phonebook), AMM (audio source mgr), AV, BROWSER, BT, CAMERA, COM, DIAG, DIM (instrument cluster comms), DLNA, DTV, FIM, HMI, ICD, IPODPLAYER, MAPUPDATE, MIRRORLINK, MSG, NAVI, OTAM, RADIO, RESOURCE_MANAGER, TEL, TELEMATICS, TOM, UGW, **VF (VehicleFunction)**, VOICE, WLAN, QTARBITER.
+Nokia-heritage event bus over L2 [analysis]:
 
-Worked example — the low-fuel event that Navi consumes (so it can offer stations / warn):
+- **Queues:** `NEventQueue` + `NEventQueueExtInfo`; subscribers register **process bits** (`RegisterProcBit`) managed by `NProcessManager`; watchers (`NEventWatcher`) dispatch to `NEventHandler`s keyed by funcId; oversized events spill to shared memory (`NEventTransmitter: LargeEv…`).
+- **Pipes:** `NProcMsgForwarder::Connect(name)` / `SendMsg(buf,len)` ↔ `NProcMsgReceiver::Create(name)` / `ReceiveMsg(buf,len)` — named point-to-point channels; plus `NProcFuncStub` for RPC-style dispatch.
+- Channel/queue **names are caller parameters** — no static registry of names in ROM; enumerate live names at runtime (open).
+
+## L4 — `IPILib.dll`: typed events everywhere
+
+IPI ("Inter-Process Interface") wraps L3 in typed event objects: ~1,300 exports of the form `IPI_<Domain>[Reply|Request]…Event` + `IPI_<Domain>{Request,Reply}EventReceiver` + static senders (`IPI_Navi::NotifyLowFuel(byte, byte)`), with per-domain `ExtIF` plug-ins for foreign endpoints. Domains: ADB, AMM, AV, BROWSER, BT, CAMERA, COM, **DIAG**, DIM, DLNA, DTV, FIM, HMI, MAPUPDATE, MSG, **NAVI**, OTAM, RADIO, RESOURCE, TEL, **TELEMATICS**, TOM, UGW, **VF**, VOICE, WLAN, QTARBITER — full tables auto-generated: **[IPI Event Catalog](modules/ipi-event-catalog.md)**. [analysis]
+
+ROM-side static importers of IPILib number just six (`VehicleFunction`, `HMIManager`, `Navi_Main`, `UICommonLib`, `CPManager`, `CamEvRecv`; recovery bank adds `Diag.exe`, `UGW.exe`). Notably **the Qt layer is not among them**: `QtVictoriaIF.dll` reaches the platform via `AppSettingLib.dll` + `NEventBaseLib.dll` directly — tiles read APS shared memory and subscribe at raw-NEvent level, bypassing the IPI type layer [analysis: [import graph](modules/import-graph.md)]. The `\SD2\APL` app set is not yet enumerated, so the true subscriber population is understated.
+
+Worked example (unchanged from the seed, now mechanism-complete):
 
 ```mermaid
 sequenceDiagram
     participant SH as SH-core
+    participant CPM as CPM1: (ICCom)
     participant VF as VehicleFunction
+    participant BUS as NEventQueue/MsgForwarder
     participant NAV as Navi
-    SH->>VF: signal (via iccom/shm — numeric IDs)
-    VF->>NAV: IPI_Navi::NotifyLowFuel(byte fuelState, byte arg)
-    Note right of VF: static export, IPILib — VehicleFunction.exe imports it
+    SH->>CPM: decoded signal → ICCom message
+    CPM->>VF: RECEIVE (reply to EVENT_NAME_<VF procId>)
+    VF->>BUS: typed IPI event NotifyLowFuel
+    BUS->>NAV: watcher dispatch (proc bit set)
 ```
-[analysis: import table of VehicleFunction.exe + IPILib exports]
 
 ## HMI function DB (FDB) — the HMIManager lane {#hmi-fdb-lane}
 
-Volvo native apps register as "FDB servers" with HMIManager through `UICommonLib.dll`: push `UI_FUNCDB_SERVER_REGISTRATION` into the shared queue `UI_FUNCDB_QUEUE_EVENT`, signal `UI_FUNCDB_CLIENT_EVENTWAIT_NAME`, wait on `UI_FUNCDB_SERVER_FUNCWAIT_<id>`. HMIManager only accepts process names from a built-in ~35-client allow-list — **a new exe cannot become an HMI screen**, which is why homebrew draws its own topmost window or ships as a Qt tile [community: OpenIHU `system-notes.md`].
-
-Note the asymmetry: the **FDB lane is whitelisted**, but the shared-memory and IPI lanes are not [analysis] — see [Security](security.md).
+(Seeded W0, unchanged) Volvo native apps register as FDB servers via `UICommonLib.dll` shared queues (`UI_FUNCDB_SERVER_REGISTRATION` / `UI_FUNCDB_QUEUE_EVENT` / `UI_FUNCDB_SERVER_FUNCWAIT_<id>`); HMIManager accepts only its ~35-name built-in client list. **FDB is whitelisted; L1–L4 are not** — the asymmetry is a [Security](security.md) finding [community: OpenIHU; analysis].
 
 ## Telema / VCM events
 
-Radio-side control (WiFi enable etc.) rides a UDP/TCP "VCM" protocol with state machine documented by the community in [vcm-simulator](https://github.com/sls13n/vcm-simulator) (7-byte header wire format) [community].
+Radio-side WiFi control rides the VCM UDP protocol (state machine + 7-byte header in [vcm-simulator](https://github.com/sls13n/vcm-simulator)) [community].
+
+## Who talks to what
+
+Static answer (which process imports which bus DLL): **[import graph](modules/import-graph.md)** — generated. Runtime subscription topology remains open.
 
 ## Open questions
 
-1. ICCom backing driver + mailbox physical addresses; message ID catalog (W2).
-2. NEvent wire format over `NProcSharedMemory` (region naming, headers).
-3. Full IPI event catalog per domain (generated from IPILib exports — tooling ready).
-4. Which processes actually subscribe to which IPI domains (import-graph + runtime).
+1. `CPM1:` kernel driver's module name (hives MIKE-encrypted → runtime device map).
+2. ICCom message-ID space ↔ SH-core CAN decode (biggest unknown; cross-check against community VCPU samples).
+3. `NEventQueue` record wire layout (next deep pass).
+4. Live names: L2/L3 regions + IPI channels (runtime enumeration).
+5. `shm.dll` `RecArea*` ring contents (candidate raw-signal buffer).

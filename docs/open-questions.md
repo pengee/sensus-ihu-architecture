@@ -12,10 +12,18 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## IPC & buses (W2)
 
-6. ICCom backing driver, mailbox physical addresses, ID space.
-7. NEvent wire format over `NProcSharedMemory` (headers, ring layout, region naming convention).
-8. Auto-generate per-domain IPI event tables from `IPILib.dll` exports.
-9. Which processes subscribe to which IPI domains (import graph → static; confirm runtime).
+6. **RESOLVED (mostly) 2026-12-28 (W2):** ICCom = RTDS **CpuCom** kernel device **`CPM1:`** provided by `cpucom.dll` (SICR/SYSINTR IST; needs **`SH.bin`** SH-core firmware pre-loaded); buffers via `MEM0:`/`MmngrDrv.dll` (IPMMU); ioctls `{1=SEND, 2=RECEIVE, 5=MEMALLOC}`, reply event `EVENT_NAME_<procId>`, payload ≤2020 B — dossiers [cpucom](modules/cpucom.md)/[MmngrDrv](modules/MmngrDrv.md)/[iccom_if](modules/iccom_if.md)/[SharedMem](modules/SharedMem.md)/[shm](modules/shm.md). **Remaining:** ICCom message-ID space (SH-core side); `SH.bin` provenance (not in ROM file section — search other eMMC regions/NOR/protect zone); built-in driver table extractor as a tool (below).
+7. **RESOLVED (partial) 2026-12-28 (W2):** L2/L3 mechanisms proven — `NProcSharedMemory` = named `CreateFileMappingW` + 4-byte size header (no ACL); bus = `NEventQueue` + `RegisterProcBit` process bitmask + `NProcMsgForwarder/Receiver` named pipes. **Remaining:** record wire layout, live channel/region names (runtime enumeration — proposed test: hook/enumerate mappings via a native test app).
+8. Auto-generate per-domain IPI event tables from `IPILib.dll` exports. *(→ generated page `modules/ipi-event-catalog.md`)*
+9. Which processes subscribe to which IPI domains (import graph → static; confirm runtime). *(→ static half: `modules/import-graph.md`)*
+9b. Enumerate the full `\SD2\APL` app-set import graph (carve all APL modules, extend `importgraph.py` input) — current static picture covers ROM + 2 carves only.
+9c. Who `LoadLibrary`s `shm.dll` (zero static importers) — runtime module-list trace.
+
+## Registry & drivers (new from W2 — doctrine changed)
+
+6d. **`SH.bin` provenance** — `cpucom.dll` refuses init without it; absent from ROM files → carve eMMC/NOR candidates; this blob is the SH-core firmware (would answer half of the message-ID question). *(analysis-side, high value)*
+6e. Ship `tools/hive_strings.py`: neighborhood extractor for `Drivers\BuiltIn` (`Prefix/Dll/Index/DisplayName/Key`) over plaintext cells of `default.hv`; publish the driver table (device name ↔ DLL ↔ order) as a generated page.
+6f. Full MIKE cell parser (only if extractor proves insufficient).
 
 ## Storage / boot (W1 follow-ups)
 
