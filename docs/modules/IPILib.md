@@ -6,7 +6,7 @@
 
 ## Role
 
-**IPI = Inter-Process Interface** (Nokia-platform naming): the platform-wide **typed event-object bus**. ~1,300 exports are mostly event classes; it is not an inter-core channel despite the name — the SH-core hop is ICCom ([dossier](iccom_if.md)). [analysis]
+**IPI = Inter-Process Interface** (Nokia-platform naming): the platform-wide **typed event-object bus** — 8,192 named exports / 1,028 classes / 39 domains (see [generated catalog](ipi-event-catalog.md)). It is *not* an inter-core channel despite the name — the SH-core hop is ICCom ([dossier](iccom_if.md)). [analysis]
 
 ## Transport (proven)
 
