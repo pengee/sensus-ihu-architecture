@@ -15,7 +15,7 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 | [vcm-simulator](https://github.com/sls13n/vcm-simulator) | sls13n | VCM WiFi protocol wire format |
 | [SensusDoom](https://github.com/aaayd/SensusDoom) | aaayd | proven app-port template; Gracenote VBF practice; store tooling |
 | [SPAppstore / homebrew store](https://github.com/aaayd/SPAppstore) | aaayd et al. | store distribution lane |
-| [Sasdallas Sensus SDK](https://github.com/sasdallas/Sensus) | sasdallas | CMake WinCE7 SDK + Qt headers + `.def` files (incl. `IVIExtension`, `QtVictoriaIF`) |
+| Sasdallas Sensus SDK | sasdallas | CMake WinCE7 SDK + Qt headers + `.def` files (incl. `IVIExtension`, `QtVictoriaIF`). **Upstream `github.com/sasdallas/Sensus` returned 404 on 2026-12-29** (repo removed or made private; account still active) — content cited here is from our local clone `D:\DEV\VS Projects\sensus\SasdallasSensusSDK` (git head fetched while live) |
 | [sensus-ihu](https://github.com/sls13n/sensus-ihu) | sls13n | GraphicsLib screen capture, touch console, firewall manager utilities |
 | [Moonlight Overdrive](https://github.com/pengee/Moonlight-Overdrive) | pengee | network/firewall field measurements (PoC-0 UDP/TCP), WLAN.exe SH-core findings |
 | [sensus-apps](https://github.com/Enzo-Amorim/sensus-apps) | Enzo-Amorim | **IHU 3.2 message table** (`docs/ihu32-messages.csv` — 224 IDs, byte layouts, live-car-verified rows), MIT — the decode reference for the vehicle-data plane ([cross-check](vehicle-data.md#community-message-table)) |
