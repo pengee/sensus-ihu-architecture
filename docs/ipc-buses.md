@@ -90,7 +90,11 @@ sequenceDiagram
 
 ## HMI function DB (FDB) — the HMIManager lane {#hmi-fdb-lane}
 
-(Seeded W0, unchanged) Volvo native apps register as FDB servers via `UICommonLib.dll` shared queues (`UI_FUNCDB_SERVER_REGISTRATION` / `UI_FUNCDB_QUEUE_EVENT` / `UI_FUNCDB_SERVER_FUNCWAIT_<id>`); HMIManager accepts only its ~35-name built-in client list. **FDB is whitelisted; L1–L4 are not** — the asymmetry is a [Security](security.md) finding [community: OpenIHU; analysis].
+Volvo native apps register as FDB ("function database") services via `UICommonLib.dll`: the `UserInterfaceCommon::FunctionDB{Client,Queue,SharedInfo,PanelInfo}` class family over named shared queues/events (`UI_FUNCDB_SERVER_REGISTRATION`/`…_UNREGISTRATION`, `UI_FUNCDB_SERVER_FUNCWAIT_%02d`, `UI_FUNCDB_SERVER_FLIPWAIT_%02d`, `UI_FUNCDB_SERVER_REQUEST_DRAW`, `UI_FUNCDB_CLIENT_{EVENTWAIT,FUNCWAIT}_NAME`) [analysis: UICommonLib strings, W4].
+
+**HMIManager's built-in client whitelist — verified from the firmware string table (25 names, W4 2026-12-29, corrects the earlier ~35 community estimate):** `ANDROIDAUTO, RSM, DiPO, Telematics, OTAManager, COMMUNICATION, WLAN, QtArbiter, DIM, MapUpdate, DTV, Messaging, COMMMANAGER, BROWSER, DTS, Navi, TOM, Player, VF, ADB, TEL, Radio, AMM, BT, DIAG` (sic — `COMMMANAGER` typo shipped in firmware). Same table region carries the `APS_SharedMem*` names + `HMIManagerProcWait`. The names mirror the IPI `APLNAME` catalog one-for-one — the whitelist is essentially the known-app list [analysis].
+
+**FDB is whitelisted; L1–L4 are not** — the asymmetry stands as a [Security](security.md) finding: homebrew cannot register FDB services (hence tiles/own-window are the lanes), while shared memory + NEvent/IPI remain open [community: OpenIHU; analysis].
 
 ## Telema / VCM events
 

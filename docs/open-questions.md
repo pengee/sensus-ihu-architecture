@@ -46,8 +46,9 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## App platform (W4)
 
-16. QtArbiter package validation rules (signature? path checks?).
-17. Store dispatch internals on-unit.
+16. **RESOLVED 2026-12-29 (W4):** QtArbiter package validation = declared version/format checks only (`FormatVersion`, `QtVersionRequirement`, `ApplicationVersion`) — **no code signature anywhere in QtArbiter** (whole-binary sweep; install/update/uninstall phase machine has no validation step) → [dossier](modules/QtArbiter.md#no-signature-check). **Remaining:** who calls `InstallDataValidationLib` (`SwCompatibleCheck*`) — see store-chain page.
+16b. FDB client whitelist: **verified from the HMIManager string table — exactly 25 names** ([ipc-buses](ipc-buses.md#hmi-fdb-lane)); the community "~35" estimate is corrected.
+17. Store dispatch internals on-unit. *(agent pass in flight — store-chain page)*
 18. IVIExtension widget-state handshake beyond existing docs.
 
 ## Connectivity (W5)
