@@ -26,7 +26,7 @@ Packages are ZIPs staged in **`\HDD7\apl`** (siblings: `.zip` in, `.del` process
 
 ## There is NO code-signature verification of app packages {#no-signature-check}
 
-Proven negative on the binary [analysis]: (a) none of the install/update/uninstall phase sequences contains a validation phase; (b) a whole-image crypto sweep (`signature|verify|crypto|cert|digest|sha1|md5|authentic|licen`) returns only **two** unrelated wide strings — a TLS settings accessor (`url/certificate/issuer/period`) and a **vehicle**-certification data struct (`certificationMethod/autoCertify…` — Volvo car enrollment, not code); (c) QtArbiter does not import or link any crypto provider. The only compatibility gates are *declared* ones: `FormatVersion`, `QtVersionRequirement`, `ApplicationVersion` (+ the separate `InstallDataValidationLib` `SwCompatibleCheck*` used on the OTA side — **not linked by QtArbiter**; who calls it: pending the store-chain page (W4 agent)). This matches field reality: unsigned community VBF packages install and run.
+Proven negative on the binary [analysis]: (a) none of the install/update/uninstall phase sequences contains a validation phase; (b) a whole-image crypto sweep (`signature|verify|crypto|cert|digest|sha1|md5|authentic|licen`) returns only **two** unrelated wide strings — a TLS settings accessor (`url/certificate/issuer/period`) and a **vehicle**-certification data struct (`certificationMethod/autoCertify…` — Volvo car enrollment, not code); (c) QtArbiter does not import or link any crypto provider. The only compatibility gates are *declared* ones: `FormatVersion`, `QtVersionRequirement`, `ApplicationVersion` (+ the separate `InstallDataValidationLib` `SwCompatibleCheck*` used on the OTA side — **not linked by QtArbiter**; callers now identified: SWDL-side `Diag.exe` + OTAManager cleanup only, see [store & install chain](../store-install-chain.md#the-validation-gate-installdatavalidationlibdll-version-compat-only-proven)). This matches field reality: unsigned community VBF packages install and run.
 
 ## Arbitration (why one app yields to another)
 
@@ -42,8 +42,8 @@ Adjacent to the manifest block sits the memory-monitor policy — `MemMonitorTim
 
 1. `\HDD7` vs `\SD2` drive-letter mapping (NStorageLib `NDEV` enum, not a hive mount table) — confirm APL == `\HDD7\apl`.
 2. `QtXMLConfig` per-pkg DB: file location + format (likely `\HDD3\Qt` area).
-3. Who invokes `InstallDataValidationLib` (not QtArbiter) — OTAManager/FIM candidates (store-chain page, W4 agent).
-4. `__QtADBEntryImageFolder__`: ADB.exe's role in app tile images — see [APL inventory](../apl-partition.md) (agent pass running).
+3. **RESOLVED 2026-12-29:** callers of `InstallDataValidationLib` = `Diag.exe` (SWDL/SWDL2 banks, `SwCompatibleCheck` gate) + `OTAManager.exe` (`DeleteTrashFile` only); `StartValidation`/`SwCompatibleCheckForOTA` have **zero callers** image-wide → [store & install chain](../store-install-chain.md).
+4. `__QtADBEntryImageFolder__`: ADB.exe's role in app tile images — ADB is now identified as the **Address-Book Database** service ([import map](apl-imports.md)), so this export name is a QtArbiter-side oddity, re-examine with the per-pkg `QtXMLConfig` DB question.
 
 ## Evidence log
 

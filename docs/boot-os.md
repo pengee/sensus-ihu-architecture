@@ -31,7 +31,7 @@ Extraction: `extract-regions.py` (community toolchain, see [Methodology](methodo
 
 ### SWDL frame protocol — [community/analysis: SensusProbe `analysis_swdl_frames_20261226.md`] {#swdl-frames}
 
-Slot size `0x400000`; per-frame 12-byte header `{sum32, decoded size, frame size}`; payload raw LZ4 with checksum. **Open:** who writes SWDL frames on the device (OTA path candidate; UDS/CAN hypothesis listed, unproven).
+Slot size `0x400000`; per-frame 12-byte header `{sum32, decoded size, frame size}`; payload raw LZ4 with checksum. **RESOLVED 2026-12-29 (W4):** the on-device SWDL frame writer is `Diag.exe` (`WriteBin_SDMemory` on `DSK0:`/`DSK2:`), dispatched by `OTAManager.exe` and fed over IPI by every channel incl. the `UGW.exe` K2L/UDS gateway → [store & install chain](store-install-chain.md).
 
 ## Registry hives — "encrypted" needs an asterisk {#registry-hives}
 
@@ -48,6 +48,6 @@ Slot size `0x400000`; per-frame 12-byte header `{sum32, decoded size, frame size
 
 ## Open questions
 
-1. SWDL frame writer identity (OTA gateway? `OTAManager`?).
+1. **RESOLVED 2026-12-29 (W4):** SWDL frame writer = `Diag.exe` (arbiter `OTAManager.exe`; UDS relay `UGW.exe`) → [store & install chain](store-install-chain.md).
 2. Recovery flow: how SWDL banks are entered from the boot selector.
 3. Any MIKE key derivation attempts beyond "magic at offset 8" — none recorded; treat as closed unless new material appears.

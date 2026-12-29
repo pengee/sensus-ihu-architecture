@@ -45,6 +45,7 @@ nav:
   - IPC & Buses: ipc-buses.md
   - Vehicle Data Plane: vehicle-data.md
   - App Platform & HMI: app-platform.md
+  - Store & Install Chain: store-install-chain.md
   - APL App Suite: apl-partition.md
   - Connectivity: connectivity.md
   - Media & Graphics: media-graphics.md
@@ -72,5 +73,8 @@ nav:
       - "Dossiers: VehicleFunction": modules/VehicleFunction.md
       - "Dossiers: PhysicalMemory": modules/PhysicalMemory.md
       - "Dossiers: DIMManager": modules/DIMManager.md
+      - "Dossiers: QtArbiter": modules/QtArbiter.md
+      - "Dossiers: NEventWatcher": modules/NEventWatcher.md
+      - APL Import Map: modules/apl-imports.md
       - APS Field Layout: modules/aps-layout.md
       - Dossier Template: modules/TEMPLATE.md

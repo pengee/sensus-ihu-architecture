@@ -17,10 +17,10 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 7. **RESOLVED (partial) 2026-12-28 (W2):** L2/L3 mechanisms proven — `NProcSharedMemory` = named `CreateFileMappingW` + 4-byte size header (no ACL); bus = `NEventQueue` + `RegisterProcBit` process bitmask + `NProcMsgForwarder/Receiver` named pipes. **Remaining:** record wire layout, live channel/region names (runtime enumeration — proposed test: hook/enumerate mappings via a native test app).
 8. Auto-generate per-domain IPI event tables from `IPILib.dll` exports. *(→ generated page `modules/ipi-event-catalog.md`)*
 9. Which processes subscribe to which IPI domains (import graph → static; confirm runtime). *(→ static half: `modules/import-graph.md`)*
-9b. `\SD2\APL`: **inventory DONE 2026-12-29** ([APL App Suite](apl-partition.md), `tools/fatinv.py` walk — 34 exes, Qt5 runtime, everything carvable). **Remaining:** carve-all + `importgraph.py` pass; roles for `ADB.exe`/`TOM.exe`/`DiPO.exe`/`customizedMalloc.dll`.
+9b. **RESOLVED 2026-12-29 (W4):** APL carve-all done (all 31 EXEs + 30 OEM DLLs, sha256'd locally) + import profiles + mystery verdicts: `ADB`=Address-Book Database, `TOM`=Tiny Output Manager (Resona DSP path control), `DiPO`=Apple MFi screen-mirroring stack, `customizedMalloc`=allocator shim loaded only by the WebKit family (`WebKit/pthreads/icu/wceshunt`) → generated [APL import map](modules/apl-imports.md). Residual folded into [APL page](apl-partition.md): signature-check hunt (W7), IVIExtension SDK parity.
 9c. **RESOLVED 2026-12-28 (W3):** `shm.dll` is registered as built-in driver `SHM` (`Dll=shm.dll` in the plaintext cells of `default.hv`) → loaded by **device.exe** at boot, not by an app.
-9d. Who wires `NDeviceLib` to its transport (`lpcrt.dll` names `LPC1:`; `NDeviceLib` has neither static import nor literal device string). *Sharpened 2026-12-28:* registry shows a purpose-built **`SUBCPU_SCIF`** driver (`Prefix=SUB`) — inspect `NDeviceLibInitializer`, then snapshot open handles for `SUB<n>:`/`LPC1:`. → [NDeviceLib](modules/NDeviceLib.md)
-9e. `NEventWatcher.exe` dossier — 2,274 `NDeviceLib` imports + BT + Melco WLAN + fwpuclnt + USB media: the central platform host beyond its name. *(W4/W5)*
+9d. **RESOLVED (static half) 2026-12-28 (W4):** the device opens live in the *consumer* — `NEventWatcher.exe`'s `NSubCpuHandlerSPA` opens `SUB1:`(+`I2CCMDRCVEVNT`)/`SUB2:`(+`USBCMDRCVEVNT`)/`IPC1:` + LVDS thread; `SUB2:`↔`SUBCPU_SCIF` (`Prefix=SUB`, `Index=2`); receive name `NSUBCPU_RCV_EVENT_NAME_2` = W3's `EVENT_NAME_2` → [NEventWatcher](modules/NEventWatcher.md). **Remaining (runtime):** payload-to-lane mapping; probe-trip handle snapshot.
+9e. **RESOLVED 2026-12-28 (W4):** `NEventWatcher.exe` = the M-CPU **device-handler host monolith** — ~25 stream devices, sole `BTAPI4` client, WFP firewall owner, the media engine; `CPMS:` myth-busted (AT command, not a device); WLAN misattribution corrected (Melco here = BT + codec only) → [dossier](modules/NEventWatcher.md). Follow-ons filed there (launch mechanism, lane topology, `SYS1:` danger surface).
 
 ## Registry & drivers (new from W2 — doctrine changed)
 
@@ -31,7 +31,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 ## Storage / boot (W1 follow-ups)
 
 10. `\SD`/`\SD2`/`\HDD2`/`\HDD3` ↔ MBR partition mapping.
-11. Who writes SWDL frames (OTA/UGW hypothesis unproven).
+11. **RESOLVED 2026-12-29 (W4):** `Diag.exe` writes SWDL/eMMC (`WriteBin_SDMemory`, `DSK0:/DSK2:`) on `NotifyInstall@IPI_Diag` from the `OTAManager.exe` arbiter; workshop UDS relays via `UGW.exe` (K2L) → [store & install chain](store-install-chain.md).
 12. Do `NAVI`/`SHCORE`/`APPIMAGE*` NAND regions use the same 0x400000 slot framing?
 13. Recovery entry procedure (NOR boot selector mechanics).
 14. Dump `UI_WLAN_SECURE` + remaining NOR areas via key walk.
@@ -46,9 +46,9 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## App platform (W4)
 
-16. **RESOLVED 2026-12-29 (W4):** QtArbiter package validation = declared version/format checks only (`FormatVersion`, `QtVersionRequirement`, `ApplicationVersion`) — **no code signature anywhere in QtArbiter** (whole-binary sweep; install/update/uninstall phase machine has no validation step) → [dossier](modules/QtArbiter.md#no-signature-check). **Remaining:** who calls `InstallDataValidationLib` (`SwCompatibleCheck*`) — see store-chain page.
+16. **RESOLVED 2026-12-29 (W4):** QtArbiter package validation = declared version/format checks only (`FormatVersion`, `QtVersionRequirement`, `ApplicationVersion`) — **no code signature anywhere in QtArbiter** (whole-binary sweep; install/update/uninstall phase machine has no validation step) → [dossier](modules/QtArbiter.md#no-signature-check). IDV callers also nailed: SWDL-side `Diag.exe` + OTAManager `DeleteTrashFile`; `StartValidation`/`…ForOTA` zero callers → [store chain](store-install-chain.md#the-validation-gate-installdatavalidationlibdll-version-compat-only-proven).
 16b. FDB client whitelist: **verified from the HMIManager string table — exactly 25 names** ([ipc-buses](ipc-buses.md#hmi-fdb-lane)); the community "~35" estimate is corrected.
-17. Store dispatch internals on-unit. *(agent pass in flight — store-chain page)*
+17. **RESOLVED 2026-12-29 (W4):** no store client in ROM (`SPAppstore` literal count 0) — the homebrew store arrives *as* a deploy-VBF through the `OTAManager`→`Diag.exe` install machinery; OTA lane = WSCF/WinINet with shipped `MSG_CONFIG.ini` `ssl=0` on every service → [store chain](store-install-chain.md).
 18. IVIExtension widget-state handshake beyond existing docs.
 
 ## Connectivity (W5)
@@ -70,7 +70,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 27. Service-history record format.
 28. Sensor-record contents.
 29. Kernel secure-boot status (needs first-stage material — likely blocked).
-30. `\SD2\APL` load-time signature verification: any?
+30. `\SD2\APL` load-time signature verification: no user-mode evidence found — no install/load path in 1,167 parsed PEs cryptographically verifies code ([store chain verdict](store-install-chain.md#signature-verdict-proven-negative-within-dump-reach)); first-stage/OAL state stays excluded from the claim. Boot-chain material hunt continues as the only way to close it.
 
 ## Meta
 

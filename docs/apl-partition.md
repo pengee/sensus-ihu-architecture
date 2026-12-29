@@ -17,7 +17,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `Diag.exe` | 6.1 MB | diagnostics hub: UDS tunnel, sensor record, service history | W7 | ☑ |
 | `OTAManager.exe` | 424 KB | OTA client | W7 | ☑ |
 | `InstallDataValidationLib.dll` | 15 KB | update/install gate: `StartValidation`, `SwCompatibleCheck[ForOTA]`, `DeleteTrashFile` — **version-compat check, no crypto here** → the signature check lives elsewhere (FIM/OTAManager/Diag candidates) | W7 | ☑ |
-| `FIM.exe` | 356 KB | `FIM` IPI domain (firmware/install manager?) | W7 | |
+| `FIM.exe` | 356 KB | **service-backend/telematics hub proxy** (`FIM_CmdClient`/`HubClient` TCP, `FIMSendChart` telemetry, encrypted NVM via UBIQ `SecureFileManagerLib`) — *not* an install manager ([correction](store-install-chain.md#corrections-forced-by-this-pass)) | ✔ W4 | |
 | `HFDebugIF.exe` | 19 KB | engineering debug interface — small, high-value for W7 | W7 | |
 | `MapUpdate.exe` | 2.2 MB | Navi map-data updates | W5 | |
 | `AndroidAuto.exe` + `AndroidAutoAdapter.dll` | 1.7+1.2 MB | **official Android Auto host** — directly relevant to our in-progress custom AutoKit/ppj host project | W5 | ☑ |
@@ -27,7 +27,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `TEL.exe` | 1.6 MB | telephony app | W5 | |
 | `Communication.exe` / `CommManager.exe` | 1.7/1.3 MB | phone-projection/connectivity stack | W5 | |
 | `mdns.exe` | 301 KB | mDNS responder | W5 | |
-| `UGW.exe` | 88 KB | Update Gateway (recovery-bank twin already analyzed) | W7 | |
+| `UGW.exe` | 88 KB | Update Gateway — K2L/UDS-over-TCP endpoint (`RequestUds`/`TransferData`/`SecurityUnlock`) relaying workshop flashes into `IPI_Diag`; recovery-bank twin ([store chain](store-install-chain.md)) | ✔ W4 | |
 | `Radio.exe` | 2.6 MB | FM/AM tuner app | W6 | |
 | `DTV.exe` / `DTS.exe` | 2.6/1.2 MB | digital TV / radio tuners | W6 | |
 | `Player.exe` | 7.8 MB | media player | W6 | |
@@ -35,11 +35,11 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `AMM.exe` | 376 KB | audio source manager | W6 | |
 | `Messaging.exe` | 1.2 MB | SMS/notification center | W4 | |
 | `Browser.exe` | 2.7 MB | web app | — | |
-| `DiPO.exe` + `DiPOAdapter.dll` + `DipoClient.dll` | — | `DiPO` domain (dealer/portal interface?) | W7 | |
-| `ADB.exe` | 2.9 MB | `ADB` IPI domain — *not* Android Debug Bridge; role TBD | ? | |
-| `FileCleaner.exe` | 88 KB | storage cleaner (`\SD1\FileCleaner` dir exists) | — | |
-| `TOM.exe` | 84 KB | `TOM` domain | ? | |
-| `customizedMalloc.dll` | 25 KB | allocator shim loaded across apps (why? heap sizing?) | ? | |
+| `DiPO.exe` + `DiPOAdapter.dll` + `DipoClient.dll` | — | **Apple MFi screen mirroring** (AccessorySDK + `_airplay` + H264/HID plumbing) — W5 cross-tie to CarPlay work | ✔ W4 | |
+| `ADB.exe` | 2.9 MB | **Address-Book Database** service (contact store, BT phonebook download, vCard/phonemes) — *not* Android Debug Bridge | ✔ W4 | |
+| `FileCleaner.exe` | 88 KB | async bulk-delete service (`IPI_FileCleanerExtIF`) | ✔ W4 | |
+| `TOM.exe` | 84 KB | **Tiny Output Manager** — audio output-path control on the Resona amp/DSP | ✔ W4 | |
+| `customizedMalloc.dll` | 25 KB | WebKit `fastMalloc` shim overriding `malloc/free`; loaded only by the WebKit family (`WebKit/pthreads/icu/wceshunt`) | ✔ W4 | |
 
 ## Also on the partition
 
@@ -54,7 +54,7 @@ Some LFN entries decode to garbage (drive-protect artifacts) — `fatinv.py` fal
 
 ## Open questions (feeds backlog)
 
-1. `ADB.exe`, `TOM.exe`, `DiPO.exe`, `customizedMalloc.dll` — roles TBD (first import-graph + strings pass).
+1. **RESOLVED 2026-12-29 (W4):** `ADB`/`TOM`/`DiPO`/`customizedMalloc` roles nailed with the full 61-binary import profile + carve set → generated [APL import map](modules/apl-imports.md) (`tools/apl_imports.py`).
 2. Where is the actual **code-signature** check (InstallDataValidationLib is version-compat only)? FIM.exe / OTAManager.exe / UGW.exe candidates. *(W7)*
 3. `ManifestFile.ini` files: per-app manifests were not visible at APL root — inside the resource tree or per-app dirs; locate and document. *(W4)*
 4. Do release `IVIExtension.dll`/`QtVictoriaIF.dll` differ from the SDK `.def` files' surface? *(W4)*
