@@ -10,16 +10,15 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 | [SensusProbe](https://github.com/pengee/SensusProbe) | pengee | capture engine; NOR/SWDL/protect-zone/store-dispatch analysis (`docs/analysis_*`, `platform_notes.md`) |
 | [ihu-emmc-dump](https://github.com/elliotnash/ihu-emmc-dump) | elliotnash | independent full-eMMC dumper; frame-table/OS-tail format, NAND map, ATA note |
 | [sensus-sdk](https://github.com/sls13n/sensus-sdk) | sls13n | reconstructed SDK runtime (`Reconstructed_SDK_Documentation.md`, SPA shim, QML parity) |
-| [aoihu](https://github.com/pengee/aoihu) | pengee | update chain, VBF 0x10 codec (Okumura LZSS), USB contracts, log export, community-repo index (`research-community-opensource-repos.md`), claim-tag/PRI hygiene tooling |
+| [aoihu](https://github.com/venraij/aoihu) | venraij | update chain, VBF 0x10 codec (Okumura LZSS), USB contracts, log export, community-repo index (`research-community-opensource-repos.md`), claim-tag/PRI hygiene tooling |
 | [sensus-capture](https://github.com/sls13n/sensus-capture) | sls13n | 3.0 capture heritage, install-channel field evidence |
 | [vcm-simulator](https://github.com/sls13n/vcm-simulator) | sls13n | VCM WiFi protocol wire format |
 | [SensusDoom](https://github.com/aaayd/SensusDoom) | aaayd | proven app-port template; Gracenote VBF practice; store tooling |
 | [SPAppstore / homebrew store](https://github.com/aaayd/SPAppstore) | aaayd et al. | store distribution lane |
 | [Sasdallas Sensus SDK](https://github.com/sasdallas/Sensus) | sasdallas | CMake WinCE7 SDK + Qt headers + `.def` files (incl. `IVIExtension`, `QtVictoriaIF`) |
-| [sensus-ihu](https://github.com/pengee/sensus-ihu) | pengee | GraphicsLib screen capture, touch console, firewall manager utilities |
+| [sensus-ihu](https://github.com/sls13n/sensus-ihu) | sls13n | GraphicsLib screen capture, touch console, firewall manager utilities |
 | [Moonlight Overdrive](https://github.com/pengee/Moonlight-Overdrive) | pengee | network/firewall field measurements (PoC-0 UDP/TCP), WLAN.exe SH-core findings |
 | [sensus-apps](https://github.com/Enzo-Amorim/sensus-apps) | Enzo-Amorim | **IHU 3.2 message table** (`docs/ihu32-messages.csv` — 224 IDs, byte layouts, live-car-verified rows), MIT — the decode reference for the vehicle-data plane ([cross-check](vehicle-data.md#community-message-table)) |
-| [SensusProbe… this wiki's dump](https://pengee.github.io/sensus-ihu-architecture/) | pengee | QZ full capture + 2026-12 analysis session |
 
 ## Method credits
 
