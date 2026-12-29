@@ -8,7 +8,7 @@ Evidence base: OpenIHU / sensus-sdk / SensusProbe field docs + IDA pass on `QtAr
 |---|---|---|
 | Runtime | `QtArbiter.exe` runs packages in `\HDD3\Qt\0x<PkgID>\` | plain EXE (autostart-hook technique) |
 | UI | QtQuick 2.0 / Qt 5.1 tiles in the HMI grid | own topmost window (cannot register as HMI screen — FDB client whitelist, see [IPC & Buses](ipc-buses.md#hmi-fdb-lane)) |
-| SDK | [OpenIHU SDK](https://github.com/x119/OpenIHU) (`sdk/`; community project orig. x119, actively maintained fork at [pengee/OpenIHU](https://github.com/pengee/OpenIHU)), [sensus-sdk](https://github.com/sls13n/sensus-sdk) recon, Sasdallas CMake SDK (upstream removed from GitHub 2026-12-29; see [sources](sources.md)) | OpenIHU clang/lld toolchain docs |
+| SDK | [OpenIHU SDK](https://github.com/x119/OpenIHU) (`sdk/`; community project orig. x119), [sensus-sdk](https://github.com/sls13n/sensus-sdk) recon, Sasdallas CMake SDK (upstream removed from GitHub 2026-12-29; see [sources](sources.md)) | OpenIHU clang/lld toolchain docs |
 | Keys | steering-wheel keys via QtArbiter (`NTF_notifyKeyEvent`) | touch only, no wheel keys |
 
 [community: OpenIHU `sdk/docs/qt-apps.md`, `native-apps.md`, `toolchain.md`; system-notes]

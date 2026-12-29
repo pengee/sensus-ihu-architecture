@@ -97,14 +97,14 @@ Confirmed by owner-class strings adjacent to the device token [analysis: string 
 | `ETC1:` | `NETCHandler` (toll info, buzzer) + `NETCDeviceDsrc` | ETC toll unit, ETC-over-DSRC variant |
 | `MLB1:` | `NMostHandler` (`StartMostHighProtocol`, "MLB not found") | MOST bus interface ("MOST Logic Box") |
 | `MON1:`, `LVS1:`, `DTD1:`, `CMU1:` | `NMonitorHandler`/`NMonitorHandlerSPA` (`CMU_DIST_PARAM_REAR_CAMERA_EVENT`, HDCP auth, signal auto-detect) | external video input chain: monitor/LVDS input/DTD device/camera unit |
-| `SPU1:`, `ICC1:` | audio player out (`SPU_CHANNEL`) / `NSoundHandler` area | audio device plumbing (SPU=?, ICC=inter-chip?) — open |
-| `WID1:`, `WID2:`, `WOD1:` | `NSoundHandler` wave paths (near "Voice Input"/"DVD Input"/"Compress Audio Output" labels) | wave-in/wave-out devices for sound routing |
+| `SPU1:`, `ICC1:` | audio player out (`SPU_CHANNEL`) / `NSoundHandler` area | **W6**: `SPU1:` = media-engine compressed-audio output (inside the `NAudioPlayerDeviceDShow` string block, `Compress Audio Output`; buffers tuned by `SPUWorkOutputOffset` in `default.hv`), `ICC1:` = codec-control device behind the `NSOUND_FUNC_*ICC*` set — table + counts in [media & graphics §Audio](../media-graphics.md) |
+| `WID1:`, `WID2:`, `WOD1:` | `NSoundHandler` wave paths (near "Voice Input"/"DVD Input"/"Compress Audio Output" labels) | **W6**: wave-in/out endpoints; labels decoded (`WID1:`="Voice Input" ASR/HFP capture, `WOD1:` carries the logical-bus out labels) — [media & graphics §Audio](../media-graphics.md) |
 | `vGPS1:` | `NGPSDataReceiver` | **virtual GPS** device: raw ephemeris/iono/fw aggregated and rebroadcast |
 | `TPL1:` | `NTouchPanelSharedMemMng` (`Shared mem open error`) | touch panel, via shared memory + `EventObjectTouch` |
 | `RCD1:` | `NRmtCtlHandler` (+TouchPanel) | remote-control (Sensus poppad/keypad) device |
 | `UIO1:` | `NInternetNetworkAdapterThread` (`IOCTL_NDISUIO_REQUEST_NOTIFICATION`) | NDIS user-I/O: adapter change monitor (sees `BTCENDIS1`) |
 | `DIG1:` | `NDiagHandler` | diagnostic device (`DIAG_DEVICE_NAME` from the handler info table) |
-| `SRD1:` (*) | near `CarSigHandler`/BT SPP | unidentified — open |
+| `SRD1:` (*) | near `CarSigHandler`/BT SPP | **W6: not audio, not CarSig** — the `NSensorHandler` sensor-data device: labels `SRD_RecvEvent`/`SRD_TemperatureEvent`/`SRD_Gyro_TemperatureEvent`/`SRD_STORE_DATA` ([media & graphics §Audio table](../media-graphics.md#audio)) |
 
 Device names are **not hardcoded everywhere**: `DIAG_DEVICE_NAME`, `TMC_DEVICE_NAME`, `NHND_INFO_ID_DIAG_TBL` strings show they're resolved from the `NHandlerInfo::info_table` (NSystemInfoLib) — a per-deployment table.
 
@@ -167,7 +167,7 @@ What actually transits this process, from the codec + stack + cache trio:
 2. **Sub-CPU topology:** `SUB1:`+`SUB2:` (SCIF), `IPC1:`, and an LVDS thread — which cores terminate where (SH-4 vs R-Car)? Cross-check [hardware-storage](../hardware-storage.md) LVDS wiring; find the LVDS device name (runtime `CreateFile` trace).
 3. **Melco DCWP codec use:** HFP-side or voice-log compression? (Trace `NSoundEncodeThread` inputs.)
 4. Active vs dormant families in the Volvo build: are FMM/BCO(UTMS)/ETC/DSRC/RACS handlers merely resident (no device → error-log loop) or gated by `NHND_INFO` table? Runtime: watch for `can't open` logs per handler.
-5. `SPU1:`/`ICC1:`/`SRD1:` identities (audio/serial routing) — need driver-registry cross-walk.
+5. **RESOLVED 2026-12-29 (W6):** `SPU1:` = media-engine compressed-audio out (`NAudioPlayerDeviceDShow` block), `ICC1:` = codec-control plane of the 22-command `NSOUND_FUNC_*` surface, `WID*/WOD*` = wave endpoints, **`SRD1:` = sensor-data device (`NSensorHandler`), not audio** — token/label table byte-verified in [media & graphics §Audio](../media-graphics.md#audio) (tokens are UTF-16-only; the earlier "misses" were ASCII-only greps). Residual: functional detail of ICC beyond the command set.
 6. **RESOLVED 2026-12-29 (W5):** WFP usage = per-connection permit pinholes (single installer 0x286DE8: provider-context + filters at layers 0x1002/0x5003, teardown 0x2879F0); policy store ships empty and third-party blocking is CommManager's `CommFW` territory, not this process's → [bfe](bfe.md)/[fwpuclnt](fwpuclnt.md). Residual: which handler triggers the pinhole path (function table 0x7CBB30) + live filter dump *(runtime)*.
 7. Why the EXE exports 30 `NIPodTList` template helpers (and nothing imports the EXE).
 8. `GraphicsLib`/`FontLib` Arabic text draw in a device host — which feature? (Candidate: BT phonebook or monitor-OSD composition on behalf of `NMonitorHandler`.)

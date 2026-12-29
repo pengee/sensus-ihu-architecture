@@ -8,7 +8,8 @@ The platform has **no process sandbox**: WEC7 gives every process kernel-adjacen
 
 - **`PhysicalMemory.dll`** — maps any caller-chosen physical range, RW, into the calling process; no ACL on any `IOControl` path (details + IDA findings: [Vehicle Data Plane §4](vehicle-data.md#rpm-claim)) → an arbitrary byte window over all RAM.
 - **`NProcSharedMemory`** — name-addressed shared regions, no ACL (see [IPC & Buses](ipc-buses.md)).
-- The **only real gate found** is HMIManager's FDB client allow-list (~35 names) — a UI-registration gate, not a security boundary [community: OpenIHU].
+- **Diag plane:** any process can call `IPI_Diag::RequestUds` / post `IPI_DiagUdsEvent` and reach the 14-domain diag-command bus — the gate is Diag's UDS session state (0x10) only, no caller identity; UDS-0x27 enforcement sits upstream (K2L edge/VCPU), not in APL userland [analysis: [Diag.md §UDS lane](modules/Diag.md#uds-lane-answers-oq26)].
+- The **only real gate found** is HMIManager's FDB client allow-list (exactly 25 names, W4-verified) — a UI-registration gate, not a security boundary [community: OpenIHU; analysis: [IPC & Buses §FDB](ipc-buses.md#hmi-fdb-lane)].
 
 Consequence for threat model on a modified unit: any installed native app ≈ full read access to everything any process holds, including vehicle signals in flight and user PII in shared memory. Homebrew etiquette: **do not write** to OEM shared memory; do not map other processes' buffers.
 

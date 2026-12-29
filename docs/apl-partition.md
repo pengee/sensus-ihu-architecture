@@ -14,7 +14,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `RSM.exe` | 354 KB | Resource Manager (`RESOURCE_MANAGER` IPI domain) | W4 | |
 | `DIMManager.exe` | 1.5 MB | cluster content zones over APIX2 ([dossier](modules/DIMManager.md)) | W4 | ☑ |
 | `IVIExtension.dll` | 527 KB | **release** Qt IVI extension (we previously had only debug copies — parity check owed) | W4 | |
-| `Diag.exe` | 6.1 MB | diagnostics hub: UDS tunnel, sensor record, service history | W7 | ☑ |
+| `Diag.exe` | 6.1 MB | diagnostics hub: UDS tunnel, sensor record, service history ([report](modules/Diag.md)) | W7 | ☑ |
 | `OTAManager.exe` | 424 KB | OTA client | W7 | ☑ |
 | `InstallDataValidationLib.dll` | 15 KB | update/install gate: `StartValidation`, `SwCompatibleCheck[ForOTA]`, `DeleteTrashFile` — **version-compat check, no crypto here** → the signature check lives elsewhere (FIM/OTAManager/Diag candidates) | W7 | ☑ |
 | `FIM.exe` | 356 KB | **service-backend/telematics hub proxy** (`FIM_CmdClient`/`HubClient` TCP, `FIMSendChart` telemetry, encrypted NVM via UBIQ `SecureFileManagerLib`) — *not* an install manager ([correction](store-install-chain.md#corrections-forced-by-this-pass)) | ✔ W4 | |

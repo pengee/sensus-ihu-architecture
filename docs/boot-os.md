@@ -17,6 +17,8 @@ flowchart TD
 
 HMIManager, VehicleFunction and Navi are in the OS image itself; the rest of the app set lives on the eMMC app partitions (`\SD2\APL\*.exe`) [community].
 
+W6 addendum — `AppLoader.exe` also contains a **debug-mode USB app loader**: `[AppLoader] LoadApplicationFromUSB err` runs only after `debug mode Check OK` + `S502 check[OK]` (1× each — debug-state read via `PHYSICAL_MEMORY`), enumerates mass storage via `Drivers\USB\ClientDrivers\Mass_Storage_Class` + `IsUsbMassStorageClass` (2×), verifies files (`Verify OK`/`FileVerify`), then `MountPartition` (4×) and launches — a *debug-state* boot path, distinct from the production VBF chain ([USB stack §storage](usb-stack.md#storage-mounts-uh-naming-no-autoplay); [store chain](store-install-chain.md)) [analysis: AppLoader.exe strings].
+
 ## OS images in the eMMC tail (A/B banks)
 
 The unpartitioned tail holds Volvo frame-table containers (4 MiB slots, LZ4): **SWDL / SWDL2** (recovery kernels, NAND items 0x09 / 0x0c) and **RAMIMAGE / RAMIMAGE2** (main WEC7 OS, OTA banks 0x39/0x3f), with the active bank selected via the NOR boot selector [analysis: `manifest.json`, `extract.log`; community: ihu-emmc-dump README].

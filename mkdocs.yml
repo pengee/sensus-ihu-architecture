@@ -48,6 +48,7 @@ nav:
   - Store & Install Chain: store-install-chain.md
   - APL App Suite: apl-partition.md
   - Connectivity: connectivity.md
+  - USB Stack: usb-stack.md
   - Media & Graphics: media-graphics.md
   - Diagnostics & Updates: diagnostics-updates.md
   - Security: security.md
@@ -78,6 +79,8 @@ nav:
       - "Dossiers: AndroidAuto": modules/AndroidAuto.md
       - "Dossiers: bfe": modules/bfe.md
       - "Dossiers: fwpuclnt": modules/fwpuclnt.md
+      - "Dossiers: GraphicsLib": modules/GraphicsLib.md
+      - "Dossiers: Diag": modules/Diag.md
       - APL Import Map: modules/apl-imports.md
       - APS Field Layout: modules/aps-layout.md
       - Dossier Template: modules/TEMPLATE.md
