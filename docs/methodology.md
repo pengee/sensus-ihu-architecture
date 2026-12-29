@@ -16,7 +16,7 @@ module → inventory.py (hashes, PE meta, imports/exports, bucket)
        → strings triage (sigscan.py keyword sweep across all banks; sigctx.py per-module)
        → pexports.py (import/export detail)
        → IDA Pro (MCP-driven; Hex-Rays for behavior) — databases stay local
-       → dossier page (docs/modules/<name>.md) + prose on the subsystem page
+       → report page (docs/modules/<name>.md) + prose on the subsystem page
 ```
 
 - **String discipline:** keyword vocabularies (vehicle signals, event names, region names) kept in `tools/sigscan.py`; negative results recorded too (e.g. the RPM search).
@@ -40,10 +40,10 @@ Run from the repo root; `inventory.py` takes the extraction OUTDIR and writes on
 | Wave | Scope | Exit criteria |
 |---|---|---|
 | W1 | Boot/storage consolidation | pages complete, seeded OQs filed ✔ this commit |
-| W2 | IPC & buses (iccom deep dive, IPI catalog generator) | iccom dossier; per-domain IPI event tables generated |
-| W3 | Vehicle data (APS layouts, VF wiring, PhysicalMemory dossier) | live-signal runtime test plan executed or handed off with procedure |
-| W4 | App platform (QtArbiter validation, store dispatch) | dossiers for QtArbiter/HMIManager/UICommonLib |
-| W5 | Connectivity (WLAN dossier, BT, telematics map) | page 7 fully tagged |
+| W2 | IPC & buses (iccom deep dive, IPI catalog generator) | iccom report; per-domain IPI event tables generated |
+| W3 | Vehicle data (APS layouts, VF wiring, PhysicalMemory report) | live-signal runtime test plan executed or handed off with procedure |
+| W4 | App platform (QtArbiter validation, store dispatch) | reports for QtArbiter/HMIManager/UICommonLib |
+| W5 | Connectivity (WLAN report, BT, telematics map) | page 7 fully tagged |
 | W6 | Media/graphics + USB (UGM constants, hub tests) | UGM map table; zero-code USB tests run |
 | W7 | Diagnostics/security (IPI_Diag, certs, service history) | pages tagged; final gaps list |
 

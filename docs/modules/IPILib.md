@@ -1,4 +1,4 @@
-# Module dossier: `IPILib.dll`
+# Module report: `IPILib.dll`
 
 **Status:** analyzed (surface) — catalog generated
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☑
@@ -6,7 +6,7 @@
 
 ## Role
 
-**IPI = Inter-Process Interface** (Nokia-platform naming): the platform-wide **typed event-object bus** — 8,192 named exports / 1,028 classes / 39 domains (see [generated catalog](ipi-event-catalog.md)). It is *not* an inter-core channel despite the name — the SH-core hop is ICCom ([dossier](iccom_if.md)). [analysis]
+**IPI = Inter-Process Interface** (Nokia-platform naming): the platform-wide **typed event-object bus** — 8,192 named exports / 1,028 classes / 39 domains (see [generated catalog](ipi-event-catalog.md)). It is *not* an inter-core channel despite the name — the SH-core hop is ICCom ([report](iccom_if.md)). [analysis]
 
 ## Transport (proven)
 

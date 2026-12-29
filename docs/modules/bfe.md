@@ -1,4 +1,4 @@
-# Module dossier: `bfe.dll` (Base Filtering Engine — WFP policy service)
+# Module report: `bfe.dll` (Base Filtering Engine — WFP policy service)
 
 **Status:** analyzed
 **Buckets:** connectivity-security — **Present in:** RAMIMAGE ☑ / SWDL ☑ (size-identical bank copies)
@@ -28,10 +28,10 @@ Registry walk of `default.hv` (`Drivers\BuiltIn\BFE\Parameters`), structural par
 
 ## Data-flow
 
-- **In:** services host starts `bfe.dll` (the `$services`/`UserProcGroup`/`AccountSid` machinery — `services.exe`/`servicesStart.exe` strings in `nk.bin`); RPC calls from `fwpuclnt.dll` sessions ([fwpuclnt dossier](fwpuclnt.md)) — writers in practice: `NEventWatcher.exe`'s per-connection pinholes and (from the APL partition) `CommManager.exe`'s `CommFW` baseline.
+- **In:** services host starts `bfe.dll` (the `$services`/`UserProcGroup`/`AccountSid` machinery — `services.exe`/`servicesStart.exe` strings in `nk.bin`); RPC calls from `fwpuclnt.dll` sessions ([fwpuclnt report](fwpuclnt.md)) — writers in practice: `NEventWatcher.exe`'s per-connection pinholes and (from the APL partition) `CommManager.exe`'s `CommFW` baseline.
 - **Out:** registry persistence (above), `\Device\WfpAle` + `\DosDevices\WfpAle` + `\\.\WfpAle` (utf16 ×31) kernel push, `Global\BFE_Notify_Event_`, `Microsoft\WFP\BFE` trace; IKE coordination via `ikeext.dll` service (`Order=513`, `IKEFlags=64`).
 
-## Verdict (shared with [fwpuclnt dossier](fwpuclnt.md))
+## Verdict (shared with [fwpuclnt report](fwpuclnt.md))
 
 **Verdict — enforcing?** The WFP control plane is fully real and consistently wired end-to-end (`fwpuclnt.dll` → ncalrpc `BFERpcServer` → `bfe.dll` service), but the **factory image is non-enforcing**: the policy store ships **empty** (zero filters/providers/sublayers, persistent *and* boot-time), no Windows-Firewall (MPSVC) engine exists anywhere in the bank, and `ikeext.dll`'s IPsec machinery has no policy to install [proven]. Two ROM-side writers exist — `NEventWatcher.exe` (per-connection IP/port *permit* pinholes only) — and beyond the bank, the APL app `CommManager.exe` carries the platform's **only default-deny baseline** (70 `CommFW` filters; [Connectivity §CommManager](../connectivity.md#commmanager)). So the live question is *runtime state*, not ROM content: if CommManager installs CommFW at startup — and whether its `Block … All` ALE filters are interface-scoped to `Ethernet STP` or bind every interface — decides enforcement for third-party traffic [open]. Decisive test: `FwpmFilterEnum0` dump from the probe app (one trip). Note the synthesis with [field: Moonlight Overdrive PoC-0 — TCP egress worked 6–8 ms, UDP never left the car]: a loaded CommFW would reproduce that signature *exactly* (outbound internet permits are TCP-specific), so the earlier attribution "host-side firewall only" is no longer the sole explanation — both remain live until the filter dump [analysis; the PoC-0 network did have a firewall, so neither theory is refuted].
 

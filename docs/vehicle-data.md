@@ -18,7 +18,7 @@ flowchart LR
     APS & CIF --> APP[3rd-party apps]
 ```
 
-CAN is **not** decoded on the M-CPU — no CAN stack exists in ROM; signals arrive pre-decoded via the SH core (fed by the VCPU over serial — [ipc-buses](ipc-buses.md#sh-core)) as **`NSubCpuEvent`s with numeric EventIDs**, delivered in-process by `NDeviceLib.dll` over the `lpcd`/`lpcrt` ICCom lane ([NDeviceLib dossier](modules/NDeviceLib.md)) — `VehicleFunction.exe` imports no cross-core API directly [analysis: import table, W3]. `VehicleFunction.exe` (boot group g2) is the hub.
+CAN is **not** decoded on the M-CPU — no CAN stack exists in ROM; signals arrive pre-decoded via the SH core (fed by the VCPU over serial — [ipc-buses](ipc-buses.md#sh-core)) as **`NSubCpuEvent`s with numeric EventIDs**, delivered in-process by `NDeviceLib.dll` over the `lpcd`/`lpcrt` ICCom lane ([NDeviceLib report](modules/NDeviceLib.md)) — `VehicleFunction.exe` imports no cross-core API directly [analysis: import table, W3]. `VehicleFunction.exe` (boot group g2) is the hub.
 
 ## 1. The signal catalog — `VehicleFunction.exe` handler classes
 
@@ -79,7 +79,7 @@ The Qt API has **no fuel level / odometer / RPM getters** [analysis] — the sup
 
 Search evidence for RPM [analysis, 2026-12-28]: no `RPM`/`EngineSpeed`/`tachometer` signal string in any of the 407 ROM modules, the VF catalog, the APS API, or the Qt API; the single literal `RPM` hit (`shm.dll`) is the audio file `REC_RPMIC_OUT.pcm` — false positive. **Conclusion (revised 2026-12-29 — see Retractions):** RPM *does* reach the head unit — but only as far as the **SH core**, on the VCPU→SH link, and never into M-CPU software. Community measurement [community]: the VCPU sends RPM to the SH core inside a **35-byte message, bytes 5–6 little-endian, ÷2**; 912 samples matched OBD-II typically within ±2 RPM. Our static side corroborates the pathway: the SH-4 firmware banks were located in the eMMC tail (`0x166000000`/`0x167000000` — [hardware & storage](hardware-storage.md)), and the VCPU feeds the core (UART/CPUCOM mailbox `CPM1:`, [cpucom](modules/cpucom.md)). The original "not in the unit at all" reading applied to the **M-CPU API surface**, which stands: no RPM getter exists in VF/APS/QIVI. Anyone reporting RPM via `PhysicalMemory.dll` was reading the SH-side message flow or SH work buffers out of RAM — now a *specific, reproducible target* (decode the 35-byte VCPU messages in the SH banks), though still fragile per firmware. Added corroboration 2026-12-29: the community's live-observed message table — 224 IDs incl. 88 watched arriving on a real car — contains **no RPM-shaped message for any M-CPU process** ([community message table](#community-message-table)).
 
-Related: [Security](security.md#process-level-access), and the module dossier will land in W3.
+Related: [Security](security.md#process-level-access), and the module report will land in W3.
 
 ## 5. The message table (community) — cross-verified {#community-message-table}
 

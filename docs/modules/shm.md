@@ -1,4 +1,4 @@
-# Module dossier: `shm.dll`
+# Module report: `shm.dll`
 
 **Status:** analyzed
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☐

@@ -1,4 +1,4 @@
-# Module dossier: `NDeviceLib.dll` (sub-CPU client, `NSubCpu*`)
+# Module report: `NDeviceLib.dll` (sub-CPU client, `NSubCpu*`)
 
 **Status:** analyzed (interface + transport lane)
 **Buckets:** ipc-bus / vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑
@@ -36,12 +36,12 @@ app (VF, NEventWatcher) ← NSubCpuEvent (NEvent bus, EventID space)
 
 - **`lpcd.dll`** (present in SWDL bank): CE stream-driver entry-point set + the `iccom_if.dll` string — it *dynamically loads* the ICCom user API [analysis]. **`lpcrt.dll`** (both banks): the runtime that names `LPC1:` [analysis].
 - `NDeviceLib` carries a **`PhysicalMemory.dll`** name string but no static import → candidate dynamic mapping of the RTDS shared aperture for bulk data (open, runtime-checkable) [analysis]. A second consumer of [PhysicalMemory](PhysicalMemory.md) to watch.
-- **RESOLVED 2026-12-28 (W4) — the host process names its lanes.** `NEventWatcher.exe` — the process that *hosts* the `NSubCpuHandler` thread — carries the device strings this library lacks: UTF-16 blocks `I2CCMDRCVEVNT`+`SUB1:`+`ComThread_01`, `USBCMDRCVEVNT`+`SUB2:`+`ComThread_02`, plus `IPC1:` (`ComThread_03/04`) and an LVDS thread class (`NSubCpuDeviceLvds`), and the receive event name `NSUBCPU_RCV_EVENT_NAME_2` = the `EVENT_NAME_2` from the W3 census. `SUB2:` matches `Drivers\BuiltIn\SUBCPU_SCIF` (`Prefix=SUB`, `Index=2`) in the [driver registry](driver-registry.md) — the registry entry, the device open and the handler all line up [analysis: [NEventWatcher dossier](NEventWatcher.md); independent re-grep 2026-12-28].
-- Residual (runtime): which lane carries which payloads (vehicle signals vs the I2C/USB-named command paths vs `IPC1:`/LVDS), and whether `lpcrt`/`LPC1:` is a parallel path or legacy; `CreateFile("SUB2:")` handle snapshot in the probe trip settles it. `NDeviceLib` itself still has no static import or device literal — the device opens live in the *consumer's* handler code, which is consistent with the dossier.
+- **RESOLVED 2026-12-28 (W4) — the host process names its lanes.** `NEventWatcher.exe` — the process that *hosts* the `NSubCpuHandler` thread — carries the device strings this library lacks: UTF-16 blocks `I2CCMDRCVEVNT`+`SUB1:`+`ComThread_01`, `USBCMDRCVEVNT`+`SUB2:`+`ComThread_02`, plus `IPC1:` (`ComThread_03/04`) and an LVDS thread class (`NSubCpuDeviceLvds`), and the receive event name `NSUBCPU_RCV_EVENT_NAME_2` = the `EVENT_NAME_2` from the W3 census. `SUB2:` matches `Drivers\BuiltIn\SUBCPU_SCIF` (`Prefix=SUB`, `Index=2`) in the [driver registry](driver-registry.md) — the registry entry, the device open and the handler all line up [analysis: [NEventWatcher report](NEventWatcher.md); independent re-grep 2026-12-28].
+- Residual (runtime): which lane carries which payloads (vehicle signals vs the I2C/USB-named command paths vs `IPC1:`/LVDS), and whether `lpcrt`/`LPC1:` is a parallel path or legacy; `CreateFile("SUB2:")` handle snapshot in the probe trip settles it. `NDeviceLib` itself still has no static import or device literal — the device opens live in the *consumer's* handler code, which is consistent with the report.
 
 ## Consumers [analysis: import graph]
 
-`VehicleFunction.exe` (vehicle signals) and `NEventWatcher.exe` — with **2,274 imports the dominant consumer**: the M-CPU device-handler host that opens ~25 stream devices (incl. the `SUB<n>:` lanes) and republishes everything as NDeviceLib events; dossier: [NEventWatcher](NEventWatcher.md). (Correction, same pass: NEventWatcher contains **no WLAN stack** — "Melco" here is BT stack + speech codec only; Wi-Fi lives elsewhere, cf. [Connectivity](../connectivity.md).)
+`VehicleFunction.exe` (vehicle signals) and `NEventWatcher.exe` — with **2,274 imports the dominant consumer**: the M-CPU device-handler host that opens ~25 stream devices (incl. the `SUB<n>:` lanes) and republishes everything as NDeviceLib events; report: [NEventWatcher](NEventWatcher.md). (Correction, same pass: NEventWatcher contains **no WLAN stack** — "Melco" here is BT stack + speech codec only; Wi-Fi lives elsewhere, cf. [Connectivity](../connectivity.md).)
 
 ## Homebrew notes
 

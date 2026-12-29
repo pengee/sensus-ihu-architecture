@@ -15,7 +15,8 @@ Purpose: the community now builds for all three SPA-platform IHU generations, bu
 | Performance (third-party proxy) | slowest — a shipping CarPlay product claims 30 fps center / 24 fps DIM | grouped with 3.2 at 45/30 fps [community: ihudeployment product claims, relayed in aoihu `RESEARCH.md`] | 45/30 [community, same source] — "faster" also reported [community: aoihu] |
 | RAM | unknown | unknown | **2,076 MiB** [field: SensusProbe `platform_notes.md`] |
 | GPU | unknown | unknown | PowerVR **Rogue (RGX)** — proven (W6: `DDI_RGX.dll` Renesas DDK, no SGX libraries), user-mode **OpenGL ES 3.0** [verified: [media & graphics §GPU identity](media-graphics.md#gpu-identity-closes-oq15)] |
-| Dump/tool coverage | no dump; **ihu-emmc-dump refuses it** (targets A15) [community: README] | no dump | **full eMMC/NOR dump** — this entire wiki [verified] |
+| eMMC tail layout | **FGHD sound bank + ANC variant table at `0x16C000000`** — a community owner reports both, structure-identical, from their 3.0 dump (container `FGFT` end differs per unit: `0x169190A900` vs our `0x16919440C`) [community: 3.0 dump owner, 2026-12-29] | unknown | [verified: hardware & storage](hardware-storage.md) |
+| Dump/tool coverage | no **published** dump; **ihu-emmc-dump refuses it** (targets A15) [community: README] — but at least one private capture exists (the ANC/FBHD cross-check above) | no dump | **full eMMC/NOR dump** — this entire wiki [verified] |
 | Homebrew | runs the same WEC7 ARMv7 binaries (see §ABI) — AA+ ships a separate **beta repo** for non-3.2 [community: AA+ README/DETAILS] | same lane, untested | everything demonstrated (SensNES/SensNES9X on-car) [field] |
 
 ## Runtime detection (the pattern AA+ actually uses)

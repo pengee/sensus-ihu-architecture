@@ -46,7 +46,7 @@ ROLES = {
                           "hub reading: iPod/iAP + BT device "
                           "event wiring to the HMI", "medium"),
     "DIMManager.exe": ("Driver Information Manager display service (see "
-                       "[DIMManager dossier](DIMManager.md))", "high"),
+                       "[DIMManager report](DIMManager.md))", "high"),
     "DLNA.exe": ("DLNA media server/renderer", "high"),
     "DTS.exe": ("DataServer: USB data import/export, GPX/VUPX route transfer, "
                 "SWDL module data", "high"),
@@ -67,7 +67,7 @@ ROLES = {
     "Messaging.exe": ("SMS/e-mail messaging service", "high"),
     "OTAManager.exe": ("OTA package manager (uses InstallDataValidationLib)", "high"),
     "Player.exe": ("Media player (USB/DVD, Gracenote tagging via gnsdk_*)", "high"),
-    "QtArbiter.exe": ("Qt app lifecycle + package manager (dossier "
+    "QtArbiter.exe": ("Qt app lifecycle + package manager (report "
                       "maintained separately)", "high"),
     "QtPreloader.exe": ("Qt runtime pre-warm helper: instantiates QML/network/"
                         "media objects before first app launch", "high"),

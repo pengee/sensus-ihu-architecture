@@ -26,7 +26,7 @@ import pefile
 
 BANKS = ["RAMIMAGE", "RAMIMAGE2", "SWDL", "SWDL2"]
 
-# First match wins. Heuristic triage only — corrected by manual dossiers.
+# First match wins. Heuristic triage only — corrected by manual reports.
 BUCKETS = [
     (r"(?i)^(vehiclefunction|appsettinglib|ivie|qtvicoria|vfunc)", "vehicle"),
     (r"(?i)^(ipilib|nevent|nproc|shm\.dll|iccom|eventsr|ipc)", "ipc-bus"),
@@ -136,7 +136,7 @@ def main():
           "",
           "??? warning \"Generated file — do not edit by hand\"",
           '    Regenerate: `python tools/inventory.py <extract-dir> .` '
-          "(`generated %s`). Buckets are heuristic triage; dossiers override." % inv["generated_utc"],
+          "(`generated %s`). Buckets are heuristic triage; reports override." % inv["generated_utc"],
           "",
           "Evidence base: IHU 3.2 full eMMC capture, RAMIMAGE bank A unless noted.",
           "¹ First 12 hex chars of the file's SHA-256 (full hashes in the local JSON inventory).",

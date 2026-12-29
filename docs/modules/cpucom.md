@@ -1,4 +1,4 @@
-# Module dossier: `cpucom.dll` (kernel, `CPM1:`)
+# Module report: `cpucom.dll` (kernel, `CPM1:`)
 
 **Status:** analyzed (surface)
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☑
@@ -10,7 +10,7 @@ The **kernel-side provider of the `CPM1:` device** — RTDS "CpuCom": cross-core
 
 ## Interface (as exported)
 
-Stream-driver surface `CPM_Init / CPM_Open / CPM_Close / CPM_Deinit / CPM_IOControl`; services the ioctls used by user mode ([iccom_if dossier](iccom_if.md)): `SEND(1)`, `RECEIVE(2)`, `MEMALLOC(5)`, `MEMFREE`. [analysis]
+Stream-driver surface `CPM_Init / CPM_Open / CPM_Close / CPM_Deinit / CPM_IOControl`; services the ioctls used by user mode ([iccom_if report](iccom_if.md)): `SEND(1)`, `RECEIVE(2)`, `MEMALLOC(5)`, `MEMFREE`. [analysis]
 
 ## Internals worth knowing
 

@@ -12,7 +12,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `QtPreloader.exe` | 17 KB | Qt runtime pre-spawn | W4 | |
 | `WatchDog.exe` | 9 KB | app watchdog | W4 | |
 | `RSM.exe` | 354 KB | Resource Manager (`RESOURCE_MANAGER` IPI domain) | W4 | |
-| `DIMManager.exe` | 1.5 MB | cluster content zones over APIX2 ([dossier](modules/DIMManager.md)) | W4 | ☑ |
+| `DIMManager.exe` | 1.5 MB | cluster content zones over APIX2 ([report](modules/DIMManager.md)) | W4 | ☑ |
 | `IVIExtension.dll` | 527 KB | **release** Qt IVI extension (we previously had only debug copies — parity check owed) | W4 | |
 | `Diag.exe` | 6.1 MB | diagnostics hub: UDS tunnel, sensor record, service history ([report](modules/Diag.md)) | W7 | ☑ |
 | `OTAManager.exe` | 424 KB | OTA client | W7 | ☑ |
@@ -20,7 +20,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `FIM.exe` | 356 KB | **service-backend/telematics hub proxy** (`FIM_CmdClient`/`HubClient` TCP, `FIMSendChart` telemetry, encrypted NVM via UBIQ `SecureFileManagerLib`) — *not* an install manager ([correction](store-install-chain.md#corrections-forced-by-this-pass)) | ✔ W4 | |
 | `HFDebugIF.exe` | 19 KB | engineering debug interface — small, high-value for W7 | W7 | |
 | `MapUpdate.exe` | 2.2 MB | Navi map-data updates | W5 | |
-| `AndroidAuto.exe` + `AndroidAutoAdapter.dll` | 1.7+1.2 MB | **official Android Auto receiver** (Google GAL/receiver-lib, 2020 build) — wired AOAP + mutual-TLS accessory auth; [dossier](modules/AndroidAuto.md) | ✔ W5 | ☑ |
+| `AndroidAuto.exe` + `AndroidAutoAdapter.dll` | 1.7+1.2 MB | **official Android Auto receiver** (Google GAL/receiver-lib, 2020 build) — wired AOAP + mutual-TLS accessory auth; [report](modules/AndroidAuto.md) | ✔ W5 | ☑ |
 | `WLAN.exe` | 506 KB | WLAN control — pure IPI client (radio is SH-side; confirms Moonlight Overdrive findings) | W5 | ☑ |
 | `BT.exe` | 1.6 MB | Bluetooth app (`BTAPI4` client) | W5 | |
 | `Telematics.exe` | 1.9 MB | PSIM modem manager | W5 | |

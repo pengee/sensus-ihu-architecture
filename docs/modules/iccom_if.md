@@ -1,4 +1,4 @@
-# Module dossier: `iccom_if.dll`
+# Module report: `iccom_if.dll`
 
 **Status:** deep
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☐ / FAT `\SD2\APL` ☐
@@ -24,7 +24,7 @@ Kernel `CPM1:` ioctls observed (raw codes): [analysis]
 |---|---|---|
 | 1 | `IOCTL_CPUCOM_SEND` | send message; in-buffer 0x24 B: `{dst word, args, sender procId (GetKData(8)), payload ptr/len (len ≤ 0x7E4 = 2020 B), reply ptr/len}` |
 | 2 | `IOCTL_CPUCOM_RECEIVE` | fetch reply; in 0x24 B → out 0x18 B |
-| 5 | `IOCTL_CPUCOM_MEMALLOC` | shared-memory allocation `{size, physaddr}` (both page-aligned) — used by `SharedMem.dll`, see its dossier |
+| 5 | `IOCTL_CPUCOM_MEMALLOC` | shared-memory allocation `{size, physaddr}` (both page-aligned) — used by `SharedMem.dll`, see its report |
 
 ## Named touchpoints
 

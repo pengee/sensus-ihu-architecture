@@ -1,4 +1,4 @@
-# Module dossier: `SharedMem.dll`
+# Module report: `SharedMem.dll`
 
 **Status:** analyzed
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☐

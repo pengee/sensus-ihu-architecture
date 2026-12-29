@@ -58,30 +58,32 @@ nav:
   - Sources & Credits: sources.md
   - Modules:
       - Module Index: modules/index.md
-      - OS File Index: modules/files-index.md
-      - IPI Event Catalog: modules/ipi-event-catalog.md
-      - Bus Import Graph: modules/import-graph.md
-      - Driver Registry: modules/driver-registry.md
-      - "Dossiers: iccom_if": modules/iccom_if.md
-      - "Dossiers: cpucom": modules/cpucom.md
-      - "Dossiers: MmngrDrv": modules/MmngrDrv.md
-      - "Dossiers: SharedMem": modules/SharedMem.md
-      - "Dossiers: shm": modules/shm.md
-      - "Dossiers: NStandardLib": modules/NStandardLib.md
-      - "Dossiers: NEventBaseLib": modules/NEventBaseLib.md
-      - "Dossiers: IPILib": modules/IPILib.md
-      - "Dossiers: NDeviceLib": modules/NDeviceLib.md
-      - "Dossiers: AppSettingLib": modules/AppSettingLib.md
-      - "Dossiers: VehicleFunction": modules/VehicleFunction.md
-      - "Dossiers: PhysicalMemory": modules/PhysicalMemory.md
-      - "Dossiers: DIMManager": modules/DIMManager.md
-      - "Dossiers: QtArbiter": modules/QtArbiter.md
-      - "Dossiers: NEventWatcher": modules/NEventWatcher.md
-      - "Dossiers: AndroidAuto": modules/AndroidAuto.md
-      - "Dossiers: bfe": modules/bfe.md
-      - "Dossiers: fwpuclnt": modules/fwpuclnt.md
-      - "Dossiers: GraphicsLib": modules/GraphicsLib.md
-      - "Dossiers: Diag": modules/Diag.md
-      - APL Import Map: modules/apl-imports.md
-      - APS Field Layout: modules/aps-layout.md
-      - Dossier Template: modules/TEMPLATE.md
+      - Module Reports:
+          - AndroidAuto: modules/AndroidAuto.md
+          - AppSettingLib: modules/AppSettingLib.md
+          - bfe: modules/bfe.md
+          - cpucom: modules/cpucom.md
+          - Diag: modules/Diag.md
+          - DIMManager: modules/DIMManager.md
+          - fwpuclnt: modules/fwpuclnt.md
+          - GraphicsLib: modules/GraphicsLib.md
+          - iccom_if: modules/iccom_if.md
+          - IPILib: modules/IPILib.md
+          - MmngrDrv: modules/MmngrDrv.md
+          - NDeviceLib: modules/NDeviceLib.md
+          - NEventBaseLib: modules/NEventBaseLib.md
+          - NEventWatcher: modules/NEventWatcher.md
+          - NStandardLib: modules/NStandardLib.md
+          - PhysicalMemory: modules/PhysicalMemory.md
+          - QtArbiter: modules/QtArbiter.md
+          - SharedMem: modules/SharedMem.md
+          - shm: modules/shm.md
+          - VehicleFunction: modules/VehicleFunction.md
+      - Generated Tables:
+          - APL Import Map: modules/apl-imports.md
+          - APS Field Layout: modules/aps-layout.md
+          - Driver Registry: modules/driver-registry.md
+          - Import Graph: modules/import-graph.md
+          - IPI Event Catalog: modules/ipi-event-catalog.md
+          - OS File Index: modules/files-index.md
+      - Report Template: modules/TEMPLATE.md

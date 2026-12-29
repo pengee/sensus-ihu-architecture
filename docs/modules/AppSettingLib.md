@@ -1,4 +1,4 @@
-# Module dossier: `AppSettingLib.dll` (APS — settings + vehicle shared memory)
+# Module report: `AppSettingLib.dll` (APS — settings + vehicle shared memory)
 
 **Status:** analyzed (mechanism + generated field layout)
 **Buckets:** ipc-bus / vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑

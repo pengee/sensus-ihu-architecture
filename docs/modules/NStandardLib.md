@@ -1,4 +1,4 @@
-# Module dossier: `NStandardLib.dll` (focus: `NProcSharedMemory`)
+# Module report: `NStandardLib.dll` (focus: `NProcSharedMemory`)
 
 **Status:** analyzed (focused pass)
 **Buckets:** platform-lib — **Present in:** RAMIMAGE ☑ / SWDL ☑

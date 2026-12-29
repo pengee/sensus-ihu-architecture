@@ -1,7 +1,7 @@
 # Module index
 
 ??? warning "Generated file — do not edit by hand"
-    Regenerate: `python tools/inventory.py <extract-dir> .` (`generated 2026-12-28T23:35:19Z`). Buckets are heuristic triage; dossiers override.
+    Regenerate: `python tools/inventory.py <extract-dir> .` (`generated 2026-12-28T23:35:19Z`). Buckets are heuristic triage; reports override.
 
 Evidence base: IHU 3.2 full eMMC capture, RAMIMAGE bank A unless noted.
 ¹ First 12 hex chars of the file's SHA-256 (full hashes in the local JSON inventory).

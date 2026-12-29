@@ -1,4 +1,4 @@
-# Module dossier: `<name.dll>`
+# Module report: `<name.dll>`
 
 **Status:** triaged / analyzed / deep
 **Buckets:** (from inventory) — **Present in:** RAMIMAGE ☑ / SWDL ☐ / FAT `\SD2\APL` ☐

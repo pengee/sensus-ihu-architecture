@@ -1,4 +1,4 @@
-# Module dossier: `PhysicalMemory.dll` (kernel raw-RAM mapper)
+# Module report: `PhysicalMemory.dll` (kernel raw-RAM mapper)
 
 **Status:** analyzed (complete — 15 functions total)
 **Buckets:** security / graphics / vehicle-data (myth) — **Present in:** RAMIMAGE ☑ / SWDL ☑

@@ -1,4 +1,4 @@
-# Module dossier: `QtArbiter.exe` (app lifecycle + memory arbiter, `\SD2\APL`)
+# Module report: `QtArbiter.exe` (app lifecycle + memory arbiter, `\SD2\APL`)
 
 **Status:** analyzed (IDA deep pass 2026-12-29, W4)
 **Buckets:** app-platform — **Present in:** `\SD2\APL` (FAT p3)
@@ -30,11 +30,11 @@ Proven negative on the binary [analysis]: (a) none of the install/update/uninsta
 
 ## Arbitration (why one app yields to another)
 
-Adjacent to the manifest block sits the memory-monitor policy — `MemMonitorTime`, `NormalTimeout`, `RequestFreeTimeout`, `RequestTermTimeout`, `ForceTermTimeout`, `RequestTermPercent`, `ForceTermPercent` [analysis: same string block]: a graduated pressure ladder — wait → ask apps to free memory → request termination → force termination, with per-app budgets via `UseApplicationMemory`. Cooperative members implement the handshake QtArbiter drives through IPI: `IPI_RequestStopProcessingEvent` → app → `IPI_UnknownExtIF::NotifyStopProcessingFinEvent` [analysis: imports]. Process health via `NProcSanityEvent` + `NotifyProcessAbend` + `toolhelp` sweeps. Launch goes through `NProcessManager` (NEventBaseLib, [dossier](NEventBaseLib.md)) — no direct `CreateProcess` import [analysis].
+Adjacent to the manifest block sits the memory-monitor policy — `MemMonitorTime`, `NormalTimeout`, `RequestFreeTimeout`, `RequestTermTimeout`, `ForceTermTimeout`, `RequestTermPercent`, `ForceTermPercent` [analysis: same string block]: a graduated pressure ladder — wait → ask apps to free memory → request termination → force termination, with per-app budgets via `UseApplicationMemory`. Cooperative members implement the handshake QtArbiter drives through IPI: `IPI_RequestStopProcessingEvent` → app → `IPI_UnknownExtIF::NotifyStopProcessingFinEvent` [analysis: imports]. Process health via `NProcSanityEvent` + `NotifyProcessAbend` + `toolhelp` sweeps. Launch goes through `NProcessManager` (NEventBaseLib, [report](NEventBaseLib.md)) — no direct `CreateProcess` import [analysis].
 
 ## Homebrew notes
 
-- Our store/VBF pipeline already rides this machinery (SensNES/SensNES9X live) — this dossier documents **every manifest key the arbiter reads**, so manifests can be authored precisely: notably `AudioOutputPriority` (audio arbitration — relevant to emulator sound) and `UseApplicationMemory` (how aggressively your app gets reaped).
+- Our store/VBF pipeline already rides this machinery (SensNES/SensNES9X live) — this report documents **every manifest key the arbiter reads**, so manifests can be authored precisely: notably `AudioOutputPriority` (audio arbitration — relevant to emulator sound) and `UseApplicationMemory` (how aggressively your app gets reaped).
 - Long-running apps should answer the stop-processing handshake (cooperative exit) to avoid `ForceTermTimeout` kills mid-note.
 - No signature gate means community package tooling can produce valid packages entirely offline — the gate is format + version declarations.
 

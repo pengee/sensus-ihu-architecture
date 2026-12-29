@@ -1,4 +1,4 @@
-# Module dossier: `NEventBaseLib.dll`
+# Module report: `NEventBaseLib.dll`
 
 **Status:** analyzed
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☑
@@ -20,7 +20,7 @@ The **inter-process event bus** of the M-CPU (Nokia-platform heritage): typed ev
 | `NProcessManager` | process registry (register/unregister current process; bitmask source) |
 | `NProcFuncStub` | RPC-style stub dispatching ("ParseMsg Error", "Rcv Error") |
 
-All bus storage is `NProcSharedMemory` (imports of its vtable/Open/Alloc visible in-module [analysis]) → i.e. named WEC7 mappings again — see [NStandardLib dossier](NStandardLib.md).
+All bus storage is `NProcSharedMemory` (imports of its vtable/Open/Alloc visible in-module [analysis]) → i.e. named WEC7 mappings again — see [NStandardLib report](NStandardLib.md).
 
 ## Data-flow edges
 

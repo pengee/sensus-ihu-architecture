@@ -15,7 +15,7 @@ Evidence base: OpenIHU / sensus-sdk / SensusProbe field docs + IDA pass on `QtAr
 
 ## The app host: `QtArbiter.exe`
 
-Deep pass published as [QtArbiter dossier](modules/QtArbiter.md) (W4). The load-bearing facts:
+Deep pass published as [QtArbiter report](modules/QtArbiter.md) (W4). The load-bearing facts:
 
 - **Install/update/uninstall are phase state machines** over ZIPs staged in `\HDD7\apl` (`.zip` in, `.del` processed). Checks performed: HDD size, `ManifestFile.ini` presence, declared versions — **nothing cryptographic** [analysis: phase vftables + whole-binary sweep]. Package identity is a DWORD `pkgid` with a per-app `QtXMLConfig` database.
 - **`ManifestFile.ini` full key set** (from the arbiter's own string table, superseding the partial community list): `FormatVersion`, `PackageID`, `PartNumber`, `QtVersionRequirement`, `TileTemplate`, `ApplicationCategory`, `ApplicationName` (+ `ApplicationName<LANGUAGE>` ~40 locales + `ApplicationNameTTS`), `ApplicationVersion`, `AudioOutputPriority`, `UseApplicationMemory`, `IconPath`/`IconPathOTA`/`IconPathMinimized`, `ServiceProcessName%d`/`ServicePriorityLevel%d` (indexed background services), `ViewProcessName`, `SnapshotLogLevel`, `InternetNavi`. Format remains **UTF-16LE with BOM** [community: OpenIHU qt-apps].

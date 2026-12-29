@@ -1,4 +1,4 @@
-# Module dossier: `VehicleFunction.exe` (vehicle-signal hub)
+# Module report: `VehicleFunction.exe` (vehicle-signal hub)
 
 **Status:** analyzed (interfaces + wiring)
 **Buckets:** vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑ (boot group g2)
@@ -15,7 +15,7 @@ The single hub between the vehicle and the head unit: receives **decoded CAN sca
 | `AppSettingLib.dll` | **596** | 233 × `APS_UserDataEditor::Set*` (writes), 159 × `LocalConfigGetter`, 99 × `UserDataSetting`, 96 × `CarConfigGetter` reads |
 | `IPILib.dll` | 129 | `IPI_VFRequestEventReceiver` (inbound requests), `IPI_Unknown{Request,Reply}EventReceiver`, **100+ `IPI_TELEM*` handlers — VF also relays telematics↔WLAN/PSIM commands** |
 | `NEventBaseLib.dll` | 6 | `NEventHandler` (Push/Post/EventWaitLoop) |
-| `NDeviceLib.dll` | 2 | **`NSubCpuEventCallback`** + `NDeviceLibInitializer` — the SH-core signal inlet ([dossier](NDeviceLib.md)) |
+| `NDeviceLib.dll` | 2 | **`NSubCpuEventCallback`** + `NDeviceLibInitializer` — the SH-core signal inlet ([report](NDeviceLib.md)) |
 | `UICommonLib.dll` | — | FDB service base (`UserInterfaceCommon`, chart events) |
 | `NStorageLib.dll` | 10 | `NBackupEventCallback` (backup/restore of VF state) |
 | `AuditLogLib.dll` | 1 | audit trail |

@@ -1,4 +1,4 @@
-# Module dossier: `MmngrDrv.dll` (kernel, `MEM0:`)
+# Module report: `MmngrDrv.dll` (kernel, `MEM0:`)
 
 **Status:** analyzed (surface)
 **Buckets:** storage/graphics plumbing — **Present in:** RAMIMAGE ☑ / SWDL ☑
