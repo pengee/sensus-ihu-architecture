@@ -8,7 +8,7 @@
 
 The name is inherited from the [NEventBaseLib](NEventBaseLib.md) subscriber class (`NEventWatcher` = the bus watcher that dispatches queued events to `NEventHandler`s), but the process is **not a passive watcher**: it is the M-CPU **device-handler host** — the one process that opens the hardware stream devices of (nearly) every subsystem and republishes all of it as `NDeviceLib` events onto the NEvent bus. Verified in-image: handler classes (`NSystemHandler`, `NBTManagerHandler`, `NTelephoneHfpDevice`, `NDiskHandler`, `NFileHandler`, `NAppleDeviceHandler`, `NAudioPlayerDeviceDShow`, `NDiagHandler`, `NSubCpuHandlerSPA`, `NMostHandler`…) plus `CreateFile`/`IOControl` targets for ~25 device namespaces (table below). It is the **only** importer of `BTAPI4` (the whole Bluetooth stack), the **only** importer of the Melco codecs and `FATUTIL` (client-side), and by far the largest `NDeviceLib` consumer (2,274 imports vs 300 for HMIManager). Candidate role from W3 resolved: **the platform service host the task hypothesized — sub-CPU lane, storage/device notifications, Bluetooth/telephony, media engine, connectivity, and the diag control surface all terminate here** [analysis: imports + class-name string histogram + device-open strings].
 
-The vocabulary is Japanese-market (Melco/Mitsubishi lineage, codename **VICTORIA4**): DSRC/"Lampa", ETC, UTMS infrared beacons, RACS, FM-multiplex VICS, i-mode push, SiriusXM — dormant-but-present in the Volvo SPA build next to the European TMC/MOST paths [analysis: strings].
+The vocabulary is Japanese-market (Melco/Mitsubishi lineage, codename **VICTORIA4**): DSRC/"Lampa", ETC, UTMS infrared beacons, RACS, FM-multiplex VICS, i-mode push, SiriusXM — present in the Volvo SPA build next to the European TMC/MOST paths [analysis: strings]. VICS graphics are live in a Japanese-market car.
 
 ## Interface (as exported)
 
@@ -49,7 +49,7 @@ Counts are import-name buckets (some rounding where classes share prefixes) [ana
 | `NDisk*` | 59 | CD/DVD mech + disk state | `NDiskStatusEvent`, `NDiskFileEvent`, `NDiskUpdateEvent`, `NDiskErrorEvent` |
 | `NSensor*` (+`NGyro`) | 57 | accelerometer/gyro + sensor blackbox | `NSensorEvent`, `NSensorData100ms`, `NSensorLogFile`, `NSensorDataAccess` |
 | `NBTManager*` / `NBt*` | 102 | BT manager (inquiry/auth/device state) + media/data (A2DP/SBC, SPP, OPP, audio stream stats) | `NBTManagerAuthenticationEvent`, `NBtAudioStreamStatEvent`, `NBtSppDataEvent`, `NBtObjOppDataEvent` |
-| `NFMM*`/`NTMC*`/`NRACS*`/`NUTMS*`/`NBeacon*` | 177 | traffic-data receivers: FM-multiplex (VICS), RDS-TMC, RACS, UTMS beacon | `NFMMReceivableChEvent`, `NTMCPacketEvent`, `NUTMSDataEvent` (`UTMS_ZUKEI_*` = jam data), `NBeaconStatusEvent` |
+| `NFMM*`/`NTMC*`/`NRACS*`/`NUTMS*`/`NBeacon*` | 177 | traffic-data receivers: FM-multiplex (VICS), RDS-TMC, RACS, UTMS beacon | `NFMMReceivableChEvent`, `NTMCPacketEvent`, `NUTMSDataEvent` (`UTMS_ZUKEI_*` = VICS graphics), `NBeaconStatusEvent` |
 | `NAud*`/`NVid*`/`NMultimedia*`/`NMedia*` | ~80 | playback event plane (this process **is** the player engine — see below) | `NAudPlayFileInfoEvent`, `NVidPlayDLNASrcCacheStateEvent`, `NMultimediaStatusEvent`, `NMultimediaFolderItemInfoEvent` |
 | `NInternet*`/`NIPNetwork*` | 72 | connectivity: RAS dial variants, PDP, i-mode push, signal level | `NInternetConnectPdpEvent`, `NInternetConnectImodePushEvent`, `NIPNetworkCdcMngElementEvent` |
 | `NUsb*`/`NHDD*` | 53 | USB storage/hub/overcurrent, HDD state | `NUsbStorageDeviceEvent`, `NUsbOverCurrentEvent`, `NHDDStatEvent` |
@@ -93,7 +93,7 @@ Confirmed by owner-class strings adjacent to the device token [analysis: string 
 | `DRF1:` | `NBackupHandler` (`InitNorInfo: IOControl(DRF_GET_DEV_INFO)`) | backup-area NOR device ("BKSYSERR" log tag) |
 | `FMD1:`, `sFMS1:` | `NFMMHandler` (tuner thread, `NFMMSetPLLThread`) | FM-multiplex tuner device/system |
 | `TMC1:` | `NTMCHandlerSubCpu` (via `NSubCpuHandler`) | RDS-TMC tuner behind the sub-CPU |
-| `BCO1:` | `NBeaconHandler` (`NUTMSRecvDataFunc`!) | UTMS roadside **infrared beacon** receiver (Japan VICS precursor) |
+| `BCO1:` | `NBeaconHandler` (`NUTMSRecvDataFunc`!) | UTMS roadside **infrared beacon** receiver (one of the channels of Japan's VICS) |
 | `ETC1:` | `NETCHandler` (toll info, buzzer) + `NETCDeviceDsrc` | ETC toll unit, ETC-over-DSRC variant |
 | `MLB1:` | `NMostHandler` (`StartMostHighProtocol`, "MLB not found") | MOST bus interface ("MOST Logic Box") |
 | `MON1:`, `LVS1:`, `DTD1:`, `CMU1:` | `NMonitorHandler`/`NMonitorHandlerSPA` (`CMU_DIST_PARAM_REAR_CAMERA_EVENT`, HDCP auth, signal auto-detect) | external video input chain: monitor/LVDS input/DTD device/camera unit |
@@ -147,7 +147,7 @@ What actually transits this process, from the codec + stack + cache trio:
 | `+CPMS:` / `AT+CPMS=?` + `NTelephoneHfpDevice::ParseAtCmdCpms…` | ASCII | the `CPMS:` string = HFP AT command, not a `CPM*:` device |
 | `NBtDunHandler::OnActivateDevice() ActivateDevice` + `Drivers\BuiltIn\BT_DUN` | ASCII | this process `ActivateDevice()`s a driver at runtime — dynamic driver activation exists |
 | `L: [MMOSTHandler::StartMostHighProtocol] FindFirstDevice MLB not found.` | ASCII | MOST bus handler (`MLB1:`) |
-| `NBeaconHandler::NUTMSRecvDataFunc NUTMSDataEvent:UTMS_ZUKEI_2 Create fail` | ASCII | "Beacon" = UTMS IR traffic beacon (`ZUKEI` = jam) |
+| `NBeaconHandler::NUTMSRecvDataFunc NUTMSDataEvent:UTMS_ZUKEI_2 Create fail` | ASCII | "Beacon" = UTMS IR traffic beacon (`ZUKEI` = 図形, "graphic") |
 | `NDsrcDevice::GetNexusStatus` / `GetCardStatus` / `SetEtcUnitInfo` | ASCII | DSRC unit + ETC card state → `NDsrc*` is the online/tolling channel |
 | `NBTManagerHandler::StartHandler I/F version mismatch for HCI` | ASCII | `XBC1:` = BT stack HCI interface |
 | `NInternetNetworkAdapterThread : … CreateFile NDISIO failed` + `BTCENDIS1` | ASCII | adapter monitor incl. BT-PAN |
@@ -176,5 +176,10 @@ What actually transits this process, from the codec + stack + cache trio:
 
 ## Evidence log (dated, append-only)
 
+- 2026-12-29 — `ZUKEI` = 図形, "graphic": probably the [simple graphics](https://www.vics.or.jp/en/structure/display/) of VICS, Japan's traffic information service. They pop up while driving in a Japanese-market V90 with an IHU 3.2 [field: owner's observation, no log or photo].
 - 2026-12-28 — coordinator spot-check (independent re-grep of the RAMIMAGE image): `SUB1:`/`SUB2:`/`IPC1:`/`XBC1:`…`DRF1:` present UTF-16-only (ASCII zero); `SUB2:` sits in one block with `USBCMDRCVEVNT`+`ComThread_02`, `SUB1:` with `I2CCMDRCVEVNT`+`ComThread_01` (device-map row corrected accordingly — an earlier reconstructed `SBCMDRCVEVNT` form does not exist); `NSUBCPU_RCV_EVENT_NAME_2` ✓; `SYS_GET_INAP375T_STAT` ✓; `+CPMS:` ✓; bank-wide importer sweep confirms `NEventWatcher.exe` is the sole non-`btapi4.dll` importer of `BTAPI4` ✓.
 - 2026-12-28 — first dossier. pefile census: 3,592 imports/20 DLLs (NDeviceLib 2,274 bucketed above), 30 exports (template helpers), link time 2019-02-07; ASCII+UTF-16LE sweep (16,739 + 2,146 strings); class-prefix histogram → device-handler-host verdict; `SYS1:` ioctl set (15 `SYS_*`) incl. `SYS_GET_INAP375T_STAT`; device-handle map (~25 devices, owner-class adjacent strings); `CPMS:` = AT command myth-bust; `NSUBCPU_RCV_EVENT_NAME_2` identified; sole-consumer checks (BTAPI4/Melco/FATUTIL) across 407-module bank; peers via NDeviceLib import counts; no launch entry in default.hv.
+
+## Retractions
+
+- 2026-12-29 — `ZUKEI` is "graphic", not "jam"; the infrared beacons are a VICS channel, not a precursor; VICS graphics are not dormant in a Japanese-market car.
