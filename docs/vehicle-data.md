@@ -10,16 +10,15 @@ Evidence base: IHU 3.2 dump; static study 2026-12-28 (string sweeps across all 4
 flowchart LR
     CAN[(CAN / vehicle)] --> VCPU[VCPU<br/>CAN decode]
     VCPU -->|serial| SHC[SH-core<br/>relay + audio/ANC]
-    SHC -->|ICCom mailbox| ICC[iccom_if.dll / shm.dll]
-    ICC --> IPI[IPI events / NEvent bus]
-    IPI --> VF[VehicleFunction.exe<br/>~140 VF signal handlers]
-    VF -->|APS_SharedMem* regions| APS[AppSettingLib.dll<br/>2,429 accessors]
+    SHC -->|"CPM1: mailbox"| LPCD["lpcd driver + NDeviceLib<br/>NSubCpuEvent (EventID)"]
+    LPCD --> VF[VehicleFunction.exe<br/>~140 VF signal handlers]
+    VF -->|APS_UserDataEditor Set*| APS[AppSettingLib.dll<br/>2,429 accessors, layouts known]
     VF --> CIF[QtVictoriaIF.dll + IVIExtension.dll<br/>QVICIF / QIVI Qt API]
     VF -->|IPI Notify events| PEER[Navi / HMIManager / Telematics]
     APS & CIF --> APP[3rd-party apps]
 ```
 
-CAN is **not** decoded on the M-CPU — no CAN stack exists in ROM; signals arrive pre-decoded via the SH core (fed by the VCPU over serial — [ipc-buses](ipc-buses.md#sh-core)) as events with numeric IDs [analysis + community]. `VehicleFunction.exe` (boot group g2) is the hub.
+CAN is **not** decoded on the M-CPU — no CAN stack exists in ROM; signals arrive pre-decoded via the SH core (fed by the VCPU over serial — [ipc-buses](ipc-buses.md#sh-core)) as **`NSubCpuEvent`s with numeric EventIDs**, delivered in-process by `NDeviceLib.dll` over the `lpcd`/`lpcrt` ICCom lane ([NDeviceLib dossier](modules/NDeviceLib.md)) — `VehicleFunction.exe` imports no cross-core API directly [analysis: import table, W3]. `VehicleFunction.exe` (boot group g2) is the hub.
 
 ## 1. The signal catalog — `VehicleFunction.exe` handler classes
 
@@ -44,8 +43,9 @@ The de-facto C++ API over named shared memory, used by Volvo apps *and* by the Q
 - Regions (`NProcSharedMemory` names, no ACL): `APS_SharedMemMemory`, `APS_SharedMemMemoryUserData`, `APS_SharedMemMemoryProfileData` (+ `…Sub`, `…SyncObj*` variants) [analysis: string catalog]
 - Accessor classes: `APS_SharedMemoryCarConfigGetter`, `APS_SharedMemoryLocalConfigGetter`, `APS_SharedMemoryUserDataPersonalSettingsGetter`, `APS_SharedMemoryGetter` (+ Setter twins — **the bus is read/write**; treat as read-only in apps)
 - **2,429 unique Get/Set methods** [analysis: export enumeration]. Vehicle-relevant examples: `GetFuel` (type), `GetFuelTankVolume`, `GetFuelOperatedAdditionalHeater`, `GetCurrentFuelConsumption`, `GetAvgFuelConsumption`, `GetTirePressure`, `GetOilLevelSensor`, `GetTyrePressureMonitoringSystem`, `GetAdjustableSpeedLimiter`, `GetMaxVehicleSpeedLimitation`, `GetAutomaticLockingBySpeed`, `GetDistanceAlert`, `GetAddFuelHeterData`, unit getters (`GetSpeedUnit*`, `GetFuelConsumptionUnit*`, `GetPressureUnit*`)
+- **Field offsets are now recovered statically:** every accessor compiles to `lock → base=*(this+4) → *(T*)(base+CONST)` (IDA-verified pattern; the constant is sometimes split across two `ADD`s) — **1,118/2,429** offsets auto-extracted into the generated **[APS field layout](modules/aps-layout.md)**. Anchors: `GetFuel` (fuel *type*) = `CarConfig`+`0xAFA` inside a coherent u8 config block (`GetEngine` `0xAF9`, `GetFuelTankVolume` `0xB00`, `GetPropulsionType` `0xB02`); `Get/SetTirePressure` = `UserDataPersonalSettings`+`0x10C6` (profile-indexed) [analysis: IDA + capstone, 2026-12-28].
 
-**Fuel level specifically:** VF processes it (indication + warning handlers) and Navi receives `IPI_Navi::NotifyLowFuel`, but the APS accessor set exposes **consumption and configuration, not a live gauge percentage** — the gauge value likely lives in an unlabeled region/field or event payload [inferred]. Locating it is the top W3 item; runtime test: open the three regions and correlate with the gauge → [open questions](open-questions.md).
+**Fuel level specifically — settled statically: it is not in APS.** VF holds the `FuelLevelIndication`/`FuelLevelWarning` handlers and Navi receives `IPI_Navi::NotifyLowFuel`, but across all 2,429 accessors **no fuel-level setter or field exists** — the gauge percentage never enters shared memory; only consumption values and tank *configuration* do [analysis: setter census over VF's 233 `APS_UserDataEditor::Set*` imports]. Locating the live value is therefore an **event-capture** job — procedure below.
 
 ## 3. Official Qt layer — QIVI / QVICIF
 
@@ -81,20 +81,38 @@ Search evidence for RPM [analysis, 2026-12-28]: no `RPM`/`EngineSpeed`/`tachomet
 
 Related: [Security](security.md#process-level-access), and the module dossier will land in W3.
 
+## Runtime test procedure (pending car trip) {#runtime-test-procedure-pending-car-trip}
+
+Two parts, one native test app (same delivery lane as SensusProbe — a WEC7 `.exe` from the store/native channel), one trip, one USB stick. The stick-on-mount pattern from SensusProbe (copy logs to every `\UH*` mount every few seconds) is the proven capture channel.
+
+**Part A — APS region dumper (validates [aps-layout](modules/aps-layout.md), finds computed-index fields):**
+
+1. `CreateFileMappingW(INVALID_HANDLE_VALUE, …)` on `APS_SharedMemMemory`, `APS_SharedMemMemoryUserData`, `APS_SharedMemMemoryProfileData` (+ `…Sub`); read the 4-byte size header; snapshot each payload to a ring file on the stick, every ~5 s.
+2. Drive normally ~20 min: consumption fields should tick, tire-pressure bytes should drift warm, speed/distance mirrors move — correlate against the cluster and diff snapshots for *unmapped* bytes that change (that's where the 1,311 unrecovered accessors live).
+3. Read `0x10C6`-region tire pressures vs. the car's TPMS screen (live vs. last-calibrated → OQ5).
+
+**Part B — `NSubCpuEvent` EventID logger (the fuel-level hunt):**
+
+1. Link `NDeviceLib.dll`; register an `NSubCpuEventCallback`, log `EventID` + packed payload + timestamp (also capture `NSubCpuHandlerProxy::UnKnown EventID` output).
+2. **Refuel with ignition on** (or watch the gauge drop across the trip): the fuel-level changes must appear as some EventID's payload — byte-compare pre/post-refuel payloads to pin it (expect 0–100 % or 0.5 %/L steps like the community RPM encoding).
+3. Same session: watch for RPM-ish counters in payloads as a free cross-check of the SH-side 35-byte message path ([the RPM claim](#rpm-claim)).
+
+Output feeds: layout page corrections, EventID↔signal table (OQ3), fuel-level answer (OQ1). *(runtime — one trip; pair with the SensusProbe RF glance-check and PadLink VBF test, same outing.)*
+
 ## What homebrew can realistically read today
 
 | Channel | Vehicle data | Gate |
 |---|---|---|
 | Qt (store apps) | VIN, config, tire pressure, doors, power mode, ADAS state, GNSS, route | none — official API |
-| APS shared memory (native) | config + consumption/tire values + units (live layouts TBD) | knows region name; no ACL — but read-only etiquette, unknown struct layouts |
+| APS shared memory (native) | config block incl. fuel *type*/tank volume (offsets: [layout](modules/aps-layout.md)), consumption/tire/VIN mirrors, units | knows region name; no ACL — read-only etiquette; 46 % of fields mapped statically, rest via trip dump |
 | IPI bus events | whatever events you subscribe to (e.g. low fuel) | process not whitelisted for FDB only; IPI/NEvent lanes ungated [analysis] |
 | `PhysicalMemory.dll` | everything in RAM, incl. mailboxes | nothing — deliberately not recommended |
 
 ## Open questions (feeds backlog)
 
-1. Live fuel-level offset: dump `APS_SharedMem*` regions at runtime, correlate with gauge.
-2. APS region binary layout documentation (struct recovery).
-3. VF→IPI numeric signal ID mapping; iccom message catalog (with W2).
+1. Live fuel level: **not in APS** (proven 2026-12-28) — capture as `NSubCpuEvent` per [the procedure](#runtime-test-procedure-pending-car-trip).
+2. APS layouts: [generated](modules/aps-layout.md) for 1,118 accessors; remaining 1,311 via trip-dump correlation.
+3. VF→IPI numeric signal ID mapping; iccom message catalog — static handle now exists: `NSubCpuEvent` EventIDs + VF dispatch table (IDA pass) + logger app ([NDeviceLib](modules/NDeviceLib.md)).
 4. Is odometer/distance-travelled exposed anywhere app-facing? (`DistanceTravelled` handler exists upstream.)
 5. Tire pressure values in APS: live or last-calibrated? (runtime check.)
 

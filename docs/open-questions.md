@@ -4,9 +4,9 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Vehicle data (W3)
 
-1. **Live fuel level location** — open `APS_SharedMemMemory*` regions, hexdump, correlate vs gauge while refueling. *(runtime — one trip)* → [Vehicle Data Plane](vehicle-data.md)
-2. APS region binary layouts (struct recovery for tire pressure / consumption / profiles).
-3. VF→IPI numeric signal ID catalog; iccom message encoding (shared with W2).
+1. **Live fuel level location** — *sharpened 2026-12-28 (W3):* APS provably has **no** fuel-level field (no setter exists); the gauge value travels the event path only. Test = the two-part runtime procedure (region dump + `NSubCpuEvent` EventID logger) → [runtime procedure](vehicle-data.md#runtime-test-procedure-pending-car-trip). *(runtime — one trip)*
+2. **PARTIAL 2026-12-28 (W3):** APS layouts — 1,118/2,429 accessor offsets recovered statically → generated [APS field layout](modules/aps-layout.md). **Remaining:** the 1,311 computed-index/multi-field accessors (profile arrays, strings) — recover by region dump correlation (same runtime trip).
+3. VF→IPI numeric signal ID catalog; iccom message encoding (shared with W2). *W3 note: the M-CPU-side handle is `NSubCpuEvent` EventIDs ([NDeviceLib](modules/NDeviceLib.md)) — a logger app captures the space; static half = VF dispatch table (IDA pass owed).*
 4. Odometer/distance travel: any app-facing surface?
 5. Can RPM really be found in an ICCom raw buffer? *(bench experiment via PhysicalMemory mapping — fragile, documentation only)*
 
@@ -17,11 +17,13 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 8. Auto-generate per-domain IPI event tables from `IPILib.dll` exports. *(→ generated page `modules/ipi-event-catalog.md`)*
 9. Which processes subscribe to which IPI domains (import graph → static; confirm runtime). *(→ static half: `modules/import-graph.md`)*
 9b. Enumerate the full `\SD2\APL` app-set import graph (carve all APL modules, extend `importgraph.py` input) — current static picture covers ROM + 2 carves only.
-9c. Who `LoadLibrary`s `shm.dll` (zero static importers) — runtime module-list trace.
+9c. **RESOLVED 2026-12-28 (W3):** `shm.dll` is registered as built-in driver `SHM` (`Dll=shm.dll` in the plaintext cells of `default.hv`) → loaded by **device.exe** at boot, not by an app.
+9d. Who wires `NDeviceLib` to the LPC transport (`lpcrt.dll` names `LPC1:`; `NDeviceLib` has neither static import nor literal device string) — inspect `NDeviceLibInitializer`, confirm at runtime. → [NDeviceLib](modules/NDeviceLib.md)
+9e. `NEventWatcher.exe` dossier — 2,274 `NDeviceLib` imports + BT + Melco WLAN + fwpuclnt + USB media: the central platform host beyond its name. *(W4/W5)*
 
 ## Registry & drivers (new from W2 — doctrine changed)
 
-6d. **RESOLVED 2026-12-29:** `SH.bin` = the **SH-4 firmware image banks in the eMMC tail** at byte offsets `0x166000000`/`0x167000000` (LE-mode SH-4, base `0x80080000`, `RT_001 · Dec 21 2018 13:51:46`, entry `0x8008010c`; ~560 KiB content each; verified by capstone decode + header LE pointer table; community reports identical offsets on a second car). See [hardware & storage](hardware-storage.md). **Follow-ons:** (a) image header/container format spec + which stage loads which bank; (b) full SH-4 RE — VCPU→SH **35-byte message table** incl. RPM at bytes 5–6 LE ÷2 (community-measured vs OBD ±2 RPM, 912 samples) — would unlock the message-ID question; (c) inventory the **`FGHD` container at `0x168000000`** (~18 MiB + 7 MiB cluster, embedded `0558191113:` serial) and the 16-bit tables at `0x169000000`; (d) SH→M-CPU IPI relay catalog (which scalars actually cross over).
+6d. **RESOLVED 2026-12-29:** `SH.bin` = the **SH-4 firmware image banks in the eMMC tail** at byte offsets `0x166000000`/`0x167000000` (LE-mode SH-4, base `0x80080000`, `RT_001 · Dec 21 2018 13:51:46`, entry `0x8008010c`; ~560 KiB content each; verified by capstone decode + header LE pointer table; community reports identical offsets on a second car). See [hardware & storage](hardware-storage.md). **2026-12-29 (W3 hunt, interface semantics nailed):** `cpucom.dll` does not *load* SH.bin — `CPM_Init` only checks a handshake register (phys `0xFFEF0040` must read `0xE8080000`, mirroring SH base `0x80080000`); image staging is pre-kernel. No file named `SH.BIN` exists anywhere in the capture (full-eMMC/FAT-8.3/NOR/UTF-16 sweeps: zero). See [cpucom](modules/cpucom.md). **Follow-ons:** (a) image header/container format spec + which pre-kernel stage loads which bank; (b) full SH-4 RE — VCPU→SH **35-byte message table** incl. RPM at bytes 5–6 LE ÷2 (community-measured vs OBD ±2 RPM, 912 samples) — would unlock the message-ID question; (c) inventory the **`FGHD` container at `0x168000000`** (~18 MiB + 7 MiB cluster, embedded `0558191113:` serial) and the 16-bit tables at `0x169000000`; (d) SH→M-CPU IPI relay catalog (which scalars actually cross over).
 6e. Ship `tools/hive_strings.py`: neighborhood extractor for `Drivers\BuiltIn` (`Prefix/Dll/Index/DisplayName/Key`) over plaintext cells of `default.hv`; publish the driver table (device name ↔ DLL ↔ order) as a generated page.
 6f. Full MIKE cell parser (only if extractor proves insufficient).
 

@@ -57,6 +57,7 @@ nav:
       - OS File Index: modules/files-index.md
       - IPI Event Catalog: modules/ipi-event-catalog.md
       - Bus Import Graph: modules/import-graph.md
+      - Driver Registry: modules/driver-registry.md
       - "Dossiers: iccom_if": modules/iccom_if.md
       - "Dossiers: cpucom": modules/cpucom.md
       - "Dossiers: MmngrDrv": modules/MmngrDrv.md
@@ -65,4 +66,9 @@ nav:
       - "Dossiers: NStandardLib": modules/NStandardLib.md
       - "Dossiers: NEventBaseLib": modules/NEventBaseLib.md
       - "Dossiers: IPILib": modules/IPILib.md
+      - "Dossiers: NDeviceLib": modules/NDeviceLib.md
+      - "Dossiers: AppSettingLib": modules/AppSettingLib.md
+      - "Dossiers: VehicleFunction": modules/VehicleFunction.md
+      - "Dossiers: PhysicalMemory": modules/PhysicalMemory.md
+      - APS Field Layout: modules/aps-layout.md
       - Dossier Template: modules/TEMPLATE.md

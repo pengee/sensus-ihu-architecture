@@ -15,6 +15,7 @@ flowchart TB
         subgraph L4 ["L4 — app-facing"]
             APS[AppSettingLib<br/>APS_SharedMem*]
             IPI[IPILib.dll — typed events]
+            NDEV[NDeviceLib<br/>NSubCpu* — SH-core events]
         end
         subgraph L3 ["L3 — event bus"]
             NEV[NEventBaseLib.dll<br/>NEventQueue + proc bitmask<br/>NProcMsgForwarder/Receiver]
@@ -30,20 +31,24 @@ flowchart TB
     end
     IPI --> NEV --> NPSM
     APS --> NPSM
+    NDEV --> NEV
     SMEM --> DRV
     ICC --> DRV
+    NDEV -.LPC1: via lpcrt/lpcd.-> ICC
     DRV <--> XC
 ```
 
 ## L1 — RTDS CpuCom: the cross-core channel {#sh-core}
 
-The R-Car's multicore framework (**RTDS**, Renesas) bridges M-CPU ↔ SH core through **two** kernel stream devices, both present in ROM: **[cpucom.dll](modules/cpucom.md)** (`CPM1:` — CpuCom messages + shared-memory plumbing, interrupt via SICR/SYSINTR) and **[MmngrDrv.dll](modules/MmngrDrv.md)** (`MEM0:` — shared-memory allocator + IPMMU translations, used by FDPM/OMX buffer paths). Both are registered in `Drivers\BuiltIn` (readable as plaintext strings inside `default.hv` — see the MIKE correction in [Boot & OS](boot-os.md#registry-hives) and the [cpucom dossier](modules/cpucom.md)). `cpucom.dll` init additionally requires the SH-core firmware **`SH.bin`** to be resident — it is *not* in the ROM file section (open question, prime lead for SH-side code). Two user-mode faces of `CPM1:`, both studied: [analysis]
+The R-Car's multicore framework (**RTDS**, Renesas) bridges M-CPU ↔ SH core through **two** kernel stream devices, both present in ROM: **[cpucom.dll](modules/cpucom.md)** (`CPM1:` — CpuCom messages + shared-memory plumbing, interrupt via SICR/SYSINTR) and **[MmngrDrv.dll](modules/MmngrDrv.md)** (`MEM0:` — shared-memory allocator + IPMMU translations, used by FDPM/OMX buffer paths). Both are registered in `Drivers\BuiltIn` (readable as plaintext strings inside `default.hv` — see the MIKE correction in [Boot & OS](boot-os.md#registry-hives) and the [cpucom dossier](modules/cpucom.md)). `cpucom.dll` init does **not load any file** — it verifies a handshake: physical register `0xFFEF0040` must read **`0xE8080000`** (mirroring the SH-side base `0x80080000`), else `"SH.bin is not loaded"`. `SH.bin` is the SH-4A firmware (`RTFM_SH4A_RCH200`, ANC/audio-DSP), staged into the SH core by the **pre-kernel** loader from image banks found at the eMMC tail (`0x166000000`/`0x167000000` — [hardware & storage](hardware-storage.md)); no file named `SH.BIN` exists anywhere in the capture (full-eMMC/NOR/FAT-8.3 sweeps). [analysis: decompile + exhaustive scan — [cpucom](modules/cpucom.md)] Three user-mode faces of `CPM1:`: [analysis]
 
 - **Messages** — `iccom_if.dll`: `iccom_drv_app_new` opens `CPM1:`; `iccom_drv_app_send_message` does `IOCTL_CPUCOM_SEND` (code 1; 36-byte request: destination, sender `procId` from `GetKData(8)`, payload ≤ **2020 B**, optional reply buffer) → waits on the named reply event **`EVENT_NAME_<procId>`** (10 s timeout) → `IOCTL_CPUCOM_RECEIVE` (code 2). Synchronous request/reply. Cross-core liveness via `watch/terminate_fatal_error`.
 - **Memory** — `SharedMem.dll`: `rtds_memory_drv_app_init(size, physaddr)` (4 KiB-aligned) → `IOCTL_CPUCOM_MEMALLOC` (code 5); plus VA↔phys translation helpers for handing addresses to the SH core.
-- `shm.dll` composes both: registry-driven config (`HKLM\<path>` → `Key` → subkey with `Prefix=SHM`; tuning incl. **`RecAreaPhysAddr`** recording-ring base), a monitor thread, and fatal-error hooks. [analysis: shm dossier]
+- **Sub-CPU protocol** *(new in W3)* — `lpcd.dll` (stream driver; `lpcrt.dll` is the only module naming `LPC1:`) dynamically loads `iccom_if.dll`; **`NDeviceLib.dll`** wraps the protocol into `NSubCpu*` classes and injects incoming messages onto the L3 bus as **`NSubCpuEvent`s** (numeric EventIDs; dispatcher thread `NSubCpuHandler`). This is how vehicle signals reach `VehicleFunction.exe`, which touches no cross-core API directly. [dossier: NDeviceLib](modules/NDeviceLib.md)
 
-The vehicle-side chain is **CAN → VCPU (decoder) → SH core → ICCom → M-CPU**: the VCPU decodes CAN and feeds the SH core over serial (shm.dll carries `[UART][VCPU]`-tagged error ledgers [analysis]); the SH core (SH-4, firmware in the eMMC tail — [hardware & storage](hardware-storage.md)) relays pre-decoded scalars, with UDS tunneled as events. The radio stack also lives SH-side (see [Connectivity](connectivity.md)). From the M-CPU's view the whole vehicle is *only* these ICCom/mailbox interfaces. Message-ID space is VCPU/SH-side → open (community has partial empirical tables, e.g. RPM in a 35-byte message — [vehicle data](vehicle-data.md#rpm-claim)).
+`shm.dll` composes the first two: registry-driven config (`HKLM\<path>` → `Key` → subkey with `Prefix=SHM`; tuning incl. **`RecAreaPhysAddr`** recording-ring base), a monitor thread, and fatal-error hooks — loaded by **device.exe** as built-in driver `SHM` (no app importers). [analysis: shm dossier]
+
+The vehicle-side chain is **CAN → VCPU (decoder) → SH core → ICCom → M-CPU**: the VCPU decodes CAN and feeds the SH core over serial (shm.dll carries `[UART][VCPU]`-tagged error ledgers [analysis]); the SH core (SH-4, firmware in the eMMC tail — [hardware & storage](hardware-storage.md)) relays pre-decoded scalars, with UDS tunneled as events. The radio stack also lives SH-side (see [Connectivity](connectivity.md)). From the M-CPU's view the whole vehicle is *only* these ICCom/mailbox interfaces — surfaced to apps as `NSubCpuEvent` EventIDs ([NDeviceLib](modules/NDeviceLib.md)). Message-ID space is VCPU/SH-side → open (community has partial empirical tables, e.g. RPM in a 35-byte message — [vehicle data](vehicle-data.md#rpm-claim)).
 
 ## L2 — `NProcSharedMemory`: named mappings, no ACL
 
@@ -97,8 +102,9 @@ Static answer (which process imports which bus DLL): **[import graph](modules/im
 
 ## Open questions
 
-1. `CPM1:` kernel driver's module name (hives MIKE-encrypted → runtime device map).
-2. ICCom message-ID space ↔ SH-core CAN decode (biggest unknown; cross-check against community VCPU samples).
+1. **RESOLVED 2026-12-28 (W2):** `CPM1:` = `cpucom.dll`, `Drivers\BuiltIn\CPUCOM` (plaintext hive cells; [cpucom](modules/cpucom.md)).
+2. ICCom message-ID space ↔ SH-core CAN decode (biggest unknown; cross-check against community VCPU samples). *W3: static handle = `NSubCpuEvent` EventIDs + VF dispatch table; runtime handle = logger app.*
 3. `NEventQueue` record wire layout (next deep pass).
 4. Live names: L2/L3 regions + IPI channels (runtime enumeration).
 5. `shm.dll` `RecArea*` ring contents (candidate raw-signal buffer).
+6. `NDeviceLib` → LPC transport wiring: which call reaches `lpcrt`/`LPC1:` ([NDeviceLib](modules/NDeviceLib.md#transport-lane-how-bytes-reach-the-sh-core)).
