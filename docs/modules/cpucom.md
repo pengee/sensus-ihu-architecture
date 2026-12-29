@@ -20,7 +20,7 @@ Stream-driver surface `CPM_Init / CPM_Open / CPM_Close / CPM_Deinit / CPM_IOCont
 
 ## MIKE note (doctrine update)
 
-`default.hv` carries the `MIKE` magic at offset 8 but its **cell bodies are plaintext strings** (we read `CPUCOM`/`Prefix=CPM`/`Dll=cpucom.dll` directly, verified byte-for-byte 2026-12-28). "Hives are a dead end" is retired → **`Drivers\BuiltIn` is recoverable via string extraction**; a proper cell parser is backlog. [analysis]
+`default.hv` carries the `MIKE` magic at offset 8 but its **cell bodies are plaintext strings** (we read `CPUCOM`/`Prefix=CPM`/`Dll=cpucom.dll` directly, verified byte-for-byte 2026-12-28). "Hives are a dead end" is retired → **the hives are fully parseable**: `tools/hive_strings.py` structural walk published as the [driver registry](driver-registry.md) (`CPUCOM` entry: `RSMLD\ClientDrivers\Class\CPUCOM`, `Prefix=CPM`, `Index=1`, `ISTPriority=130`). [analysis]
 
 ## Evidence log
 

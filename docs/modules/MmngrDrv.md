@@ -15,7 +15,7 @@ Kernel provider of **`MEM0:`** — a shared-memory **allocator + IPMMU manager**
 ## Internals worth knowing
 
 - IPMMU management: `SetIpmmu/UnSetIpmmu`, `KernelIoControl(IOCTL_HAL_VL_ADD/REMOVE_TRANSLATION)`, `MXSAAR0/MXSAAR1` register handling, `VAMemBase/HAMemBase/PAMemBaseU/L` logging. [analysis: strings]
-- Family: user-mode `MmngrIF.dll` (+ kernel `k.MmngrIF.dll`, both in RAMIMAGE) exports/imports `mmngr_alloc_in_user` / `mmngr_free_in_user`; consumers include `FdpmDrv.dll` (FDPM buffer manager, `Drivers\BuiltIn\FDPML`, `Prefix=FDM` → `FdpmIF.dll` user side) and `libomxr_utility` (OMX layer — the video codecs' buffer path). [analysis: import scan]
+- Family: user-mode `MmngrIF.dll` (+ kernel `k.MmngrIF.dll`, both in RAMIMAGE) exports/imports `mmngr_alloc_in_user` / `mmngr_free_in_user`; consumers include `FdpmDrv.dll` (FDPM buffer manager, registered as `Drivers\FDPM`, `Prefix=FDM` → `FdpmIF.dll` user side — key name corrected 2026-12-28 via [driver registry](driver-registry.md); the old "FDPML" was a raw-string artifact) and `libomxr_utility` (OMX layer — the video codecs' buffer path). [analysis: import scan]
 
 ## Why it matters here
 

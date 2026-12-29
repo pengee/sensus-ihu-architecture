@@ -35,7 +35,9 @@ Slot size `0x400000`; per-frame 12-byte header `{sum32, decoded size, frame size
 
 ## Registry hives — "encrypted" needs an asterisk {#registry-hives}
 
-`boot.hv`, `default.hv`, `user.hv` carry the **`MIKE`** magic at offset 8 — but **2026-12-28 re-examination proved the cell bodies are plaintext**: `Drivers\BuiltIn` entries (`CPUCOM` → `cpucom.dll`, `SHM` → `shm.dll` + its `RecArea*` values, `MMNGR` → `MmngrDrv.dll`, `FDPML` → `FdpmDrv.dll`, …) are readable as plain UTF-16 strings inside `default.hv` [analysis: byte-verified]. The old doctrine ("dead end without the OEM key") applied to *formal hive parsing*; it does **not** apply to data recovery — a BuiltIn extractor over string neighborhoods is sufficient for most driver-registry questions, and a proper cell parser is backlog. This unblocks driver-registration facts that previously had to be `[field]`-only.
+`boot.hv`, `default.hv`, `user.hv` carry the **`MIKE`** magic at offset 8 — but **2026-12-28 re-examination proved the cell bodies are plaintext**: `Drivers\BuiltIn` entries (`CPUCOM` → `cpucom.dll`, `SHM` → `shm.dll` + its `RecArea*` values, `MMNGR` → `MmngrDrv.dll`, `FDPM` → `FdpmDrv.dll`, …) are readable as plain UTF-16 strings inside `default.hv` [analysis: byte-verified]. **Update 2026-12-28: a proper parser now exists** — `tools/hive_strings.py` does a full **structural WEC7 cell walk** (key cells tag `0xC000`, value cells `0xD000` — *not* the `0x6b`/`0x76` tags of older CE; values chain backwards via `prevId`) and emits the generated **[driver registry](modules/driver-registry.md)**: 106 driver entries from the `Drivers` subtree, all value chains complete. Notable structural fact: storage/USB/sub-CPU class drivers (`CPUCOM`, `SHM`, EHCI/OHCI, MMC, `SUBCPU_SCIF`, iPod, BT…) hang under `Drivers\RSMLD\ClientDrivers\Class`, while `BuiltIn` mostly holds the network stack + services. The old doctrine ("dead end without the OEM key") is retired even for formal parsing. [analysis]
+
+*Retraction 2026-12-28:* the earlier `FDPML` key name was a raw-string artifact (`FDPM` + the following cell's size byte) — the key is `FDPM`.
 
 ## OS profile & quirks (3.2)
 

@@ -36,7 +36,8 @@ app (VF, NEventWatcher) ← NSubCpuEvent (NEvent bus, EventID space)
 
 - **`lpcd.dll`** (present in SWDL bank): CE stream-driver entry-point set + the `iccom_if.dll` string — it *dynamically loads* the ICCom user API [analysis]. **`lpcrt.dll`** (both banks): the runtime that names `LPC1:` [analysis].
 - `NDeviceLib` carries a **`PhysicalMemory.dll`** name string but no static import → candidate dynamic mapping of the RTDS shared aperture for bulk data (open, runtime-checkable) [analysis]. A second consumer of [PhysicalMemory](PhysicalMemory.md) to watch.
-- Residual gap: the exact call that wires `NDeviceLib` to `lpcrt`/`LPC1:` (no static import, no literal device string) — `NDeviceLibInitializer` is the place to look; runtime confirmation trivial once on the car [open].
+- **Second transport, straight from the registry:** `Drivers\BuiltIn\SUBCPU_SCIF` (`Dll=SUBCPU_SCIF.Dll`, `Prefix=SUB`, `Index=2`) — a dedicated sub-CPU driver over **SCIF**, the SH-4's on-chip serial port ([driver registry](driver-registry.md)). The `NSubCpuSystem::SendCmd`/`NSubCpuEvent` protocol plausibly rides `SUB<n>:` rather than (or in addition to) the ICCom lane — this is the prime candidate for the `NDeviceLib` wiring gap. [analysis: hive + naming; runtime check trivial: `CreateFile("SUB2:")`-style opens in a ProcTool snapshot]
+- Residual gap: the exact call that wires `NDeviceLib` to its transport (`lpcrt`/`LPC1:` and/or `SUBCPU_SCIF`; no static import, no literal device string) — `NDeviceLibInitializer` is the place to look [open].
 
 ## Consumers [analysis: import graph]
 
