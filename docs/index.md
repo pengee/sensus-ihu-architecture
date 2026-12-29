@@ -25,7 +25,7 @@ Claims on pages carry tags — `[field:]` measured on hardware, `[analysis:]` fr
 | [IPC & Buses](ipc-buses.md) | NProcSharedMemory, IPILib, ICCom/CPUCOM (`CPM1:`), shm, FDB | **W2 done** (interface level; runtime follow-ups tracked) |
 | [Vehicle Data Plane](vehicle-data.md) | VehicleFunction, APS shared memory, QIVI, PhysicalMemory | solid seed (W3 pending) |
 | [App Platform & HMI](app-platform.md) | Qt tiles, HMIManager, install channels | cross-linked stub — W4 |
-| [Connectivity](connectivity.md) | WLAN/SH-core, telematics, firewall, BT | seeded — W5 |
+| [Connectivity](connectivity.md) | WLAN→TEM façade, telematics command bus, car-IP, firewall verdict, BT, discovery, USB-net | dossier — W5 |
 | [Media & Graphics](media-graphics.md) | GraphicsLib/UGM, renderers, audio | stub — W6 |
 | [Diagnostics & Updates](diagnostics-updates.md) | Diag.exe, UDS, VBF/update chain | stub — W7 |
 | [Security](security.md) | MIKE hives, signature gates, physical memory | seeded — W7 |

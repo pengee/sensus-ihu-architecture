@@ -35,7 +35,7 @@ A read-protect area sits just after the MBR: reads there return zero-filled sect
 - Live/journaling — dump twice to confirm freshness [field: SensusProbe].
 - **`BKUP03` backup table + `SPA+_BKUPTBL` key table fully decoded** (66 areas/keys): see SensusProbe [`analysis_nor_bkuptbl_20261226.md`](https://github.com/pengee/SensusProbe/blob/master/docs/analysis_nor_bkuptbl_20261226.md) [analysis].
 - At-rest envelope contains cleartext-adjacent PII (phone numbers etc.) in some areas — audit in SensusProbe `analysis_backup_keys_format_20261226.md`; blobs stay stick-private [field].
-- `UI_COM_SECURE_*` areas are 4 KiB empty stubs on this unit [analysis]; `UI_WLAN_SECURE` (area 33, offset 0x4C0800) is mapped in the key table but **never dumped** → [open question](open-questions.md).
+- `UI_COM_SECURE_*` areas are 4 KiB empty stubs on this unit [analysis]; `UI_WLAN_SECURE` (area 33, offset 0x4C0800) is mapped in the key table but **never dumped** → [open question](open-questions.md) — and now positively referenced by `WLAN.exe` (UTF-16; workshop-WLAN credential home, [Connectivity §wlan](connectivity.md#wlan)) [analysis W5].
 
 ## NAND memory map (Diag.exe view)
 

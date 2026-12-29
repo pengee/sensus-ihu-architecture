@@ -20,7 +20,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 | `FIM.exe` | 356 KB | **service-backend/telematics hub proxy** (`FIM_CmdClient`/`HubClient` TCP, `FIMSendChart` telemetry, encrypted NVM via UBIQ `SecureFileManagerLib`) — *not* an install manager ([correction](store-install-chain.md#corrections-forced-by-this-pass)) | ✔ W4 | |
 | `HFDebugIF.exe` | 19 KB | engineering debug interface — small, high-value for W7 | W7 | |
 | `MapUpdate.exe` | 2.2 MB | Navi map-data updates | W5 | |
-| `AndroidAuto.exe` + `AndroidAutoAdapter.dll` | 1.7+1.2 MB | **official Android Auto host** — directly relevant to our in-progress custom AutoKit/ppj host project | W5 | ☑ |
+| `AndroidAuto.exe` + `AndroidAutoAdapter.dll` | 1.7+1.2 MB | **official Android Auto receiver** (Google GAL/receiver-lib, 2020 build) — wired AOAP + mutual-TLS accessory auth; [dossier](modules/AndroidAuto.md) | ✔ W5 | ☑ |
 | `WLAN.exe` | 506 KB | WLAN control — pure IPI client (radio is SH-side; confirms Moonlight Overdrive findings) | W5 | ☑ |
 | `BT.exe` | 1.6 MB | Bluetooth app (`BTAPI4` client) | W5 | |
 | `Telematics.exe` | 1.9 MB | PSIM modem manager | W5 | |

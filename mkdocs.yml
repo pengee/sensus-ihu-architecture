@@ -75,6 +75,9 @@ nav:
       - "Dossiers: DIMManager": modules/DIMManager.md
       - "Dossiers: QtArbiter": modules/QtArbiter.md
       - "Dossiers: NEventWatcher": modules/NEventWatcher.md
+      - "Dossiers: AndroidAuto": modules/AndroidAuto.md
+      - "Dossiers: bfe": modules/bfe.md
+      - "Dossiers: fwpuclnt": modules/fwpuclnt.md
       - APL Import Map: modules/apl-imports.md
       - APS Field Layout: modules/aps-layout.md
       - Dossier Template: modules/TEMPLATE.md

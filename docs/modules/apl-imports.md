@@ -144,7 +144,7 @@ APL is the OEM partition; tile-app manifests arrive with installed packages.
 | `Browser.exe` | `b864c7c103bf` | `IPILib:197` `NStandardLib:167` `UICommonLib:88` `NStorageLib:43` `AppSettingLib:43` +5 |  `Browser` | In-car browser service on the WebKit engine | high |
 | `BT.exe` | `f86f561bc6bd` | `IPILib:210` `NStandardLib:120` `UICommonLib:104` `NDeviceLib:87` `APDManagerLib:36` +5 |  `BT` | Bluetooth stack manager: pairing, HFP/PBAP/A2DP orchestration | high |
 | `CommManager.exe` | `1dea7928b3b6` | `IPILib:228` `NStandardLib:110` `UICommonLib:98` `NDeviceLib:29` `NStorageLib:19` +10 |  `Communicator` | Connectivity manager ('Communicator' domain): DNS, TLS/cert stores, firewall filters, internet-service requests | high |
-| `Communication.exe` | `a44e98e46240` | `NDeviceLib:125` `IPILib:106` `UICommonLib:94` `NStandardLib:47` `NEventBaseLib:17` +2 |  `Communication` | Accessory communication hub: iPod/iAP + BT device event wiring to the HMI | medium |
+| `Communication.exe` | `a44e98e46240` | `NDeviceLib:125` `IPILib:106` `UICommonLib:94` `NStandardLib:47` `NEventBaseLib:17` +2 |  `Communication` | Telephony/eCall HMI layer (`sEmergencyCall__PSAPHMIInfo`/`sBTDevice__SAPDeviceInfo` RTTI; owns `IPI_CommunicationExtIF`) — accessory duties actually sit with DiPO/iAP ([Connectivity](../connectivity.md#bluetooth)); original hub reading: iPod/iAP + BT device event wiring to the HMI | medium |
 | `Diag.exe` | `2e5597298c85` | `NDeviceLib:200` `IPILib:172` `AppSettingLib:166` `NStandardLib:110` `UICommonLib:109` +10 |  `Diag` | Diagnostics master (UDS/OBD fan-in on the IPI bus) | high |
 | `DIMManager.exe` | `376dad3d25d4` | `GraphicsLib:99` `UICommonLib:96` `NStandardLib:85` `IPILib:75` `EBLib:25` +6 |  `DIM` | Driver Information Manager display service (see [DIMManager dossier](DIMManager.md)) | high |
 | `DiPO.exe` | `bb1cbb03fcde` | `NDeviceLib:1734` `IPILib:745` `UICommonLib:106` `NStandardLib:63` `RNCommLib:37` +7 |  `DiPO` | iPod/iPhone screen-mirroring host (MFi): UI/audio/video bridge with device, BT/USB device gating | high |
@@ -168,7 +168,7 @@ APL is the OEM partition; tile-app manifests arrive with installed packages.
 | `TOM.exe` | `613dc17a0d22` | `IPILib:81` `NStandardLib:47` `RNCommLib:20` `NDeviceLib:14` `NEventBaseLib:8` +2 |  `TOM` | Tiny Output Manager — audio output-path control on the Resona amp/DSP (Sub-CPU) | high |
 | `UGW.exe` | `11e6550c87e3` | `IPILib:92` `NStandardLib:26` `UICommonLib:19` `NDeviceLib:15` `WS2:14` +1 |  `UGW` | Update Gateway — K2L/UDS-over-TCP endpoint (`RequestUds`/`TransferData`/`SecurityUnlock`) relaying workshop flashes into `IPI_Diag` ([store chain](../store-install-chain.md)); also forwards device 'updated' notifications over MOST/K2L | high |
 | `WatchDog.exe` | `42b6d9749562` | `COREDLL:20` | — | Software watchdog: monitors worker threads per priority, detects and fixes stalls | high |
-| `WLAN.exe` | `805608168bb8` | `IPILib:134` `UICommonLib:108` `NStandardLib:60` `NEventBaseLib:21` `EBLib:20` +3 |  `WLAN` | Wi-Fi service (connectivity manager) | high |
+| `WLAN.exe` | `805608168bb8` | `IPILib:134` `UICommonLib:108` `NStandardLib:60` `NEventBaseLib:21` `EBLib:20` +3 |  `WLAN` | Wi-Fi façade for the TEM-hosted radio — every AP/STA op round-trips as a Telema command (`Telema->WLAN`); no local 802.11 stack ([Connectivity](../connectivity.md#wlan)) | high |
 
 ## OEM and support DLLs
 

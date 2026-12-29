@@ -39,7 +39,11 @@ ROLES = {
     "Browser.exe": ("In-car browser service on the WebKit engine", "high"),
     "CommManager.exe": ("Connectivity manager ('Communicator' domain): DNS, TLS/"
                         "cert stores, firewall filters, internet-service requests", "high"),
-    "Communication.exe": ("Accessory communication hub: iPod/iAP + BT device "
+    "Communication.exe": ("Telephony/eCall HMI layer (`sEmergencyCall__PSAPHMIInfo`/"
+                          "`sBTDevice__SAPDeviceInfo` RTTI; owns `IPI_CommunicationExtIF`) "
+                          "— accessory duties actually sit with DiPO/iAP "
+                          "([Connectivity](../connectivity.md#bluetooth)); original "
+                          "hub reading: iPod/iAP + BT device "
                           "event wiring to the HMI", "medium"),
     "DIMManager.exe": ("Driver Information Manager display service (see "
                        "[DIMManager dossier](DIMManager.md))", "high"),
@@ -78,7 +82,9 @@ ROLES = {
                 "`TransferData`/`SecurityUnlock`) relaying workshop flashes into "
                 "`IPI_Diag` ([store chain](../store-install-chain.md)); also "
                 "forwards device 'updated' notifications over MOST/K2L", "high"),
-    "WLAN.exe": ("Wi-Fi service (connectivity manager)", "high"),
+    "WLAN.exe": ("Wi-Fi façade for the TEM-hosted radio — every AP/STA op "
+                 "round-trips as a Telema command (`Telema->WLAN`); no local "
+                 "802.11 stack ([Connectivity](../connectivity.md#wlan))", "high"),
     "WatchDog.exe": ("Software watchdog: monitors worker threads per priority, "
                      "detects and fixes stalls", "high"),
     "mdns.exe": ("Apple mDNSResponder daemon (Bonjour; `_airplay` etc.)", "high"),

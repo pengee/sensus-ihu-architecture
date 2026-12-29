@@ -40,7 +40,8 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 ## Cluster / DIM (opened 2026-12-29, deep-dive W4)
 
 32. DIM zone channel: can a non-Volvo process post `ITEM_UPDATE`/notification items (FDB queues + IPI DIM are ACL-free at transport — does anything authenticate above it?) *(runtime experiment)* → [DIMManager](modules/DIMManager.md)
-33. FullAppScreen video transport (how AA content reaches the APIX2 serializer) — capture with `EnableAPIX2Log` → [media & graphics](media-graphics.md#cluster-display-link-apix2-added-2026-12-29)
+33. FullAppScreen video transport (how projected content reaches the APIX2 serializer) — capture with `EnableAPIX2Log`. *Refined 2026-12-29 (W5):* the AA app itself sends the cluster only **media metadata** (`NOTIFY_DIM_MEDIA_INFO_UPDATE_EVENT`) — if cluster video exists it is composed HMIManager/DIMManager-side, not by AA ([AndroidAuto dossier](modules/AndroidAuto.md)) → [media & graphics](media-graphics.md#cluster-display-link-apix2-added-2026-12-29)
+39. AA accessory-credential blobs (`[type=privKey]`/clientCert/rootCert AES blobs in `AndroidAuto.exe`) — per-unit unique or identical across all IHUs? Decides whether one extracted credential set serves the whole community or only our dump (compare a second capture; do not publish key material) → [AndroidAuto](modules/AndroidAuto.md#certification-auth-model)
 34. DIM ECU side: gauge-layout customization storage + DIM firmware reachability (the DIM sends diag commands itself — `IPI_DiagReplyDiagCommandFromDIMEvent`; UDS path?) — W7 cross-tie.
 35. `DIMManager.exe` deep pass (W4): `WS2` usage, zone wire format from `.csc` templates, keepalive/session state machine.
 
@@ -53,11 +54,14 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Connectivity (W5)
 
-19. Third-party AP enable path.
-20. BT profile access from homebrew apps.
-21. `usbecm`/`usbncm` device-mode viability (latch for networking).
-22. Workshop WLAN auth chain.
+19. **PARTIAL 2026-12-29 (W5):** third-party AP enable path — bus route proven: `IPI_WLAN` request → `WLAN.exe` sequencer → TEM (radio TEM-hosted, no local stack); gates are app-level only (APS `GetWiFiFunctionalityControl`/band, `Wlan Access Right Pin Code`, reject-loop reconnect params) → [Connectivity](connectivity.md#wlan). **Remaining:** AP-on from a Qt app via bus-only calls *(runtime)*.
+20. **PARTIAL 2026-12-29 (W5):** BT profile access — sanctioned surface = `IPI_BT` request set (pairing/PBAP/MAP/AVP/talking-mode/interference) + `NBT*` events; data links via CommManager `RequestDataProfileConnect@IPI_BT` (DUN/PAN); direct `BTAPI4` shares the single stack instance ([NEventWatcher](modules/NEventWatcher.md#homebrew-notes)) → [Connectivity](connectivity.md#bluetooth). **Remaining:** ACL beyond name knowledge *(runtime)*.
+21. **RESOLVED (static half) 2026-12-29 (W5):** USB networking viable both directions — host class drivers registered (`usbecm` ECM / `usbncm` NCM / `usbacm_rndis` RND, `DeviceArrayIndex=2`) + fully provisioned CDC-NCM **gadget** (`ufncdcncm.dll`, `FNCM1:`, virtual adapter `FNCMVA1`, NEventWatcher watcher thread; `HsUsbFnInterruptEvent` in `ehci.dll`) → [Connectivity](connectivity.md#usb-networking). **Remaining (runtime/bench):** function-mode trigger; ECM-dongle enumeration.
+22. **PARTIAL 2026-12-29 (W5):** workshop WLAN auth chain narrowed — APS `GetWLANWorkshopMode`/`GetDACMode` + PIN gate (`OnRequestWlanAccessRightPinCode`) + TEM events `WorkshopWlanDetected`/`ConnectWorkshopWlan` + `UI_WLAN_SECURE` referenced in `WLAN.exe` (UTF-16); key material lives in the never-dumped NOR area (OQ14) → [Connectivity](connectivity.md#wlan). **Remaining:** dump NOR first *(runtime/dump)*.
 23. USB zero-code tests: hub + 2 sticks count `\UH*` mounts; pad in session *(runtime)*.
+36. Bonjour reachability: how do M-CPU `_airplay._tcp`-class advertisements (mdns.exe 1.0d1) surface to phones on the VCM/TEM-hosted AP; which interface(s) does mdns bind *(runtime capture during wireless CarPlay)* → [Connectivity](connectivity.md#discovery)
+37. WFP client interaction: CommManager (70 `CommFW` filters, callout+sublayer) vs NEventWatcher (provider contexts) — live per-interface filter dump *(runtime; pairs with the bfe/fwpuclnt static verdict)* → [Connectivity](connectivity.md#firewall-reality)
+38. TEM UDP protocol: map `IPCommandBus.ini` opcodes (0x0104…0x0B05) to the 86 `Telem_*Cmd` classes — static pass on the `Telem_AbstructCmd` codec → [Connectivity](connectivity.md#telematics)
 
 ## Media (W6)
 

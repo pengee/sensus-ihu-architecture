@@ -10,7 +10,7 @@ The IHU-side host for the **DIM (Driver Information Module — the digital clust
 
 ## The zone model (protocol vocabulary) [analysis: HMIManager + initDB `cDIMMANAGER_*` catalogs]
 
-- **Content zones:** `FULL_APPSCREEN_UPDATE` (whole-screen app content — the Android Auto / CarPlay cluster view), `ITEM_UPDATE`, `NOTIFICATION_UPDATE` (per-source: NAVI low/next, TEL/SMS/Speech/NextSong/Entertainment/Telematics/iOS…), `SOUND_AREA`, `TBT_AREA` (turn-by-turn), `HITLIST` (selectable/touch items).
+- **Content zones:** `FULL_APPSCREEN_UPDATE` (whole-screen app content; note: the Android Auto stack contributes DIM **media metadata only** — `NOTIFY_DIM_MEDIA_INFO_UPDATE_EVENT` — the cluster-video lane is HMIManager-side and unproven, see [AndroidAuto dossier](AndroidAuto.md)), `ITEM_UPDATE`, `NOTIFICATION_UPDATE` (per-source: NAVI low/next, TEL/SMS/Speech/NextSong/Entertainment/Telematics/iOS…), `SOUND_AREA`, `TBT_AREA` (turn-by-turn), `HITLIST` (selectable/touch items).
 - **Presentation config:** `ALIGNMENT` (incl. CENTER), `SCREENSIZE`, `TRUNCATION`, `SELECTABLE_ITEM`, per-zone `*_CONFIGURATION_ITEM_TYPE` constants — items are positioned/styled at **runtime** via these update messages, not baked into an image.
 - **Session & link:** `DIM_SERVICE_ID`/`DIM_SERVICE_VERSION` handshake (`INVALID_VERSION`, `SESSION_NOT_FOUND`, `REQUEST_TIMED_OUT`, `INVALID_FINGER_PRINT` result codes), `CONNECT_STATE = DEAD|ALIVE` keepalive, `SEND_RESULT`, `OPERATION_ID`.
 - **Keys/pad:** `DIMRESPONSE_KEY` (`NOBTN`, `BTNR1..3`…), `KEY_BINDING_ACTION/CHECK`, `SWS_BUTTON_ACTION` (steering-wheel switch routing), `PTT_USABLE_STATE`, `APPCLEAR_BUTTON`.

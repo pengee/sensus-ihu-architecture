@@ -26,7 +26,7 @@ Consequence for threat model on a modified unit: any installed native app ≈ fu
 
 ## Network
 
-Platform drops UDP egress (see [Connectivity](connectivity.md)); firewall modules `bfe.dll`/`fwpuclnt.dll` studied, incl. a hard-permit flag [analysis].
+WFP is real but **factory non-enforcing**: the policy store ships empty, no Windows-Firewall (MPSVC) engine exists, and the only ROM writers add permit-pinholes (`NEventWatcher`) or nothing (`ikeext`); the one default-deny baseline (`CommFW`, 70 filters) is installed at runtime by `CommManager.exe` if at all — live filter state is an open runtime question (one probe dump settles it) [analysis: [bfe](modules/bfe.md)/[fwpuclnt](modules/fwpuclnt.md), [Connectivity §firewall](connectivity.md#firewall-reality)]. IPsec/IKE present, unconfigured.
 
 ## Retractions (the record demands these)
 
