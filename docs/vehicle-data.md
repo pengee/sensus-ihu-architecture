@@ -43,7 +43,7 @@ The de-facto C++ API over named shared memory, used by Volvo apps *and* by the Q
 - Regions (`NProcSharedMemory` names, no ACL): `APS_SharedMemMemory`, `APS_SharedMemMemoryUserData`, `APS_SharedMemMemoryProfileData` (+ `…Sub`, `…SyncObj*` variants) [analysis: string catalog]
 - Accessor classes: `APS_SharedMemoryCarConfigGetter`, `APS_SharedMemoryLocalConfigGetter`, `APS_SharedMemoryUserDataPersonalSettingsGetter`, `APS_SharedMemoryGetter` (+ Setter twins — **the bus is read/write**; treat as read-only in apps)
 - **2,429 unique Get/Set methods** [analysis: export enumeration]. Vehicle-relevant examples: `GetFuel` (type), `GetFuelTankVolume`, `GetFuelOperatedAdditionalHeater`, `GetCurrentFuelConsumption`, `GetAvgFuelConsumption`, `GetTirePressure`, `GetOilLevelSensor`, `GetTyrePressureMonitoringSystem`, `GetAdjustableSpeedLimiter`, `GetMaxVehicleSpeedLimitation`, `GetAutomaticLockingBySpeed`, `GetDistanceAlert`, `GetAddFuelHeterData`, unit getters (`GetSpeedUnit*`, `GetFuelConsumptionUnit*`, `GetPressureUnit*`)
-- **Field offsets are now recovered statically:** every accessor compiles to `lock → base=*(this+4) → *(T*)(base+CONST)` (IDA-verified pattern; the constant is sometimes split across two `ADD`s) — **1,118/2,429** offsets auto-extracted into the generated **[APS field layout](modules/aps-layout.md)**. Anchors: `GetFuel` (fuel *type*) = `CarConfig`+`0xAFA` inside a coherent u8 config block (`GetEngine` `0xAF9`, `GetFuelTankVolume` `0xB00`, `GetPropulsionType` `0xB02`); `Get/SetTirePressure` = `UserDataPersonalSettings`+`0x10C6` (profile-indexed) [analysis: IDA + capstone, 2026-12-28].
+- **Field offsets are now recovered statically:** every accessor compiles to `lock → base=*(this+4) → *(T*)(base+CONST)` (IDA-verified pattern; the constant is sometimes split across two `ADD`s) — **1,130/2,429** offsets auto-extracted into the generated **[APS field layout](modules/aps-layout.md)**. Anchors: `GetFuel` (fuel *type*) = `CarConfig`+`0xAFA` inside a coherent u8 config block (`GetEngine` `0xAF9`, `GetFuelTankVolume` `0xB00`, `GetPropulsionType` `0xB02`); `Get/SetTirePressure` = `UserDataPersonalSettings`+`0x10C6` (profile-indexed) [analysis: IDA + capstone, 2026-12-28].
 
 **Fuel level specifically — settled statically: it is not in APS.** VF holds the `FuelLevelIndication`/`FuelLevelWarning` handlers and Navi receives `IPI_Navi::NotifyLowFuel`, but across all 2,429 accessors **no fuel-level setter or field exists** — the gauge percentage never enters shared memory; only consumption values and tank *configuration* do [analysis: setter census over VF's 233 `APS_UserDataEditor::Set*` imports]. Locating the live value is therefore an **event-capture** job — procedure below.
 
@@ -116,7 +116,7 @@ Two parts, one native test app (same delivery lane as SensusProbe — a WEC7 `.e
 **Part A — APS region dumper (validates [aps-layout](modules/aps-layout.md), finds computed-index fields):**
 
 1. `CreateFileMappingW(INVALID_HANDLE_VALUE, …)` on `APS_SharedMemMemory`, `APS_SharedMemMemoryUserData`, `APS_SharedMemMemoryProfileData` (+ `…Sub`); read the 4-byte size header; snapshot each payload to a ring file on the stick, every ~5 s.
-2. Drive normally ~20 min: consumption fields should tick, tire-pressure bytes should drift warm, speed/distance mirrors move — correlate against the cluster and diff snapshots for *unmapped* bytes that change (that's where the 1,311 unrecovered accessors live).
+2. Drive normally ~20 min: consumption fields should tick, tire-pressure bytes should drift warm, speed/distance mirrors move — correlate against the cluster and diff snapshots for *unmapped* bytes that change (that's where the 1,299 unrecovered accessors live).
 3. Read `0x10C6`-region tire pressures vs. the car's TPMS screen (live vs. last-calibrated → OQ5).
 
 **Part B — `NSubCpuEvent` EventID logger (the fuel-level hunt):**
@@ -139,7 +139,7 @@ Output feeds: layout page corrections, EventID↔signal table (OQ3), fuel-level 
 ## Open questions (feeds backlog)
 
 1. **RESOLVED 2026-12-29:** live fuel level does **not** exist on the IHU — APS has no field (setter census) and `AE99 FuelLevelIndication` is a flag, "NOT a level" ([community table](#community-message-table)). Use `B38E DistanceToEmpty` (range) as the proxy.
-2. APS layouts: [generated](modules/aps-layout.md) for 1,118 accessors; remaining 1,311 via trip-dump correlation.
+2. APS layouts: [generated](modules/aps-layout.md) for 1,130 accessors; remaining 1,299 via trip-dump correlation.
 3. Message-ID catalog: **community-published + statically cross-verified** ([table](#community-message-table)); remaining: confirm IDs == `NSubCpuEvent` EventIDs 1:1 (runtime logger), decode the table's unnamed IDs.
 4. Odometer: `AD94 TotalDistance` **exists** (3 B LE km) — but its receiver is the DLNA process; is there an app-facing mirror? (runtime check alongside APS dump.)
 5. Tire pressure values in APS: live or last-calibrated? (runtime check; `AE86–89` shows live values do arrive at QtArbiter+VF.)

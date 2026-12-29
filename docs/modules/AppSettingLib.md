@@ -2,7 +2,7 @@
 
 **Status:** analyzed (mechanism + generated field layout)
 **Buckets:** ipc-bus / vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑
-**Evidence base:** IHU 3.2, RAMIMAGE bank A; IDA 2026-12-28 (image base `0x41F70000`) + capstone generator run (1,118/2,429 accessors parsed) (wave **W3**).
+**Evidence base:** IHU 3.2, RAMIMAGE bank A; IDA 2026-12-28 (image base `0x41F70000`) + capstone generator run (1,130/2,429 accessors parsed) (wave **W3**).
 
 ## Role
 
@@ -25,7 +25,7 @@ Every `Get*`/`Set*` compiles to the same shape:
 
 Verified anchors (IDA): `GetFuel` = `CarConfig`+`0xAFA` (u8) — surrounded by a coherent u8 config struct (`GetEngine` `0xAF9`, `GetFuelTankVolume` `0xB00`, `GetPropulsionType` `0xB02`); `Get/SetTirePressure` = `UserDataPersonalSettings`+`0x10C6` (u8, profile-indexed: `base + profileIdx + const`).
 
-**→ The full generated map: [APS field layout](aps-layout.md)** (`tools/aps_offsets.py`, anchored to the IDA facts above; 1,118 of 2,429 accessors recovered statically, 8 classes; the rest are computed-index or multi-field and need runtime dump).
+**→ The full generated map: [APS field layout](aps-layout.md)** (`tools/aps_offsets.py`, anchored to the IDA facts above; 1,130 of 2,429 accessors recovered statically, 8 classes; the rest are computed-index or multi-field and need runtime dump).
 
 ## Class census (accessor exports) [analysis: export enumeration]
 
@@ -43,3 +43,4 @@ The whole region set is one `CreateFileMappingW` + `MapViewOfFile` away — no i
 ## Evidence log
 
 - 2026-12-28 — IDA anchors (`GetFuel`, `Get/SetTirePressure`); capstone generator with anchored validation; setter census from VF import table.
+- 2026-12-29 — Generator correction (community issue #2, **daifuku-labs**): the high-part `ADD` matcher only accepted unconditional `add`, so when the null-check folded into conditional execution (`ADDNE R3,R3,#0x11000` then `LDRBNE R2,[R3,#lo]`) the `0x1000`-class high part was dropped — 254 offsets were reported short, incl. all 20 radio `FrequencyStep` fields (e.g. `GetJPFMFrequencyStep` `0xBB7` → `0x11BB7`). Fixed; anchors unchanged, recovered count 1,118 → 1,130.

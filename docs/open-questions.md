@@ -4,7 +4,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Vehicle data (W3)
 
-2. **Remaining:** the 1,311 computed-index/multi-field APS accessors (profile arrays, strings) — recover by region-dump correlation (same runtime trip). Settled: 1,118/2,429 accessor offsets recovered statically → generated [APS field layout](modules/aps-layout.md).
+2. **Remaining:** the 1,299 computed-index/multi-field APS accessors (profile arrays, strings) — recover by region-dump correlation (same runtime trip). Settled: 1,130/2,429 accessor offsets recovered statically → generated [APS field layout](modules/aps-layout.md).
 3. **Remaining:** confirm IDs == `NSubCpuEvent` EventIDs 1:1 (runtime logger, one trip); decode the table's unnamed IDs; SH-side (VCPU→SH) encoding (→ 6d-b). Settled 2026-12-29 by the community table: 224 IDs + layouts, 88 live-observed, cross-verified 161/208 verbatim against `VehicleFunction.exe` → [message table](vehicle-data.md#community-message-table).
 3b. VIN delivery path: `VehicleIdentificationNumber` VF handler has no message-table row, yet VF writes `SetVINCurrent` — which message/boot exchange carries VIN? IDA pass on the handler + watch unnamed IDs at first boot.
 4. Odometer/distance travel: any app-facing surface?

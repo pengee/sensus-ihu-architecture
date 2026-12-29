@@ -35,7 +35,12 @@ BASE_FETCH_RE = re.compile(r"^ldr\s+(?P<dst>r\d+), \[r\d+, #(?P<off>0x[0-9a-fA-F
 # so the mnemonic is (ldr|str)(size?)(condition?) — capstone prints them fused.
 FIELD_LOAD_RE = re.compile(r"^(?P<mn>(?:ldr|str)(?:sb|sh|b|h|d)?(?:eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)?)\s+\w+, \[(?P<base>r\d+), #(?P<imm>0x[0-9a-fA-F]+|\d+)\]$")
 FIELD_LOAD_REGBASE = re.compile(r"^(?P<mn>(?:ldr|str)(?:sb|sh|b|h|d)?(?:eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)?)\s+\w+, \[(?P<base>r\d+)\]$")
-ADD_FROM_BASE_RE = re.compile(r"^add\s+(?P<dst>r\d+), (?P<base>r\d+), #(?P<imm>0x[0-9a-fA-F]+|\d+)$")
+# Accessors are ALSO compiled with conditional high-part adds (`ADDNE R3,R3,#0x11000`
+# then `LDRBNE R2,[R3,#lo]`) whenever the null-check folded into conditional
+# execution instead of a branch — so this must accept condition/+S suffixes like
+# FIELD_LOAD_RE, or the 0x1000-class high part is silently dropped (community issue
+# #2 / daifuku-labs 2026-12-29: 254 offsets incl. all 20 radio FrequencySteps).
+ADD_FROM_BASE_RE = re.compile(r"^add(?:eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le|al)?s?\s+(?P<dst>r\d+), (?P<base>r\d+), #(?P<imm>0x[0-9a-fA-F]+|\d+)$")
 CCS = ("eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs", "vc",
        "hi", "ls", "ge", "lt", "gt", "le", "al")
 SIZE_BY_SFX = {"": 4, "b": 1, "sb": 1, "h": 2, "sh": 2, "d": 8}
@@ -159,7 +164,10 @@ def main():
            "capstone recovery of accessor constants (heuristic first-access scan; "
            "%d/%d parsed, %d skipped as complex). Anchors IDA-verified 2026-12-28: "
            "`GetFuel` = `CarConfig`+`0xAFA` (u8), `Get/SetTirePressure` = "
-           "`UserDataPersonalSettings`+`0x10C6` (u8, profile-indexed)." % (
+           "`UserDataPersonalSettings`+`0x10C6` (u8, profile-indexed). "
+           "2026-12-29: high-part adds are now read in their conditional forms "
+           "(`ADDNE`) too, correcting 254 offsets incl. the radio `FrequencyStep` "
+           "fields — thanks to community reporter daifuku-labs (issue #2)." % (
                parsed, parsed + skipped, skipped),
            "",
            "**How to use:** offsets index the mapped region payload (after the "
