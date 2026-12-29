@@ -6,7 +6,7 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 
 | Project | Maintainer | What we take from it |
 |---|---|---|
-| [OpenIHU](https://github.com/pengee/OpenIHU) | pengee (+ community, openihu.com) | boot chain, FDB mechanics, Qt toolchain/packaging, SDK, "no Volvo files" doctrine |
+| [OpenIHU](https://github.com/pengee/OpenIHU) | community / openihu.com | boot chain, FDB mechanics, Qt toolchain/packaging, SDK, "no Volvo files" doctrine |
 | [SensusProbe](https://github.com/pengee/SensusProbe) | pengee | capture engine; NOR/SWDL/protect-zone/store-dispatch analysis (`docs/analysis_*`, `platform_notes.md`) |
 | [ihu-emmc-dump](https://github.com/elliotnash/ihu-emmc-dump) | elliotnash | independent full-eMMC dumper; frame-table/OS-tail format, NAND map, ATA note |
 | [sensus-sdk](https://github.com/sls13n/sensus-sdk) | sls13n | reconstructed SDK runtime (`Reconstructed_SDK_Documentation.md`, SPA shim, QML parity) |
