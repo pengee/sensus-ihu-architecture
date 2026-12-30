@@ -39,6 +39,8 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 34. DIM ECU side: gauge-layout customization storage + DIM firmware reachability (the DIM sends diag commands itself — `IPI_DiagReplyDiagCommandFromDIMEvent`; UDS path?) — W7 cross-tie.
 35. `DIMManager.exe` deep pass (W4): `WS2` usage, zone wire format from `.csc` templates, keepalive/session state machine.
 
+47. **`.symb` cluster theme archive — unpacker + repack/editor spec** *(bench/PC, no car needed)*. Solved (f1afead): 0x20 header (u16 magic `0x482`, sparse slot counts), index region, NUL-separated ASCII name-pool, payloads = raw pixel data (no PNG/JPEG inside); reader = `HMIManager.exe` (prebuilt IDA DB), also `Navi_Main.dll`. Open: (a) **slot-record layout** → (offset,size,w,h,format) blob map — start with `out/SWDL/files/Chart.symb` (246 slots / 241 names, densest ground truth), then the HMIManager reader loop; (b) **pixel/alpha format** (expect the `NBitmap`/GLES upload path); (c) what the 32-byte **index trailer** holds; (d) **repack invariants** (no checksum expected per the no-code-signature verdict — verify here). Deliverables: `tools/theme_unpack.py` (extract named entries; sanity Σsizes+tables ≈ filesize, zero offset collisions) + PNG previews of TBT arrows + a repack spec = seed for a community theme editor. Sub-project: **theme write path** to the app-bank FAT (p2/p3) — no homebrew write lane proven; evaluate the `MapUpdate` channel + user-writable re-read (the gate for shipping theme packs) → [DIMManager §Open questions](modules/DIMManager.md#open-questions).
+
 ## App platform (W4)
 
 18. IVIExtension widget-state handshake beyond existing docs.
