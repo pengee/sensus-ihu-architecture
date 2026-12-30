@@ -4,6 +4,8 @@
 **Buckets:** platform-lib — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A · Hex-Rays 2026-12-28. PDB path string: `C:\SPAIHU\M-CPU\ObjectCE700_ARM (ARMv7)\Release\Lib\...` [analysis].
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/NStandardLib.md).
+
 ## Role
 
 The Volvo/Nokia-line platform C++ foundation used by nearly everything (top importer count in the ROM). Contains process-shared primitives: `NProcSharedMemory`, `NProcSyncObject`, `NProcWaitObject`, `NSyncObject`, error/log helpers.

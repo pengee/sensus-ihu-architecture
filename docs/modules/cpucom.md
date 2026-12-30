@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A; exports + strings 2026-12-28 (agent recon, spot-verified).
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/cpucom.md).
+
 ## Role
 
 The **kernel-side provider of the `CPM1:` device** — RTDS "CpuCom": cross-core mailbox transport + shared-memory plumbing between the M-CPU and the SH core. Registered as `Drivers\BuiltIn\CPUCOM` (`Prefix=CPM`, `Dll=cpucom.dll`, `ISTPriority`, `Index`) — confirmed by plaintext strings inside `files\default.hv` (see the MIKE note below). [analysis]

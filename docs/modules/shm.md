@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☐
 **Evidence base:** IHU 3.2, RAMIMAGE bank A · Hex-Rays 2026-12-28.
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/shm.md).
+
 ## Role
 
 **SH-core health monitor + recorder**, exposed as a stream device (`Drivers\BuiltIn\SHM`, `Prefix=SHM` → device `\SHM1:` synthesized by devmgr — the literal string does not appear in ROM). It maps SH-core-side register regions (VSP, IMR, TMU, SCIFB1, Audio-DMAC, SSI, SH4A blocks — `shmMapMemory` family) to watch audio-chain health (ANC/FG/UART/SSI), and maintains the `RecArea*` record ring; log component `DRV_SHM` (`DRV_SHM.LOG`, per `logdef.dll`). Composes `SharedMem.dll` (CPUCOM alloc/translate) + `iccom_if.dll` (fatal-error watch/terminate) + a monitor thread. Debug tag `[SHM][Error]`. [analysis: strings + decompile; registration from `default.hv` plaintext cells]

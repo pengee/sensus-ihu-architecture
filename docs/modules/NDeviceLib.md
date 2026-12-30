@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus / vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A; exports, import table, string sweep 2026-12-28 (wave **W3**).
 
+**Interface reference:** the full export/link surface for `NDeviceLib` (oversized — 8,192 named) is the def-only entry in the [System Interface Reference](../reference/index.md) (`sdk/def/NDeviceLib.def`).
+
 ## Role
 
 The M-CPU-side **sub-CPU (SH core) client library** — the layer that actually gets vehicle signals into applications. `VehicleFunction.exe` imports `NSubCpuEventCallback` + `NDeviceLibInitializer`; decoded CAN scalars arrive in VF as **`NSubCpuEvent`s carrying numeric EventIDs**, not as ICCom calls [analysis: import table + class names]. This closes the long-standing "who pumps the SH-core lane?" gap from W2: nothing on the app side imports `iccom_if` — the protocol is wrapped here.

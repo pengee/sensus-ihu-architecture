@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus / vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A; IDA 2026-12-28 (image base `0x41F70000`) + capstone generator run (1,130/2,429 accessors parsed) (wave **W3**).
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/AppSettingLib.md).
+
 ## Role
 
 The de-facto C++ API over the **APS (Application Platform Settings) named shared-memory regions** — Volvo's combined settings *and* vehicle-status blackboard. Used by native apps, `VehicleFunction.exe` (as writer), and the **Qt layer** (`QtVictoriaIF.dll`/`IVIExtension.dll` reach the vehicle through here — [ipc-buses L4](../ipc-buses.md)) [analysis].

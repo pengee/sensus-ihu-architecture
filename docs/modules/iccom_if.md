@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☐ / FAT `\SD2\APL` ☐
 **Evidence base:** IHU 3.2, RAMIMAGE bank A · Hex-Rays study 2026-12-28. Full IDA database stays local.
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/iccom_if.md).
+
 ## Role
 
 User-mode bridge to **RTDS ICCom** (Renesas R-Car *Inter-Core Communication*) — the request/reply message channel between the M-CPU (WEC7, this OS) and the **SH core**. Debug tags in strings: `[iccom_if]`, `[iccom_drv]`. [analysis]

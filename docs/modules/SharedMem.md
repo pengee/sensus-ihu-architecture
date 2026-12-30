@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☐
 **Evidence base:** IHU 3.2, RAMIMAGE bank A · Hex-Rays 2026-12-28.
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/SharedMem.md).
+
 ## Role
 
 Thin user-mode wrapper over the **RTDS memory driver** (`CPM1:`) — allocates physical memory regions shared with the SH core and translates pointers inside them. Debug tag `[rtds]`/`[system_memory]` — RTDS = Renesas Real-Time Development Suite, the R-Car multicore framework. [analysis]

@@ -4,6 +4,8 @@
 **Buckets:** security / graphics / vehicle-data (myth) — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A; full IDA decompile 2026-12-27/28.
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/PhysicalMemory.md).
+
 ## Role
 
 A kernel stream driver that maps **arbitrary physical address ranges into a caller's address space**. It is *not* a vehicle-signal source — it is the reason one *can pretend* to read any signal out of RAM. Central to the community "RPM" claim — [verdict below](#rpm-myth).

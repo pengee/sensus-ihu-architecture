@@ -4,6 +4,8 @@
 **Buckets:** graphics / ipc — the hub every OEM UI process draws through. **Present in:** RAMIMAGE ☑ (also RAMIMAGE2/SWDL — same-name copies)
 **Evidence base:** IHU 3.2, RAMIMAGE bank A · 1,112,576 B · import/export tables + ASCII/UTF-16LE string sweep, all quotes byte-verified with counts in the [evidence log](#evidence-log-dated-append-only). Cross-module importer sweep over the 407-module bank.
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/GraphicsLib.md).
+
 ## Role
 
 GraphicsLib is **not** a thin wrapper — it *is* the OEM graphics stack between apps and the Rogue display DDI: a 2,374-export C++ class library providing a canvas/surface model, image codecs, font drawing (delegating to FontLib), GL context management, the cross-process **UGM** shared-graphics-memory layer, DTD driver access, and the platform's sanctioned screen-capture primitives [analysis: export census]. HMI apps (HMIManager, `Navi_Main.dll`, UICommonLib) and the device host ([NEventWatcher](NEventWatcher.md), 37 imports for text draw) link it directly; even the rear-view receiver [CamEvRecv](../media-graphics.md#camera-rear-view-closes-most-of-oq25) (86 imports) uses it to show/hide the camera surface [analysis: bank-wide importer sweep].

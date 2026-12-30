@@ -4,6 +4,8 @@
 **Buckets:** ipc-bus — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A · Hex-Rays + string catalog 2026-12-28. PDB: `C:\SPAIHU\M-CPU\ObjectCE700_ARM (ARMv7)\Release\Lib\NEventBaseLib\NEventBaseLib.pdb`.
 
+**Interface reference:** the demangled class/method surface is in the [System Interface Reference](../reference/NEventBaseLib.md).
+
 ## Role
 
 The **inter-process event bus** of the M-CPU (Nokia-platform heritage): typed event posting/watching plus a simpler point-to-point message channel. Everything at the IPI layer rides on it. [analysis]
