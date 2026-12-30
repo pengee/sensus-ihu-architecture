@@ -46,10 +46,12 @@ Kernel `CPM1:` ioctls observed (raw codes): [analysis]
 
 ## Open questions
 
-1. Full ICCom message-ID space (SH-core side; correlate with VF signal IDs — OQ in backlog).
+1. ICCom message-ID space — **M-CPU-side half resolved 2026-12-30**: the bus plane is a compiled-in registry ([NSystemInfoLib](NSystemInfoLib.md) — 124 routed event ids, process bits, handler ids) and the sub-CPU messages share event id 80 with a per-message header dword ([framing](NDeviceLib.md#sub-cpu-message-framing-2026-12-30)). Remaining: the SH-core side (VCPU→SH decode tables, 4-hex community-table ids) and the header-id↔handler-class join in consumers — SH-core firmware and runtime work.
 2. Which processes call `iccom_drv_app_*` directly vs. via `shm.dll` (import graph shows `shm.dll`; extend to FAT apps at runtime).
 3. Kernel driver behind `CPM1:` — its module name (registry hive is MIKE-encrypted, so needs a runtime device map).
 
 ## Evidence log (dated, append-only)
 
 - 2026-12-28 — full Hex-Rays pass on all 6 exports + internals; device/ioctl/event scheme proven.
+
+- 2026-12-30 — OQ 1 re-scoped by the registry pass: M-CPU bus plane decoded statically; remaining half is SH-core-side + per-message header-id semantics.

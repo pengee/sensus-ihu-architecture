@@ -87,6 +87,7 @@ nav:
           - NEventBaseLib: modules/NEventBaseLib.md
           - NEventWatcher: modules/NEventWatcher.md
           - NStandardLib: modules/NStandardLib.md
+          - NSystemInfoLib: modules/NSystemInfoLib.md
           - PhysicalMemory: modules/PhysicalMemory.md
           - QtArbiter: modules/QtArbiter.md
           - SharedMem: modules/SharedMem.md
