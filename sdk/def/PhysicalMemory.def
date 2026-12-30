@@ -1,0 +1,5 @@
+LIBRARY PhysicalMemory.dll
+EXPORTS
+    IOControl
+    MapRegisterExInternal
+    UnmapRegisterExInternal

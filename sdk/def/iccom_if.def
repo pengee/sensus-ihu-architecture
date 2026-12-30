@@ -1,0 +1,7 @@
+LIBRARY iccom_if.dll
+EXPORTS
+    iccom_drv_app_delete
+    iccom_drv_app_new
+    iccom_drv_app_send_message
+    iccom_drv_app_terminate_fatal_error
+    iccom_drv_app_watch_fatal_error

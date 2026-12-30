@@ -1,0 +1,7 @@
+LIBRARY shm.dll
+EXPORTS
+    SHM_Close
+    SHM_Deinit
+    SHM_IOControl
+    SHM_Init
+    SHM_Open

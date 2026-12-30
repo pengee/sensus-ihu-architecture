@@ -1,0 +1,6 @@
+LIBRARY SharedMem.dll
+EXPORTS
+    rtds_memory_drv_app_cleanup
+    rtds_memory_drv_app_init
+    system_memory_app_rt_change_apaddr
+    system_memory_app_rt_change_physaddr

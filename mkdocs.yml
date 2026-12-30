@@ -56,6 +56,17 @@ nav:
   - Methodology & Tooling: methodology.md
   - Open Questions: open-questions.md
   - Sources & Credits: sources.md
+  - System Interface Reference:
+      - Overview: reference/index.md
+      - AppSettingLib: reference/AppSettingLib.md
+      - cpucom: reference/cpucom.md
+      - GraphicsLib: reference/GraphicsLib.md
+      - iccom_if: reference/iccom_if.md
+      - NEventBaseLib: reference/NEventBaseLib.md
+      - NStandardLib: reference/NStandardLib.md
+      - PhysicalMemory: reference/PhysicalMemory.md
+      - SharedMem: reference/SharedMem.md
+      - shm: reference/shm.md
   - Modules:
       - Module Index: modules/index.md
       - Module Reports:
