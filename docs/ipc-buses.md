@@ -63,9 +63,9 @@ This is why the [Security](security.md) posture says "shared memory is unguarded
 
 Nokia-heritage event bus over L2 [analysis]:
 
-- **Queues:** `NEventQueue` + `NEventQueueExtInfo`; subscribers register **process bits** (`RegisterProcBit`) managed by `NProcessManager`; watchers (`NEventWatcher`) dispatch to `NEventHandler`s keyed by funcId; oversized events spill to shared memory (`NEventTransmitter: LargeEv…`).
-- **Pipes:** `NProcMsgForwarder::Connect(name)` / `SendMsg(buf,len)` ↔ `NProcMsgReceiver::Create(name)` / `ReceiveMsg(buf,len)` — named point-to-point channels; plus `NProcFuncStub` for RPC-style dispatch.
-- Channel/queue **names are caller parameters** — no static registry of names in ROM; enumerate live names at runtime (open).
+- **Queues:** `NEventQueue` + `NEventQueueExtInfo` — internal per-destination channel classes inside `NEventTransmitter` (RTTI `.?AVNEventQueue@@` proves them; no exports); subscribers register **process bits** (`RegisterProcBit`) managed by `NProcessManager`; watchers (`NEventWatcher`) dispatch to `NEventHandler`s keyed by funcId; oversized events (> 1024 B packed) spill to a named mapping `NLARGE_SIZE_EVENT_MEM_%d` and the ring carries only a 3×u32 reference. **Full record/ring/funcId layout: [NEventBaseLib § Wire structures](modules/NEventBaseLib.md#wire-structures)** [analysis 2026-12-30].
+- **Pipes:** `NProcMsgForwarder::Connect(name)` / `SendMsg(buf,len,queueIdx)` ↔ `NProcMsgReceiver::Create(name)` / `ReceiveMsg(buf,len,…)` — named point-to-point channels (implemented in NStandardLib); a bus is a named trio `NMSG_MEM_%s` + `NMSG_SYNC_%s` + `NMSG_WAIT_%s` (upper-cased process name), records `[1B spare][u32 len][payload]` in a wrap ring, notified with `EventModify(h,3)`; plus `NProcFuncStub`/`NProcFuncProxy` for RPC-style dispatch (funcId 0 = events, 1–4 = sanity/quit/abend control).
+- Channel/queue **names are caller parameters** — no static registry in ROM, but the **naming formats are now proven** (2026-12-30), so the live set = upper-cased process names + the RPC proxy pattern; enumeration at runtime is trivial from any mapping-list tool (open).
 
 ## L4 — `IPILib.dll`: typed events everywhere
 
@@ -108,8 +108,8 @@ Static answer (which process imports which bus DLL): **[import graph](modules/im
 
 1. **RESOLVED 2026-12-28 (W2):** `CPM1:` = `cpucom.dll`, `Drivers\BuiltIn\CPUCOM` (plaintext hive cells; [cpucom](modules/cpucom.md)).
 2. ICCom message-ID space ↔ SH-core CAN decode (biggest unknown; cross-check against community VCPU samples). *W3: static handle = `NSubCpuEvent` EventIDs + VF dispatch table; runtime handle = logger app.*
-3. `NEventQueue` record wire layout (next deep pass).
-4. Live names: L2/L3 regions + IPI channels (runtime enumeration).
+3. **RESOLVED (static) 2026-12-30:** record/ring/funcId layout proven from both endpoints → [NEventBaseLib § Wire structures](modules/NEventBaseLib.md#wire-structures); runtime dump stays a cross-check ([NEventWatcher](modules/NEventWatcher.md)).
+4. Live names: L2/L3 regions + IPI channels (runtime enumeration — formats known since 2026-12-30, values runtime).
 5. `shm.dll` `RecArea*` ring contents (candidate raw-signal buffer).
 6. **RESOLVED (static half) 2026-12-28 (W4):** the device opens live in the handler host — `NEventWatcher.exe` opens `SUB1:/SUB2:/IPC1:` (+LVDS thread; `SUB2:`↔`SUBCPU_SCIF`) and receives via `NSUBCPU_RCV_EVENT_NAME_2` ([NEventWatcher](modules/NEventWatcher.md)). Remaining runtime: which lane carries which payload class; probe-trip handle snapshot.
 7. Per-handler **`DiagControl`** fan-out: `NDiagSystem::DiagControlSync` reaches every device handler's diag virtual (incl. APIX2 status) — does anything authenticate the caller? *(runtime experiment — same bundle as OQ32)* → [NEventWatcher](modules/NEventWatcher.md#homebrew-notes)

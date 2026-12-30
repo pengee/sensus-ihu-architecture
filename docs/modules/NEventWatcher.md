@@ -172,7 +172,7 @@ What actually transits this process, from the codec + stack + cache trio:
 7. Why the EXE exports 30 `NIPodTList` template helpers (and nothing imports the EXE).
 8. `GraphicsLib`/`FontLib` Arabic text draw in a device host — which feature? (Candidate: BT phonebook or monitor-OSD composition on behalf of `NMonitorHandler`.)
 9. SWDL-bank copy: verify byte-identical to RAMIMAGE copy (index lists same sha prefix — confirm during next inventory pass).
-10. `NEventQueue` on-wire layout — still open per [NEventBaseLib](NEventBaseLib.md#open-questions); this process is the place to dump it at runtime.
+10. `NEventQueue` on-wire layout — **static answer 2026-12-30** → [NEventBaseLib § Wire structures](NEventBaseLib.md#wire-structures); this process remains the place to *cross-check* it at runtime.
 
 ## Evidence log (dated, append-only)
 
