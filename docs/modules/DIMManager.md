@@ -2,7 +2,7 @@
 
 **Status:** carved + first-pass analyzed (deep pass = W4)
 **Buckets:** app-platform / media-graphics — **Present in:** `\SD2\APL` (FAT p3) — **not** in the ROM module banks
-**Evidence base:** binary carved 2026-12-29 from the eMMC FAT p3 (1,575,936 B, sha256 `376dad3d…`; local `ihu-dump-analysis/fatout/DIMManager.exe`) + string/import analysis; OEM PDB `C:\SPAIHU\M-CPU\ObjectCE700_ARM (ARMv7)\Release\DIMManager\DIMManager.pdb`. **First binary ever recovered from the closed APL app partition.**
+**Evidence base:** binary carved 2026-12-29 from the eMMC FAT p3 (1,575,936 B, sha256 `376dad3d…`; local `ihu-dump-analysis/fatout/DIMManager.exe`) + string/import analysis; OEM build-tree PDB *pointer* (verbatim) `C:\SPAIHU\M-CPU\ObjectCE700_ARM (ARMv7)Release\DIMManager\DIMManager\DIMManager.pdb` — sic, the missing separator and doubled project dir are the build system's; the `…(ARMv7)Release\…` quirk is identical in NEventWatcher's record. RSDS GUID `22609fc4-14a3-5347-a963-6607-6b1c88eb`, age 3 — **the PDB itself is not in the capture**: zero PDB stream magics (MSF 7.00 / 2.00 / `MCoffPdb`) across the whole eMMC image incl. deleted space, so no OEM symbols are recoverable from this dump (the GUID keys any future leak to this exact build). **First binary ever recovered from the closed APL app partition.**
 
 ## Role
 
