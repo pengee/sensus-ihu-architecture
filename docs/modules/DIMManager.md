@@ -58,11 +58,11 @@ UI assets are Cascades-style packages referenced by `HMIManager`: `DIM/Main.csc`
 **Repack invariants** (from the decode path + an in-memory patch-and-resplice test): no checksum, signature or magic verification exists anywhere on the read path — consistent with the site-wide [signature verdict](../store-install-chain.md). An editor only maintains bookkeeping: when a payload changes size, shift the subsequent slot descriptors by the delta and update `u32[5]/[6]/[7]`; keep blob starts 4-aligned and the tiling gap-free; keep `w ≡ 0 (mod 8)`; declare `3·w·h` in a kind-8 color stream.
 
 
-## What homebrew could explore (the avenue, concretized)
+## What homebrew could explore
 
 1. **Zone content injection (most reachable):** the update protocol runs over FDB queues + IPI DIM events — both proven ACL-free at the transport level ([Security](../security.md#process-level-access)). A test app could register as an FDB service / subscribe the DIM domain and watch what HMIManager/Navi push at runtime; then attempt a minimal notification-item update. **Gate to verify at runtime: does the channel authenticate senders beyond name knowledge?** (FDB's 35-name server whitelist is the known friction — DIMManager registers *as a server*; whether third-party *clients* may post items is the open experiment.)
 2. **FullAppScreen mode:** cluster takeover as a full-screen content source is what AA/CarPlay use; mode assignment flows through app-activation events (`IPI_ReplyAppActivateFin` imports). A homebrew app claiming full-app mode is the single most interesting cluster experiment — but expect arbitration by QtArbiter (`app-platform`).
-3. **Gauge layout customization (what you asked):** moving fuel/tach elements is a **DIM-ECU-side feature** — the IHU never draws or positions those needles. The DIM is diag-capable in its own right (`IPI_DiagReplyDiagCommandFromDIMEvent` proves it *sends* diag commands); layout persistence is presumably DIM-side. IHU-side levers are zones only.
+3. **Gauge layout customization:** moving fuel/tach elements is a **DIM-ECU-side feature** — the IHU never draws or positions those needles. The DIM is diag-capable in its own right (`IPI_DiagReplyDiagCommandFromDIMEvent` proves it *sends* diag commands); layout persistence is presumably DIM-side. IHU-side levers are zones only.
 4. **Physical layer:** frames go GLES → offscreen surface → GraphicsLib → APIX2 (INAP375T). `EnableAPIX2Log` + `GetEnableAPIXTrafficOnOBD` (diag) suggest Volvo's own link-tracing exists — worth triggering in a test build to capture the wire format.
 
 ## Open questions
