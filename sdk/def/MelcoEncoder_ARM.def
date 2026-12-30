@@ -1,0 +1,7 @@
+LIBRARY MelcoEncoder_ARM.dll
+EXPORTS
+    MelDcwpEncClose
+    MelDcwpEncInit
+    MelDcwpEncMain
+    MelDcwpEncOpen
+    MelDcwpEncState

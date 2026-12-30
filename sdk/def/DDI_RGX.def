@@ -1,0 +1,3 @@
+LIBRARY DDI_RGX.dll
+EXPORTS
+    DrvEnableDriver

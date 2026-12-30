@@ -1,0 +1,13 @@
+LIBRARY dcl.dll
+EXPORTS
+    DCL_Close
+    DCL_Deinit
+    DCL_IOControl
+    DCL_Init
+    DCL_Open
+    DCL_Read
+    DCL_Seek
+    DCL_Write
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver

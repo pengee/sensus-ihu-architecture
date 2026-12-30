@@ -1,0 +1,9 @@
+LIBRARY AppProfileLib.dll
+EXPORTS
+    ??0AppProfileLib@@QAA@XZ
+    ??1AppProfileLib@@UAA@XZ
+    ??_7AppProfileLib@@6B@
+    ?CreateAppDir@AppProfileLib@@CAXPB_W0@Z
+    ?CreateProfileDirAll@AppProfileLib@@SAXXZ
+    ?CreateProfileDirAt@AppProfileLib@@CAHW4PROFILE_LIB_PROF_ID@@@Z
+    ?GetProfileDir@AppProfileLib@@CAPB_WW4PROFILE_LIB_PROF_ID@@@Z

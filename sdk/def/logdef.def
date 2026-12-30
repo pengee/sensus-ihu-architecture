@@ -1,0 +1,16 @@
+LIBRARY logdef.dll
+EXPORTS
+    GetLogFileCount
+    GetSlotDataCount
+    GetStorageInfoCount
+    LogFileDefine
+    SlotData
+    StorageInfo
+    default_device
+    dwFlushInterval
+    dwNumSubDirs
+    logdef_version
+    szHddLogPath
+    szLogdefVersion
+    table_version
+    target_name

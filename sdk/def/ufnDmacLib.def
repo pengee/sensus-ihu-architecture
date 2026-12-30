@@ -1,0 +1,16 @@
+LIBRARY ufnDmacLib.dll
+EXPORTS
+    UfnDmac_ClearInterrupt
+    UfnDmac_CloseTransfer
+    UfnDmac_Deinit
+    UfnDmac_DisableInterrupt
+    UfnDmac_DumpRegister
+    UfnDmac_EnableInterrupt
+    UfnDmac_ForceTransferEnd
+    UfnDmac_GetTransferCount
+    UfnDmac_Init
+    UfnDmac_IsAddressError
+    UfnDmac_IsTransferEnd
+    UfnDmac_IssueTransfer
+    UfnDmac_StopTransfer
+    UfnDmac_WaitForTransferEnd

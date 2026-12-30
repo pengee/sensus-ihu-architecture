@@ -1,0 +1,3 @@
+LIBRARY asyncmac.dll
+EXPORTS
+    DriverEntry

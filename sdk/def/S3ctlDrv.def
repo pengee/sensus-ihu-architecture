@@ -1,0 +1,12 @@
+LIBRARY S3ctlDrv.dll
+EXPORTS
+    S3C_Close
+    S3C_Deinit
+    S3C_IOControl
+    S3C_Init
+    S3C_Open
+    S3C_PowerDown
+    S3C_PowerUp
+    S3C_Read
+    S3C_Seek
+    S3C_Write

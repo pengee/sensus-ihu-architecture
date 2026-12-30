@@ -1,0 +1,3 @@
+LIBRARY servicesFilter.dll
+EXPORTS
+    ServicesFilterInit

@@ -1,0 +1,3 @@
+LIBRARY wsegl.dll
+EXPORTS
+    WSEGL_GetFunctionTablePointer

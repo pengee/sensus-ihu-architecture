@@ -1,0 +1,12 @@
+LIBRARY SPCoreLib.dll
+EXPORTS
+    ??0SPCore@@QAA@XZ
+    ??1SPCore@@UAA@XZ
+    ?SpcBackupAreaInitComp@SPCore@@SA?AW4SCOR_RES_TYPE@@XZ
+    ?SpcConnect@SPCore@@SA?AW4SCOR_RES_TYPE@@PAVNString@@0GG@Z
+    ?SpcControl@SPCore@@SA?AW4SCOR_RES_TYPE@@W4SCOR_CONTROL_TYPE@@@Z
+    ?SpcGetHttpBitrate@SPCore@@SA?AW4SCOR_RES_TYPE@@PAK@Z
+    ?SpcGetHttpLastStatusCode@SPCore@@SA?AW4SCOR_RES_TYPE@@PAK@Z
+    ?SpcInit@SPCore@@SA?AW4SCOR_RES_TYPE@@XZ
+    ?SpcSetCallbackCacheState@SPCore@@SA?AW4SCOR_RES_TYPE@@GP6AXKK@Z@Z
+    ?SpcSetCallbackChangeState@SPCore@@SA?AW4SCOR_RES_TYPE@@P6AXW4SCOR_NOTIFY_STATE@@@Z@Z

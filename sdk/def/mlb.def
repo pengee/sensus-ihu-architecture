@@ -1,0 +1,13 @@
+LIBRARY mlb.dll
+EXPORTS
+    MLB_Close
+    MLB_Deinit
+    MLB_DllMain
+    MLB_IOControl
+    MLB_Init
+    MLB_Open
+    MLB_PowerDown
+    MLB_PowerUp
+    MLB_Read
+    MLB_Seek
+    MLB_Write

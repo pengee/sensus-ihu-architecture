@@ -1,0 +1,12 @@
+LIBRARY LVS.dll
+EXPORTS
+    LVS_Close
+    LVS_Deinit
+    LVS_IOControl
+    LVS_Init
+    LVS_Open
+    LVS_PowerDown
+    LVS_PowerUp
+    LVS_Read
+    LVS_Seek
+    LVS_Write

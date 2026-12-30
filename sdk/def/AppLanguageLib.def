@@ -1,0 +1,18 @@
+LIBRARY AppLanguageLib.dll
+EXPORTS
+    LANG_CIF_GetLetterPickerIndexList
+    LANG_CIF_GetStringCompareResult
+    LANG_CIF_GetStringConvertKanaToHankaku
+    LANG_CIF_GetStringDevocalization
+    LANG_CIF_GetStringFindResult
+    LANG_CIF_GetStringLetterPicker
+    LANG_CIF_GetStringPunctuationConvert
+    LANG_CIF_GetStringReverseLookup
+    LANG_CIF_GetStringReverseLookupMixedSort
+    LANG_CIF_GetStringReverseLookupType
+    LANG_CIF_GetStringRomajiConvertKana
+    LANG_CIF_GetStringSortingOrder
+    LANG_CIF_GetSystemLanguage
+    LANG_CIF_InitializeProcedure
+    LANG_CIF_SetStringFindRule
+    LANG_CIF_SetSystemLanguage

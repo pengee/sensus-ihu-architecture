@@ -1,0 +1,4 @@
+LIBRARY celan_felic_r8a7790.dll
+EXPORTS
+    DriverEntry
+    Install_Driver

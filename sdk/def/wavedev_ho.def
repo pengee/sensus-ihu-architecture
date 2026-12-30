@@ -1,0 +1,9 @@
+LIBRARY wavedev_ho.dll
+EXPORTS
+    WAV_Close
+    WAV_Deinit
+    WAV_IOControl
+    WAV_Init
+    WAV_Open
+    WAV_PowerDown
+    WAV_PowerUp

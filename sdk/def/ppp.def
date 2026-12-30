@@ -1,0 +1,20 @@
+LIBRARY ppp.dll
+EXPORTS
+    AfdRasDeleteEntry
+    AfdRasDial
+    AfdRasEnumConnections
+    AfdRasEnumEntries
+    AfdRasGetConnectStatus
+    AfdRasGetEntryDevConfig
+    AfdRasGetEntryDialParams
+    AfdRasGetEntryProperties
+    AfdRasHangUp
+    AfdRasIOControl
+    AfdRasRenameEntry
+    AfdRasSetEntryDevConfig
+    AfdRasSetEntryDialParams
+    AfdRasSetEntryProperties
+    AfdRasValidateEntryName
+    Deinit
+    DllEntry
+    Init

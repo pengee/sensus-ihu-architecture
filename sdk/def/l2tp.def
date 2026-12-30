@@ -1,0 +1,4 @@
+LIBRARY l2tp.dll
+EXPORTS
+    DllEntry
+    DriverEntry

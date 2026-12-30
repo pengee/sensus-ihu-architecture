@@ -1,0 +1,12 @@
+LIBRARY wavedev_usbaudio.dll
+EXPORTS
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver
+    WAV_Close
+    WAV_Deinit
+    WAV_IOControl
+    WAV_Init
+    WAV_Open
+    WAV_PowerDown
+    WAV_PowerUp

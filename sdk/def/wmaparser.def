@@ -1,0 +1,9 @@
+LIBRARY wmaparser.dll
+EXPORTS
+    ??4CCyclicLogger@@QAAAAV0@ABV0@@Z
+    ??4CProcessingTimeLogger@@QAAAAV0@ABV0@@Z
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

@@ -1,0 +1,7 @@
+LIBRARY ikeext.dll
+EXPORTS
+    IKE_Close
+    IKE_Deinit
+    IKE_IOControl
+    IKE_Init
+    IKE_Open

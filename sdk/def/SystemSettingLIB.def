@@ -1,0 +1,17 @@
+LIBRARY SystemSettingLIB.dll
+EXPORTS
+    ??0SystemSettingLIB@@QAA@ABV0@@Z
+    ??0SystemSettingLIB@@QAA@XZ
+    ??1SystemSettingLIB@@UAA@XZ
+    ??4SystemSettingLIB@@QAAAAV0@ABV0@@Z
+    ??_7SystemSettingLIB@@6B@
+    ?CreateActivateDiagFastBoot@SystemSettingLIB@@QAAHE@Z
+    ?CreateFileActivateDiagFastBoot@SystemSettingLIB@@IAAKPB_WE@Z
+    ?DecrementCounterActivateDiagFastBoot@SystemSettingLIB@@IAAKPB_W@Z
+    ?DeleteFileActivateDiagFastBoot@SystemSettingLIB@@IAAKPB_W@Z
+    ?GetCheckSum@SystemSettingLIB@@IAAKK@Z
+    ?Initialize@SystemSettingLIB@@IAAXXZ
+    ?IsDebugFunctionEnable@SystemSettingLIB@@QAAHXZ
+    ?IsDiagFastBoot@SystemSettingLIB@@QAAHXZ
+    ?IsFileExists@SystemSettingLIB@@IAAKPB_W@Z
+    ?IsUSBrecFunctionEnable@SystemSettingLIB@@QAAHXZ

@@ -1,0 +1,19 @@
+LIBRARY VOS6.dll
+EXPORTS
+    DX_VOS_EventCreate
+    DX_VOS_EventDelete
+    DX_VOS_EventWait
+    DX_VOS_FClose
+    DX_VOS_FFlush
+    DX_VOS_FGetFileSize
+    DX_VOS_FOpen
+    DX_VOS_FReadEx
+    DX_VOS_FSeekEx
+    DX_VOS_FWrite
+    DX_VOS_FastMemCpy
+    DX_VOS_MemCmp
+    DX_VOS_MemSet6
+    DX_VOS_MemSetZero6
+    DX_VOS_StrNCopy
+    _DX_VOS_MemFree
+    _DX_VOS_MemMalloc

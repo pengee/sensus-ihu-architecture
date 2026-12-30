@@ -1,0 +1,7 @@
+LIBRARY SubTitleDecoder.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

@@ -1,0 +1,3 @@
+LIBRARY relfsdext.dll
+EXPORTS
+    ParseCommand

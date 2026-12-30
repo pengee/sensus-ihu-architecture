@@ -1,0 +1,9 @@
+LIBRARY S3ctlIF.dll
+EXPORTS
+    s3ctl_clear_param
+    s3ctl_close
+    s3ctl_get_param
+    s3ctl_lock
+    s3ctl_open
+    s3ctl_set_param
+    s3ctl_unlock

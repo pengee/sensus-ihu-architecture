@@ -1,0 +1,11 @@
+LIBRARY shaping.dll
+EXPORTS
+    ShapingCreateFontCacheData
+    ShapingDrawGlyphs
+    ShapingGetBreakingProperties
+    ShapingGetCombiningOptions
+    ShapingGetGlyphPositions
+    ShapingGetGlyphs
+    ShapingLoadScriptEngine
+    ShapingSetAssertFunction
+    ShapingSetInvariantAssertFunction

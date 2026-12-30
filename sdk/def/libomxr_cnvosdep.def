@@ -1,0 +1,24 @@
+LIBRARY libomxr_cnvosdep.dll
+EXPORTS
+    Cnvdep_BufferFree
+    Cnvdep_BufferMalloc
+    Cnvdep_CreateMutex
+    Cnvdep_CreateOsDepHandle
+    Cnvdep_CreateThread
+    Cnvdep_DeleateMutex
+    Cnvdep_Free
+    Cnvdep_GetDllEntry
+    Cnvdep_LoadDll
+    Cnvdep_LockMutex
+    Cnvdep_LogFunc
+    Cnvdep_Malloc
+    Cnvdep_Memcpy
+    Cnvdep_Memset
+    Cnvdep_SaveTreadContext
+    Cnvdep_SendEvent
+    Cnvdep_Sleep
+    Cnvdep_StrLogFunc
+    Cnvdep_ThreadExit
+    Cnvdep_ThreadJoin
+    Cnvdep_UnloadDll
+    Cnvdep_UnlockMutex

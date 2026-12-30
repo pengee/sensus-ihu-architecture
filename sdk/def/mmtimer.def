@@ -1,0 +1,12 @@
+LIBRARY mmtimer.dll
+EXPORTS
+    timeBeginPeriod
+    timeDeinit
+    timeEndPeriod
+    timeGetDevCaps
+    timeGetHardwareFrequency
+    timeGetTime
+    timeGetTimeSinceInterrupt
+    timeInit
+    timeKillEvent
+    timeSetEvent

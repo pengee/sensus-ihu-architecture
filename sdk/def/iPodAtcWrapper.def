@@ -1,0 +1,15 @@
+LIBRARY iPodAtcWrapper.dll
+EXPORTS
+    EIP_Cancel
+    EIP_Close
+    EIP_Deinit
+    EIP_IOControl
+    EIP_Init
+    EIP_Open
+    EIP_PowerDown
+    EIP_PowerUp
+    EIP_PreClose
+    EIP_PreDeinit
+    EIP_Read
+    EIP_Seek
+    EIP_Write

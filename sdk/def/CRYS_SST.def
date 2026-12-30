@@ -1,0 +1,21 @@
+LIBRARY CRYS_SST.dll
+EXPORTS
+    CRYS_SST_AES
+    CRYS_SST_AES_Init
+    CRYS_SST_DES
+    CRYS_SST_DES_Init
+    CRYS_SST_HMAC
+    CRYS_SST_HMAC_Init
+    CRYS_SST_KG_AES
+    CRYS_SST_KG_DES
+    CRYS_SST_KG_HMAC
+    CRYS_SST_RSA_KG_GenerateKeyPair
+    CRYS_SST_RSA_KG_GenerateKeyPairCRT
+    CRYS_SST_RSA_PRIM_Decrypt
+    CRYS_SST_RSA_PRIM_Encrypt
+    _DX_CRYS_SST_RSA_SCHEMES_Decrypt
+    _DX_CRYS_SST_RSA_SCHEMES_Encrypt
+    _DX_CRYS_SST_RSA_Sign
+    _DX_CRYS_SST_RSA_SignInit
+    _DX_CRYS_SST_RSA_Verify
+    _DX_CRYS_SST_RSA_VerifyInit

@@ -1,0 +1,12 @@
+LIBRARY xBtProt.dll
+EXPORTS
+    XBT_Close
+    XBT_Deinit
+    XBT_IOControl
+    XBT_Init
+    XBT_Open
+    XBT_PowerDown
+    XBT_PowerUp
+    XBT_Read
+    XBT_Seek
+    XBT_Write

@@ -1,0 +1,11 @@
+LIBRARY hsehet.dll
+EXPORTS
+    JIG_Close
+    JIG_Deinit
+    JIG_IOControl
+    JIG_Init
+    JIG_Open
+    JIG_PreDeinit
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver

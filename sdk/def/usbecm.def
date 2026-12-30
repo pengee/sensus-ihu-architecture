@@ -1,0 +1,4 @@
+LIBRARY usbecm.dll
+EXPORTS
+    DriverEntry
+    USBDeviceAttach

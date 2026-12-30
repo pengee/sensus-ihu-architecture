@@ -1,0 +1,4 @@
+LIBRARY MmngrIF.dll
+EXPORTS
+    mmngr_alloc_in_user
+    mmngr_free_in_user

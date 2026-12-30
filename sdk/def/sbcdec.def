@@ -1,0 +1,10 @@
+LIBRARY sbcdec.dll
+EXPORTS
+    SBCDec_DecHandleSize
+    SBCDec_Decode
+    SBCDec_DecodeReset
+    SBCDec_GetDecMemRequired
+    SBCDec_GetFrameInfo
+    SBCDec_Init
+    SBCDec_PreConfig
+    SBCDec_SetMemPtr

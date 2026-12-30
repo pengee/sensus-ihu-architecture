@@ -1,0 +1,9 @@
+LIBRARY busenum.dll
+EXPORTS
+    Close
+    Deinit
+    IOControl
+    Init
+    Open
+    PowerDown
+    PowerUp

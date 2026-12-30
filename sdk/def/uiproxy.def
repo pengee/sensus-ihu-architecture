@@ -1,0 +1,10 @@
+LIBRARY uiproxy.dll
+EXPORTS
+    UIP_Close
+    UIP_Deinit
+    UIP_IOControl
+    UIP_Init
+    UIP_Open
+    UIP_Read
+    UIP_Seek
+    UIP_Write

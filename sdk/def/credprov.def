@@ -1,0 +1,8 @@
+LIBRARY credprov.dll
+EXPORTS
+    DllMain
+    HandleBlob
+    Load
+    MatchTarget
+    MatchUser
+    UnLoad

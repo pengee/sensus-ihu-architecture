@@ -1,0 +1,5 @@
+LIBRARY gb18030.dll
+EXPORTS
+    BytesToUnicode
+    NlsDllCodePageTranslation
+    UnicodeToBytes

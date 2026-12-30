@@ -1,0 +1,12 @@
+LIBRARY fatutil.dll
+EXPORTS
+    CleanVolume
+    DefragVolume
+    DefragVolumeEx
+    DefragVolumeUI
+    FormatVolume
+    FormatVolumeEx
+    FormatVolumeUI
+    ScanVolume
+    ScanVolumeEx
+    ScanVolumeUI

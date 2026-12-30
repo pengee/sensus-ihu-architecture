@@ -1,0 +1,12 @@
+LIBRARY RSMLD.dll
+EXPORTS
+    RLD_Close
+    RLD_Deinit
+    RLD_IOControl
+    RLD_Init
+    RLD_Open
+    RLD_PowerDown
+    RLD_PowerUp
+    RLD_Read
+    RLD_Seek
+    RLD_Write

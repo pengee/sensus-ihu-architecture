@@ -1,0 +1,12 @@
+LIBRARY FTD.dll
+EXPORTS
+    FTD_Close
+    FTD_Deinit
+    FTD_IOControl
+    FTD_Init
+    FTD_Open
+    FTD_PowerDown
+    FTD_PowerUp
+    FTD_Read
+    FTD_Seek
+    FTD_Write

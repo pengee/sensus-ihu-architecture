@@ -1,0 +1,13 @@
+LIBRARY keyiso.dll
+EXPORTS
+    KIS_Close
+    KIS_Deinit
+    KIS_IOControl
+    KIS_Init
+    KIS_Open
+    KIS_PowerDown
+    KIS_PowerUp
+    KIS_Read
+    KIS_Seek
+    KIS_Write
+    KeyIsoSetAuditingInterface

@@ -1,0 +1,12 @@
+LIBRARY ipnat.dll
+EXPORTS
+    IPNat
+    LanaUp
+    NAT_Close
+    NAT_Deinit
+    NAT_IOControl
+    NAT_Init
+    NAT_Open
+    NAT_Read
+    NAT_Seek
+    NAT_Write

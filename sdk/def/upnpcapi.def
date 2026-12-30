@@ -1,0 +1,27 @@
+LIBRARY upnpcapi.dll
+EXPORTS
+    DeregisterNotification
+    DeregisterService
+    FindServices
+    FindServicesCallback
+    FindServicesCancel
+    FindServicesClose
+    GetFirstService
+    GetNextService
+    GetUPNPApi
+    RegisterNotification
+    RegisterService
+    SetUPNPApi
+    SsdpCleanup
+    SsdpStartup
+    UpnpAddDevice
+    UpnpGetSCPDPath
+    UpnpGetUDN
+    UpnpPublishDevice
+    UpnpRemoveDevice
+    UpnpSetControlResponse
+    UpnpSetErrorResponse
+    UpnpSetRawControlResponse
+    UpnpSubmitPropertyEvent
+    UpnpUnpublishDevice
+    UpnpUpdateEventedVariables

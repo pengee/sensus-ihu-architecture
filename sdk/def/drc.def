@@ -1,0 +1,14 @@
+LIBRARY drc.dll
+EXPORTS
+    DRC_Close
+    DRC_Deinit
+    DRC_IOControl
+    DRC_Init
+    DRC_Open
+    DRC_PowerDown
+    DRC_PowerUp
+    DRC_Read
+    DRC_Seek
+    DRC_Write
+    DSRCDeviceAttach
+    DSRCDeviceNotify

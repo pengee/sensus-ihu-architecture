@@ -1,0 +1,6 @@
+LIBRARY INIT.dll
+EXPORTS
+    DX_CC_HostDeinit
+    DX_CC_HostInit
+    DX_CC_Init
+    DX_CC_InitExt

@@ -1,0 +1,7 @@
+LIBRARY DecoderFilterH264.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

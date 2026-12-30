@@ -1,0 +1,27 @@
+LIBRARY SecureFileManagerLib.dll
+EXPORTS
+    ?Clear@?$NIPodTList@K@@QAAXXZ
+    ?Clear@?$NIPodTList@UNIPOD_IPOD_LOGO@NIPodSystemCommon@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodArtworkFormat@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodArtworkInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodChapterInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodDBTrackInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodIAppInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodTaggingTrackInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodTitleInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNString@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@K@@QAAXXZ
+    ?DeleteData@?$NIPodTList@UNIPOD_IPOD_LOGO@NIPodSystemCommon@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodArtworkFormat@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodArtworkInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodChapterInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodDBTrackInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodIAppInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodTaggingTrackInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodTitleInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNString@@@@QAAXXZ
+    UBIQ_SF_clear_database
+    UBIQ_SF_confirm_data
+    UBIQ_SF_init
+    UBIQ_SF_read_data
+    UBIQ_SF_write_data

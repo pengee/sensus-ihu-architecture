@@ -1,0 +1,4 @@
+LIBRARY osaxst0.dll
+EXPORTS
+    OsaxsTHDLLEntry
+    OsaxsTHInit

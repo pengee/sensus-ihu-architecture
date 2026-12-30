@@ -1,0 +1,7 @@
+LIBRARY FdpmIF.dll
+EXPORTS
+    drv_FDPM_Cancel
+    drv_FDPM_Close
+    drv_FDPM_Open
+    drv_FDPM_Start
+    drv_FDPM_Status

@@ -1,0 +1,4 @@
+LIBRARY oalioctl.dll
+EXPORTS
+    DllMain
+    IOControl

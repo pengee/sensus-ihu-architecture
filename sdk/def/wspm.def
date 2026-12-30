@@ -1,0 +1,3 @@
+LIBRARY wspm.dll
+EXPORTS
+    WSPStartup

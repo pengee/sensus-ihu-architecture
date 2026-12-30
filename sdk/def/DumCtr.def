@@ -1,0 +1,13 @@
+LIBRARY DumCtr.dll
+EXPORTS
+    DMC_AttachCheck
+    DMC_Close
+    DMC_Deinit
+    DMC_IOControl
+    DMC_Init
+    DMC_Open
+    DMC_PowerDown
+    DMC_PowerUp
+    DMC_Read
+    DMC_Seek
+    DMC_Write

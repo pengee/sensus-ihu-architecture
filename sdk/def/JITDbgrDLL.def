@@ -1,0 +1,5 @@
+LIBRARY JITDbgrDLL.dll
+EXPORTS
+    DllMain
+    IOControl
+    JITDbgrEntryFunc

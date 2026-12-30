@@ -1,0 +1,20 @@
+LIBRARY usbd.dll
+EXPORTS
+    GetClientRegistryPath
+    GetUSBDVersion
+    HcdAttach
+    HcdDetach
+    HcdDeviceAttached
+    HcdDeviceDetached
+    HcdDeviceSuspendeResumed
+    HcdSelectConfiguration
+    OpenClientRegistryKey
+    RegisterClientDriverID
+    RegisterClientSettings
+    USB_Close
+    USB_Deinit
+    USB_IOControl
+    USB_Init
+    USB_Open
+    UnRegisterClientDriverID
+    UnRegisterClientSettings

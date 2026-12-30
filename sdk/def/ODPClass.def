@@ -1,0 +1,20 @@
+LIBRARY ODPClass.dll
+EXPORTS
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver
+    VUC_Cancel
+    VUC_Close
+    VUC_DataReceive
+    VUC_DataSend
+    VUC_Deinit
+    VUC_GetStatus
+    VUC_IOControl
+    VUC_Init
+    VUC_Open
+    VUC_PowerDown
+    VUC_PowerUp
+    VUC_Read
+    VUC_Reset
+    VUC_Seek
+    VUC_Write

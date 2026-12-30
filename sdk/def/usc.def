@@ -1,0 +1,20 @@
+LIBRARY usc.dll
+EXPORTS
+    PVRCleanupUniflexHw
+    PVRUniFlexCleanupEndOfTileProgram
+    PVRUniFlexCompileToHw
+    PVRUniFlexCreateContext
+    PVRUniFlexCreateRenderTargetSetup
+    PVRUniFlexDecodeInputInst
+    PVRUniFlexDestroyContext
+    PVRUniFlexDestroyRenderTargetSetup
+    PVRUniFlexEncodeComparisonOperator
+    PVRUniFlexGenerateEndOfTileProgram
+    PVRUniFlexGetInputInstDesc
+    PVRUniFlexInitImageParameters
+    PVRUniFlexInitInst
+    PVRUniFlexInitSamplerParameters
+    PVRUniFlexUnpackImageStateConstantOffset
+    PVRUniFlexUnpackSampleStateConstantOffset
+    PVRUniflexReadHWBinary
+    PVRUniflexWriteHWBinary

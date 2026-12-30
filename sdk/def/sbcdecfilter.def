@@ -1,0 +1,7 @@
+LIBRARY sbcdecfilter.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

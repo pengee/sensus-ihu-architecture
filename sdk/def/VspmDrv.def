@@ -1,0 +1,12 @@
+LIBRARY VspmDrv.dll
+EXPORTS
+    VSM_Close
+    VSM_Deinit
+    VSM_IOControl
+    VSM_Init
+    VSM_Open
+    VSM_PowerDown
+    VSM_PowerUp
+    VSM_Read
+    VSM_Seek
+    VSM_Write

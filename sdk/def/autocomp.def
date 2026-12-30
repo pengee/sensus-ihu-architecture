@@ -1,0 +1,24 @@
+LIBRARY autocomp.dll
+EXPORTS
+    FindCloseRemovableStorage
+    FindFirstRemovableStorage
+    FindNextRemovableStorage
+    GetAutomotiveVersion
+    GetBuildNumber
+    GetRetailZone
+    IsFileInRemovableStorage
+    PUP_AddDataLength
+    PUP_DataPtrBaseConstructor
+    PUP_MemoryPackerCopyDataPtr
+    PUP_MemoryPackerDestructor
+    PUP_MemoryPackerInit
+    PUP_MemoryUnpackerCopyDataPtr
+    PUP_ServerPtrDestructor
+    ReadTimeLog
+    ReadTimeLogData
+    ReadTimeLogHeader
+    RebootHandler
+    SecureDeleteDirectory
+    SecureDeleteFile
+    UpdateRetailZone
+    WriteTimeLog

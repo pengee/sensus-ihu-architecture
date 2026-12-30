@@ -1,0 +1,4 @@
+LIBRARY wininetui.dll
+EXPORTS
+    IsDialogBoxHandled
+    IsMessageBoxHandled

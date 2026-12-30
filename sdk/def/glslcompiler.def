@@ -1,0 +1,9 @@
+LIBRARY glslcompiler.dll
+EXPORTS
+    GLSLCompileToUniflex
+    GLSLDisplayMetrics
+    GLSLFreeCompiledUniflexProgram
+    GLSLInitCompiler
+    GLSLShutDownCompiler
+    RGXBS_CreateBinaryProgram
+    RGXBS_CreateBinaryShader

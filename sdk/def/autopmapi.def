@@ -1,0 +1,5 @@
+LIBRARY autopmapi.dll
+EXPORTS
+    PmGetServicePowerState
+    PmRegisterNotification
+    PmUnregisterNotification

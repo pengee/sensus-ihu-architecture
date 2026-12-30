@@ -1,0 +1,12 @@
+LIBRARY FMD.dll
+EXPORTS
+    FMD_Close
+    FMD_Deinit
+    FMD_IOControl
+    FMD_Init
+    FMD_Open
+    FMD_PowerDown
+    FMD_PowerUp
+    FMD_Read
+    FMD_Seek
+    FMD_Write

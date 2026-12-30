@@ -1,0 +1,11 @@
+LIBRARY usbhub.dll
+EXPORTS
+    UHB_Close
+    UHB_Deinit
+    UHB_IOControl
+    UHB_Init
+    UHB_Open
+    UHB_PreDeinit
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver

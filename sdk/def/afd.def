@@ -1,0 +1,5 @@
+LIBRARY afd.dll
+EXPORTS
+    Deinit
+    DllEntry
+    Init

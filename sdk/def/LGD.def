@@ -1,0 +1,12 @@
+LIBRARY LGD.dll
+EXPORTS
+    LGD_Close
+    LGD_Deinit
+    LGD_IOControl
+    LGD_Init
+    LGD_Open
+    LGD_PowerDown
+    LGD_PowerUp
+    LGD_Read
+    LGD_Seek
+    LGD_Write

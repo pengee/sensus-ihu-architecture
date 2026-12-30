@@ -1,0 +1,11 @@
+LIBRARY aoap_class.dll
+EXPORTS
+    ACL_Close
+    ACL_Deinit
+    ACL_IOControl
+    ACL_Init
+    ACL_Open
+    ACL_Read
+    ACL_Seek
+    ACL_Write
+    USBDeviceAttach

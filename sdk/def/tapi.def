@@ -1,0 +1,4 @@
+LIBRARY tapi.dll
+EXPORTS
+    Deinit
+    Init

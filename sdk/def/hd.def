@@ -1,0 +1,4 @@
+LIBRARY hd.dll
+EXPORTS
+    HdstubDLLEntry
+    HdstubInit

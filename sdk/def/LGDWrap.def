@@ -1,0 +1,12 @@
+LIBRARY LGDWrap.dll
+EXPORTS
+    LGW_Close
+    LGW_Deinit
+    LGW_IOControl
+    LGW_Init
+    LGW_Open
+    LGW_PowerDown
+    LGW_PowerUp
+    LGW_Read
+    LGW_Seek
+    LGW_Write

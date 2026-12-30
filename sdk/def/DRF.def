@@ -1,0 +1,12 @@
+LIBRARY DRF.dll
+EXPORTS
+    DRF_Close
+    DRF_Deinit
+    DRF_IOControl
+    DRF_Init
+    DRF_Open
+    DRF_PowerDown
+    DRF_PowerUp
+    DRF_Read
+    DRF_Seek
+    DRF_Write

@@ -1,0 +1,27 @@
+LIBRARY gwes.dll
+EXPORTS
+    EngAcquireSemaphore
+    EngAllocMem
+    EngComputeGlyphSet
+    EngCreateSemaphore
+    EngFntCacheAlloc
+    EngFntCacheFault
+    EngFntCacheLookUp
+    EngFreeMem
+    EngGetCurrentCodePage
+    EngLpkInstalled
+    EngMapFontFileFD
+    EngMultiByteToWideChar
+    EngReleaseSemaphore
+    EngSetLastError
+    EngUnmapFontFileFD
+    EngWideCharToMultiByte
+    FONTOBJ_pxoGetXform
+    GwesMain
+    PATHOBJ_bCloseFigure
+    PATHOBJ_bMoveTo
+    PATHOBJ_bPolyBezierTo
+    PATHOBJ_bPolyLineTo
+    UseSurrogateFonts
+    XFORMOBJ_iGetXform
+    setUseSurrogateFonts

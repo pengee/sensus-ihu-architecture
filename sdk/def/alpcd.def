@@ -1,0 +1,7 @@
+LIBRARY alpcd.dll
+EXPORTS
+    LPC_Close
+    LPC_Deinit
+    LPC_IOControl
+    LPC_Init
+    LPC_Open

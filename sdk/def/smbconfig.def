@@ -1,0 +1,9 @@
+LIBRARY smbconfig.dll
+EXPORTS
+    Add_Share
+    Change_ACL
+    Del_Share
+    List_Connected_Users
+    NetUpdateAliases
+    NetUpdateIpAddress
+    QueryAmountTransfered

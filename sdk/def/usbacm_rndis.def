@@ -1,0 +1,6 @@
+LIBRARY usbacm_rndis.dll
+EXPORTS
+    DriverEntry
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver

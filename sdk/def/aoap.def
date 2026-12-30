@@ -1,0 +1,15 @@
+LIBRARY aoap.dll
+EXPORTS
+    AOA_Close
+    AOA_Deinit
+    AOA_IOControl
+    AOA_Init
+    AOA_Open
+    AOA_PowerDown
+    AOA_PowerUp
+    AOA_Read
+    AOA_Seek
+    AOA_Write
+    USBDeviceAttach
+    USBDeviceAttachSPMS
+    USBDeviceNotify

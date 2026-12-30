@@ -1,0 +1,6 @@
+LIBRARY VspmIF.dll
+EXPORTS
+    VSPM_lib_Cancel
+    VSPM_lib_DriverInitialize
+    VSPM_lib_DriverQuit
+    VSPM_lib_Entry

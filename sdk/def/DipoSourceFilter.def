@@ -1,0 +1,7 @@
+LIBRARY DipoSourceFilter.dll
+EXPORTS
+    ?Create@CPushH264Source@@SAPAV1@PAJ@Z
+    DllCanUnloadNow
+    DllGetClassObject
+    DllRegisterServer
+    DllUnregisterServer

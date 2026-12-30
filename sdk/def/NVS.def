@@ -1,0 +1,6 @@
+LIBRARY NVS.dll
+EXPORTS
+    DX_FS_Init
+    NVSHost_Parser
+    NVSSet_SharedRamAddr
+    NVS_VersionGet

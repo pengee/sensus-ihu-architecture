@@ -1,0 +1,11 @@
+LIBRARY flexconnect.dll
+EXPORTS
+    URS_Close
+    URS_Deinit
+    URS_IOControl
+    URS_Init
+    URS_Open
+    URS_PreDeinit
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver

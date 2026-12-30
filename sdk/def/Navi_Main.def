@@ -1,0 +1,25 @@
+LIBRARY Navi_Main.dll
+EXPORTS
+    ?Clear@?$NIPodTList@K@@QAAXXZ
+    ?Clear@?$NIPodTList@UNIPOD_IPOD_LOGO@NIPodSystemCommon@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodArtworkFormat@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodArtworkInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodChapterInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodDBTrackInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodIAppInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodTaggingTrackInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNIPodTitleInfo@@@@QAAXXZ
+    ?Clear@?$NIPodTList@VNString@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@K@@QAAXXZ
+    ?DeleteData@?$NIPodTList@UNIPOD_IPOD_LOGO@NIPodSystemCommon@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodArtworkFormat@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodArtworkInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodChapterInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodDBTrackInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodIAppInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodTaggingTrackInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNIPodTitleInfo@@@@QAAXXZ
+    ?DeleteData@?$NIPodTList@VNString@@@@QAAXXZ
+    ?NaviMain@@YAHPAUHINSTANCE__@@0PA_WH@Z
+    sqlite3_nextchar_init
+    sqlite3_spellfix_init

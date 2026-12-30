@@ -1,0 +1,3 @@
+LIBRARY DSFilterGetConst.dll
+EXPORTS
+    DSFGC_GetDecodeCaptionAddr

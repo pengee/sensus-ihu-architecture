@@ -1,0 +1,7 @@
+LIBRARY downmixerfilter.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

@@ -1,0 +1,3 @@
+LIBRARY ddi_nop.dll
+EXPORTS
+    DrvEnableDriver

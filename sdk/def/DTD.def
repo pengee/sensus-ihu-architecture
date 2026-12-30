@@ -1,0 +1,12 @@
+LIBRARY DTD.dll
+EXPORTS
+    DTD_Close
+    DTD_Deinit
+    DTD_IOControl
+    DTD_Init
+    DTD_Open
+    DTD_PowerDown
+    DTD_PowerUp
+    DTD_Read
+    DTD_Seek
+    DTD_Write

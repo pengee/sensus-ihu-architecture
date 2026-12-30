@@ -1,0 +1,8 @@
+LIBRARY winnsi.dll
+EXPORTS
+    NsiConnectToServer
+    NsiDisconnectFromServer
+    NsiRpcDeregisterChangeNotification
+    NsiRpcDeregisterChangeNotificationEx
+    NsiRpcRegisterChangeNotification
+    NsiRpcRegisterChangeNotificationEx

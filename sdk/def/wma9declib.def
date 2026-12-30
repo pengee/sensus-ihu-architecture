@@ -1,0 +1,8 @@
+LIBRARY wma9declib.dll
+EXPORTS
+    TELWMADec_Create
+    TELWMADec_DecodeFrame
+    TELWMADec_GetInstanceSize
+    TELWMADec_Init
+    TELWMADec_SetConfigParams
+    TE_WMADec_Reset

@@ -59,6 +59,7 @@ nav:
   - Reference:
       - System Interface Reference:
           - Overview: reference/index.md
+          - System exports overview: reference/system-overview.md
           - AppSettingLib: reference/AppSettingLib.md
           - cpucom: reference/cpucom.md
           - GraphicsLib: reference/GraphicsLib.md

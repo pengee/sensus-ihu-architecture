@@ -1,0 +1,9 @@
+LIBRARY mgtt_o.dll
+EXPORTS
+    FntDrvDestroyFont
+    FntDrvLoadFontFile
+    FntDrvQueryFont
+    FntDrvQueryFontData
+    FntDrvQueryFontFile
+    FntDrvQueryTrueTypeTable
+    FntDrvUnloadFontFile

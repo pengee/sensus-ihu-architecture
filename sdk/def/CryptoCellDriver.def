@@ -1,0 +1,12 @@
+LIBRARY CryptoCellDriver.dll
+EXPORTS
+    CRY_Close
+    CRY_Deinit
+    CRY_IOControl
+    CRY_Init
+    CRY_Open
+    CRY_PowerDown
+    CRY_PowerUp
+    CRY_Read
+    CRY_Seek
+    CRY_Write

@@ -1,0 +1,12 @@
+LIBRARY StartupLib.dll
+EXPORTS
+    ??0StartupObject@@QAA@XZ
+    ??0StartupPlayWaitObject@@QAA@XZ
+    ??1StartupObject@@QAA@XZ
+    ??1StartupPlayWaitObject@@QAA@XZ
+    ?Initialize@StartupObject@@QAAXXZ
+    ?Initialize@StartupPlayWaitObject@@QAAXXZ
+    ?LastAppResume@StartupObject@@SAXH@Z
+    ?StartupModuleID_TEL@StartupObject@@2HB
+    ?StartupWait@StartupObject@@QAAXXZ
+    ?Wait@StartupPlayWaitObject@@QAAXXZ

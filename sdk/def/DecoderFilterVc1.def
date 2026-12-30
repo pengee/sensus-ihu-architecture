@@ -1,0 +1,7 @@
+LIBRARY DecoderFilterVc1.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

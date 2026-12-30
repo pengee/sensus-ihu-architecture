@@ -1,0 +1,6 @@
+LIBRARY downmixer.dll
+EXPORTS
+    DownMix_GetConfig
+    DownMix_GetInstanceSize
+    DownMix_Process
+    DownMix_SetConfig

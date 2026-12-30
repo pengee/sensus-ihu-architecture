@@ -1,0 +1,12 @@
+LIBRARY bt_a2dp.dll
+EXPORTS
+    BTA_Close
+    BTA_Deinit
+    BTA_IOControl
+    BTA_Init
+    BTA_Open
+    BTA_PowerDown
+    BTA_PowerUp
+    BTA_Read
+    BTA_Seek
+    BTA_Write

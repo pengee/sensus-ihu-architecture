@@ -1,0 +1,5 @@
+LIBRARY unimodem.dll
+EXPORTS
+    TSPI_lineGetProcTable
+    TSPI_providerInit
+    TSPI_providerShutdown

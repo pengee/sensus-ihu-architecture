@@ -1,0 +1,7 @@
+LIBRARY FdpmDrv.dll
+EXPORTS
+    FDM_Close
+    FDM_Deinit
+    FDM_IOControl
+    FDM_Init
+    FDM_Open

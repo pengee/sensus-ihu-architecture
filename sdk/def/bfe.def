@@ -1,0 +1,8 @@
+LIBRARY bfe.dll
+EXPORTS
+    BFE_Close
+    BFE_Deinit
+    BFE_IOControl
+    BFE_Init
+    BFE_Open
+    BFE_RegisterService

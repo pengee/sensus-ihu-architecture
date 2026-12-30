@@ -1,0 +1,4 @@
+LIBRARY spnego.dll
+EXPORTS
+    InitSecurityInterfaceA
+    InitSecurityInterfaceW

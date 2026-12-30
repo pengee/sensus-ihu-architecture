@@ -1,0 +1,12 @@
+LIBRARY icmpcallout.dll
+EXPORTS
+    ICM_Close
+    ICM_Deinit
+    ICM_IOControl
+    ICM_Init
+    ICM_Open
+    ICM_PowerDown
+    ICM_PowerUp
+    ICM_Read
+    ICM_Seek
+    ICM_Write

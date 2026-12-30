@@ -1,0 +1,7 @@
+LIBRARY mp3decfilter.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

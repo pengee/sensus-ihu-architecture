@@ -1,0 +1,12 @@
+LIBRARY ccfgsvc.dll
+EXPORTS
+    CCS_Close
+    CCS_Deinit
+    CCS_IOControl
+    CCS_Init
+    CCS_Open
+    CCS_PowerDown
+    CCS_PowerUp
+    CCS_Read
+    CCS_Seek
+    CCS_Write

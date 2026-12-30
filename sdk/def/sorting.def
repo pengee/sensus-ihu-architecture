@@ -1,0 +1,4 @@
+LIBRARY sorting.dll
+EXPORTS
+    SortCloseHandle
+    SortGetHandle

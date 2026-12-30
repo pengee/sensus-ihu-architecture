@@ -1,0 +1,12 @@
+LIBRARY BCO.dll
+EXPORTS
+    BCO_Close
+    BCO_Deinit
+    BCO_IOControl
+    BCO_Init
+    BCO_Open
+    BCO_PowerDown
+    BCO_PowerUp
+    BCO_Read
+    BCO_Seek
+    BCO_Write

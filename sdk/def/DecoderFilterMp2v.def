@@ -1,0 +1,7 @@
+LIBRARY DecoderFilterMp2v.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

@@ -1,0 +1,12 @@
+LIBRARY cd.dll
+EXPORTS
+    DVD_Close
+    DVD_Deinit
+    DVD_IOControl
+    DVD_Init
+    DVD_Open
+    DVD_PowerDown
+    DVD_PowerUp
+    DVD_Read
+    DVD_Seek
+    DVD_Write

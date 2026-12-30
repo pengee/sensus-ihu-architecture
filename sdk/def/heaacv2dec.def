@@ -1,0 +1,16 @@
+LIBRARY heaacv2dec.dll
+EXPORTS
+    AACDec_DecHandleSize
+    AACDec_Decode
+    AACDec_FrameDecode
+    AACDec_GetDecMemRequired
+    AACDec_GetOpSize
+    AACDec_GetParameter
+    AACDec_GetSamplesPerFrame
+    AACDec_Init
+    AACDec_PartialDecode
+    AACDec_PreConfig
+    AACDec_Reset
+    AACDec_SetMemPtr
+    AACDec_SetParameter
+    AVDec_Decodeparameter

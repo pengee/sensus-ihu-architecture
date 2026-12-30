@@ -1,0 +1,5 @@
+LIBRARY ufncdcncm.dll
+EXPORTS
+    Deinit
+    DriverEntry
+    Init

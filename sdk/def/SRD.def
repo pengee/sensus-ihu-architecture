@@ -1,0 +1,12 @@
+LIBRARY SRD.dll
+EXPORTS
+    SRD_Close
+    SRD_Deinit
+    SRD_IOControl
+    SRD_Init
+    SRD_Open
+    SRD_PowerDown
+    SRD_PowerUp
+    SRD_Read
+    SRD_Seek
+    SRD_Write

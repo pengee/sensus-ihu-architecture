@@ -1,0 +1,12 @@
+LIBRARY ufnipod.dll
+EXPORTS
+    FIP_Close
+    FIP_Deinit
+    FIP_IOControl
+    FIP_Init
+    FIP_Open
+    FIP_PowerDown
+    FIP_PowerUp
+    FIP_Read
+    FIP_Seek
+    FIP_Write

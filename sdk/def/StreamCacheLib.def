@@ -1,0 +1,10 @@
+LIBRARY StreamCacheLib.dll
+EXPORTS
+    ??0StreamCache@@QAA@XZ
+    ??1StreamCache@@QAA@XZ
+    ?StcCacheRead@StreamCache@@SA?AW4CACH_RES_TYPE@@KPAKPAEPAHH@Z
+    ?StcCancelCallbackMetaData@StreamCache@@SAXXZ
+    ?StcGetCachedSize@StreamCache@@SA?AW4CACH_RES_TYPE@@PAK0@Z
+    ?StcGetFileType@StreamCache@@SA?AW4CACH_RES_TYPE@@PAW4CACH_FILE_TYPE@@@Z
+    ?StcInit@StreamCache@@SA?AW4CACH_RES_TYPE@@XZ
+    ?StcSetCallbackMetaData@StreamCache@@SA?AW4CACH_RES_TYPE@@P6AXPAUSTRUCT_META_DATA@@@Z@Z

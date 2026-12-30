@@ -1,0 +1,12 @@
+LIBRARY EtherControl.dll
+EXPORTS
+    ECL_Close
+    ECL_Deinit
+    ECL_IOControl
+    ECL_Init
+    ECL_Open
+    ECL_PowerDown
+    ECL_PowerUp
+    ECL_Read
+    ECL_Seek
+    ECL_Write

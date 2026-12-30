@@ -1,0 +1,13 @@
+LIBRARY vocon_ext_stream.dll
+EXPORTS
+    st_CloseSharedStreamReaderFromFile
+    st_CloseSharedStreamWriterToFile
+    st_CreateAudioInFromFile
+    st_CreateAudioInFromStream
+    st_CreatePagePoolStreamReaderFromFile
+    st_CreateSharedStreamReaderFromFile
+    st_CreateSharedStreamWriterToFile
+    st_CreateStreamReaderFromFile
+    st_CreateStreamReaderFromMemory
+    st_CreateStreamWriterToFile
+    st_CreateStreamWriterToMemory

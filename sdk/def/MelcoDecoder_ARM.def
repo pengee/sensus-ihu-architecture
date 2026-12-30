@@ -1,0 +1,4 @@
+LIBRARY MelcoDecoder_ARM.dll
+EXPORTS
+    MelDcwpDecOutSpeechSize
+    MelDcwpDecoder

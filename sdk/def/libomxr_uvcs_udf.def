@@ -1,0 +1,7 @@
+LIBRARY libomxr_uvcs_udf.dll
+EXPORTS
+    OmxrUvcsUdf_Close
+    OmxrUvcsUdf_GetIpInfo
+    OmxrUvcsUdf_Open
+    OmxrUvcsUdf_ProcRequest
+    uvcs_dump

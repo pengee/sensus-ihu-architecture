@@ -1,0 +1,7 @@
+LIBRARY waveapi.dll
+EXPORTS
+    WAM_Close
+    WAM_Deinit
+    WAM_IOControl
+    WAM_Init
+    WAM_Open

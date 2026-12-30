@@ -1,0 +1,27 @@
+LIBRARY SEP.dll
+EXPORTS
+    SEPDRiver_ReallocExtCache
+    SEPDriver_AllocateDataPoolMemory
+    SEPDriver_BuildMsgHeader
+    SEPDriver_CheckInitParams
+    SEPDriver_CheckStatus
+    SEPDriver_CheckSumCalc
+    SEPDriver_Deinit
+    SEPDriver_EndMessage
+    SEPDriver_EndReplyMessage
+    SEPDriver_FreeDMATables
+    SEPDriver_GetStaticMemoryAddr
+    SEPDriver_Init
+    SEPDriver_Lock
+    SEPDriver_PrepareSymDMATables
+    SEPDriver_ReadFromDataPoolMemory
+    SEPDriver_ReadParamater
+    SEPDriver_ReallocCacheResident
+    SEPDriver_SendInitMessage
+    SEPDriver_StartIncomingMessage
+    SEPDriver_StartMessage
+    SEPDriver_StaticPhysAddrToVirt
+    SEPDriver_Unlock
+    SEPDriver_WaitForResponse
+    SEPDriver_WriteParamater
+    SEPDriver_WriteToDataPoolMemory

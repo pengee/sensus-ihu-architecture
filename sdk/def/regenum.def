@@ -1,0 +1,5 @@
+LIBRARY regenum.dll
+EXPORTS
+    Deinit
+    Enum
+    Init

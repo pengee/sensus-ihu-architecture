@@ -1,0 +1,12 @@
+LIBRARY com16550.dll
+EXPORTS
+    SCI_Close
+    SCI_Deinit
+    SCI_IOControl
+    SCI_Init
+    SCI_Open
+    SCI_PowerDown
+    SCI_PowerUp
+    SCI_Read
+    SCI_Seek
+    SCI_Write

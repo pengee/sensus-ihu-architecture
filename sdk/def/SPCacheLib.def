@@ -1,0 +1,18 @@
+LIBRARY SPCacheLib.dll
+EXPORTS
+    ??0SPCache@@QAA@XZ
+    ??1SPCache@@QAA@XZ
+    ?SpcCacheRead@SPCache@@SA?AW4CACH_RES_TYPE@@KPAKPAEPAUtagSpcStreamHeader@@@Z
+    ?SpcClearCache@SPCache@@SA?AW4CACH_RES_TYPE@@XZ
+    ?SpcGetCachedSize@SPCache@@SA?AW4CACH_RES_TYPE@@PAK0@Z
+    ?SpcGetContentLength@SPCache@@SA?AW4CACH_RES_TYPE@@PAJPA_K1@Z
+    ?SpcGetData@SPCache@@SA?AW4CACH_RES_TYPE@@W4CACH_RANGE_TYPE@@_K1@Z
+    ?SpcGetSeekType@SPCache@@SA?AW4CACH_RES_TYPE@@PAJ@Z
+    ?SpcInit@SPCache@@SA?AW4CACH_RES_TYPE@@XZ
+    ?SpcPrepare@SPCache@@SA?AW4CACH_RES_TYPE@@XZ
+    ?SpcSetCallbackSPCacheState@SPCache@@SA?AW4CACH_RES_TYPE@@P6AXW4CACH_NOTIFY_STATE@@@Z@Z
+    ?SpcSetPeriod@SPCache@@SA?AW4CACH_RES_TYPE@@JJ@Z
+    ?SpcSetPosition@SPCache@@SA?AW4CACH_RES_TYPE@@J_K@Z
+    ?SpcSetSpeed@SPCache@@SA?AW4CACH_RES_TYPE@@JJJ@Z
+    ?SpcStart@SPCache@@SA?AW4CACH_RES_TYPE@@XZ
+    ?SpcStop@SPCache@@SA?AW4CACH_RES_TYPE@@XZ

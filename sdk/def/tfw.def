@@ -1,0 +1,13 @@
+LIBRARY tfw.dll
+EXPORTS
+    TFW_Close
+    TFW_Deinit
+    TFW_IOControl
+    TFW_Init
+    TFW_Open
+    TFW_Read
+    TFW_Seek
+    TFW_Write
+    USBDeviceAttach
+    USBInstallDriver
+    USBUnInstallDriver

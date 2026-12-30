@@ -1,0 +1,25 @@
+LIBRARY StreamCoreLib.dll
+EXPORTS
+    ??0StreamCore@@QAA@XZ
+    ??0StreamProtocol@@AAA@ABV0@@Z
+    ??0StreamProtocolHttpPro@@AAA@ABV0@@Z
+    ??0StreamProtocolIcy@@AAA@ABV0@@Z
+    ??0StreamProtocolRtsp@@AAA@ABV0@@Z
+    ??1StreamCore@@UAA@XZ
+    ??4StreamProtocol@@AAAAAV0@ABV0@@Z
+    ??4StreamProtocolHttpPro@@AAAAAV0@ABV0@@Z
+    ??4StreamProtocolIcy@@AAAAAV0@ABV0@@Z
+    ??4StreamProtocolRtsp@@AAAAAV0@ABV0@@Z
+    ??_7StreamProtocol@@6B@
+    ??_7StreamProtocolHttpPro@@6B@
+    ??_7StreamProtocolIcy@@6B@
+    ??_7StreamProtocolRtsp@@6B@
+    ?SC_STREAM_PROTOCOL_LOG_SIZE@StreamProtocol@@2KB
+    ?SetFileType@StreamProtocol@@QAAXW4SPRT_DOWNLOAD_TYPE_E@@@Z
+    ?SetStreamType@StreamProtocol@@QAAXW4SPRT_STREAM_TYPE@@@Z
+    ?StcCallbackContetType@StreamCore@@SA?AW4SCOR_RES_TYPE@@P6AXPAUSTRUCT_CONTENT_DATA@@@Z@Z
+    ?StcConnect@StreamCore@@SA?AW4SCOR_RES_TYPE@@PAVNString@@W4SCOR_STREAM_TYPE@@GGG0@Z
+    ?StcControl@StreamCore@@SA?AW4SCOR_RES_TYPE@@W4SCOR_CONTROL_TYPE@@@Z
+    ?StcInit@StreamCore@@SA?AW4SCOR_RES_TYPE@@XZ
+    ?StcSetCallbackCacheState@StreamCore@@SA?AW4SCOR_RES_TYPE@@GP6AXKK@Z@Z
+    ?StcSetCallbackChangeState@StreamCore@@SA?AW4SCOR_RES_TYPE@@P6AXW4SCOR_NOTIFY_STATE@@PAVNString@@@Z@Z

@@ -1,0 +1,5 @@
+LIBRARY quartz.dll
+EXPORTS
+    AMGetErrorTextW
+    DllCanUnloadNow
+    DllGetClassObject

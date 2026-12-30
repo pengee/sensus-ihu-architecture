@@ -1,0 +1,12 @@
+LIBRARY MON.dll
+EXPORTS
+    MON_Close
+    MON_Deinit
+    MON_IOControl
+    MON_Init
+    MON_Open
+    MON_PowerDown
+    MON_PowerUp
+    MON_Read
+    MON_Seek
+    MON_Write

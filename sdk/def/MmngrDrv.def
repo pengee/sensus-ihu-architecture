@@ -1,0 +1,12 @@
+LIBRARY MmngrDrv.dll
+EXPORTS
+    MEM_Close
+    MEM_Deinit
+    MEM_IOControl
+    MEM_Init
+    MEM_Open
+    MEM_PowerDown
+    MEM_PowerUp
+    MEM_Read
+    MEM_Seek
+    MEM_Write

@@ -1,0 +1,13 @@
+LIBRARY ipc.dll
+EXPORTS
+    DllEntry
+    IPC_Close
+    IPC_Deinit
+    IPC_IOControl
+    IPC_Init
+    IPC_Open
+    IPC_PowerDown
+    IPC_PowerUp
+    IPC_Read
+    IPC_Seek
+    IPC_Write

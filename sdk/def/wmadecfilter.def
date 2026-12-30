@@ -1,0 +1,7 @@
+LIBRARY wmadecfilter.dll
+EXPORTS
+    DllCanUnloadNow
+    DllGetClassObject
+    DllMain
+    DllRegisterServer
+    DllUnregisterServer

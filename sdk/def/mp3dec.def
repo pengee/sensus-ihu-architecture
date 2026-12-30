@@ -1,0 +1,8 @@
+LIBRARY mp3dec.dll
+EXPORTS
+    MP3Dec_ResetDecoder
+    TELMP3Dec_Close
+    TELMP3Dec_Create
+    TELMP3Dec_DecodeFrame
+    TELMP3Dec_GetStreamInfo
+    TELMP3Declib_GetInstanceSize

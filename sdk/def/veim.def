@@ -1,0 +1,24 @@
+LIBRARY veim.dll
+EXPORTS
+    DllMain
+    DriverEntry
+    VEMAddBindings
+    VEMDeleteBindings
+    VEMDeviceCreate
+    VEMDeviceDestroy
+    VEMFreeNDISBuffer
+    VEMFreeNDISPacket
+    VEMGetNDISBuffer
+    VEMGetNDISPacket
+    VEMIndicateStatus
+    VEMQueryInformationComplete
+    VEMReceivePacket
+    VEMSendComplete
+    VEMSetDomain
+    VEMSetIPConfig
+    VEMSetInformationComplete
+    VEMSetMediaState
+    VEMSetWINSConfig
+    ndisBufferGetBEUshort
+    ndisBufferGetExactlyNBytes
+    ndisBufferGetUpToNBytes

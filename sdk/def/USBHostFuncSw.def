@@ -1,0 +1,12 @@
+LIBRARY USBHostFuncSw.dll
+EXPORTS
+    URS_Close
+    URS_Deinit
+    URS_IOControl
+    URS_Init
+    URS_Open
+    URS_PowerDown
+    URS_PowerUp
+    URS_Read
+    URS_Seek
+    URS_Write

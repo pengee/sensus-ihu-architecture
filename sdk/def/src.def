@@ -1,0 +1,10 @@
+LIBRARY src.dll
+EXPORTS
+    SRC_GetHandleSize
+    SRC_GetInstanceSize
+    SRC_ProcessData
+    SRC_ProcessDataEndOfStream
+    SRC_ProcessInit
+    SRC_ProcessReset
+    SRC_SetInstance
+    SRC_SetParams

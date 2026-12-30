@@ -1,0 +1,9 @@
+LIBRARY uvcs_cmn.dll
+EXPORTS
+    VCP_Close
+    VCP_Deinit
+    VCP_IOControl
+    VCP_Init
+    VCP_Open
+    VCP_Read
+    VCP_Write

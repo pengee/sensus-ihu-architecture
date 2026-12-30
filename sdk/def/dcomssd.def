@@ -1,0 +1,5 @@
+LIBRARY dcomssd.dll
+EXPORTS
+    DCM_Deinit
+    DCM_IOControl
+    DCM_Init

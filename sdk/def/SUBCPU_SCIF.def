@@ -1,0 +1,12 @@
+LIBRARY SUBCPU_SCIF.dll
+EXPORTS
+    SUB_Close
+    SUB_Deinit
+    SUB_IOControl
+    SUB_Init
+    SUB_Open
+    SUB_PowerDown
+    SUB_PowerUp
+    SUB_Read
+    SUB_Seek
+    SUB_Write

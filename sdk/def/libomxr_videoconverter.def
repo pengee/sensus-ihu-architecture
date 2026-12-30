@@ -1,0 +1,13 @@
+LIBRARY libomxr_videoconverter.dll
+EXPORTS
+    CNV_Close
+    CNV_CommandFlush
+    CNV_Deinitialize
+    CNV_EmptyThisBuffer
+    CNV_FillThisBuffer
+    CNV_GetExtensionIndex
+    CNV_GetParameter
+    CNV_Initialize
+    CNV_Open
+    CNV_QueryFormat
+    CNV_SetParameter

@@ -1,0 +1,5 @@
+LIBRARY osaxstd.dll
+EXPORTS
+    IOControl
+    OsaxsT0DLLEntry
+    OsaxsT0Init

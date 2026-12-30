@@ -49,7 +49,20 @@ committed here — build them in a machine with a working SDK, or reuse the
 
 ## Current coverage
 
-9 modules with reference pages (AppSettingLib, NEventBaseLib, NStandardLib,
-GraphicsLib, shm, SharedMem, PhysicalMemory, iccom_if, cpucom) plus
-`NDeviceLib` as def-only. Extend by adding DLL paths (and, for Qt-facing DLLs,
-point at the APL carve under `fatout/apl` rather than the ROM module bank).
+- **Link kit:** 268 first-party `.def`s (every RAMIMAGE OEM DLL with named
+  exports), emitted by `tools/sdk_sweep.py` over the ROM module bank with a
+  conservative third-party/stock-CE exclusion. Compiled `.lib` still not
+  committed (needs a real ARM librarian — see above).
+- **Machine-truth overview:** `docs/reference/system-overview.md` lists the
+  export surface of **all 407** ROM modules (named / C++ / C / ordinal-only /
+  class count / top classes), doubling as the accuracy ground-truth table for
+  the module reports.
+- **Full interface pages** (collapsible class/method breakdown) for a curated
+  9: AppSettingLib, NEventBaseLib, NStandardLib, GraphicsLib, shm, SharedMem,
+  PhysicalMemory, iccom_if, cpucom. `NDeviceLib` and the other large modules are
+  def + overview row only.
+
+Scope is the **ROM system image**; APL binaries (Diag.exe, CommManager.exe,
+QtVictoriaIF/IVIExtension, …) are app-space and live in the `fatout/apl` carve —
+not part of this system link kit. Extend the curated page set or re-sweep by
+re-running `tools/sdk_sweep.py`.
