@@ -89,7 +89,11 @@ def scan_bank(out_dir, bank):
     if os.path.isdir(mdir):
         for n in sorted(os.listdir(mdir)):
             p = os.path.join(mdir, n)
-            if not os.path.isfile(p) or n.lower().endswith(".i64"):
+            # Skip non-modules. Opening a module in IDA drops DB sidecars next to the
+            # real PE (.id0/.id1/.id2/.nam/.til; .i64 for a saved DB); these are not
+            # modules and (when a session is live) can be locked — hash crashes.
+            if not os.path.isfile(p) or n.lower().endswith(
+                    (".i64", ".id0", ".id1", ".id2", ".nam", ".til", ".idb", ".map")):
                 continue
             e = {"size": os.path.getsize(p), "sha256": sha12(p), "bucket": bucket_of(n)}
             e.update(pe_info(p))

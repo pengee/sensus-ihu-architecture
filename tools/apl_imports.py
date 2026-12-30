@@ -53,7 +53,9 @@ ROLES = {
     "DTV.exe": ("Digital TV tuner service", "high"),
     "DiPO.exe": ("iPod/iPhone screen-mirroring host (MFi): UI/audio/video bridge "
                 "with device, BT/USB device gating", "high"),
-    "Diag.exe": ("Diagnostics master (UDS/OBD fan-in on the IPI bus)", "high"),
+    "Diag.exe": ("Diagnostics master — virtual ECU (~290 UDS handlers), flash "
+                 "executor, 14-domain fan-out hub, workshop data terminal "
+                 "([report](Diag.md))", "high"),
     "FIM.exe": ("Service-backend/telematics hub proxy: `FIM_CmdClient`/`HubClient` "
                 "TCP, `FIMSendChart` telemetry (`CodeFingerPrint`, `SwdlKeyInfo`), "
                 "service history, encrypted NVM via UBIQ `SecureFileManagerLib` — "
@@ -78,9 +80,11 @@ ROLES = {
     "TOM.exe": ("Tiny Output Manager — audio output-path control on the Resona "
                 "amp/DSP (Sub-CPU)", "high"),
     "Telematics.exe": ("Telematics/connected-services app (IP command bus)", "high"),
-    "UGW.exe": ("Update Gateway — K2L/UDS-over-TCP endpoint (`RequestUds`/"
-                "`TransferData`/`SecurityUnlock`) relaying workshop flashes into "
-                "`IPI_Diag` ([store chain](../store-install-chain.md)); also "
+    "UGW.exe": ("Update Gateway — K2L/UDS-over-TCP client relaying workshop UDS "
+                "into `IPI_Diag` (**this APL build relays `RequestUds`/responses "
+                "only** — `TransferData`/`SecurityUnlock` are recovery-bank UGW "
+                "strings, W7 diff; [store chain](../store-install-chain.md), "
+                "[Diag report §UDS lane](Diag.md#uds-lane-answers-oq26)); also "
                 "forwards device 'updated' notifications over MOST/K2L", "high"),
     "WLAN.exe": ("Wi-Fi façade for the TEM-hosted radio — every AP/STA op "
                  "round-trips as a Telema command (`Telema->WLAN`); no local "
