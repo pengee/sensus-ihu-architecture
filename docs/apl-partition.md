@@ -44,7 +44,7 @@ Evidence base: full inventory walk of FAT partition 3 (`\SD2`) of the QZ eMMC ca
 ## Also on the partition
 
 - **Full Qt 5 runtime** (`Qt/` — 114 files: `Qt5Core/Gui/Qml/Quick/Network/OpenGL/Multimedia/Location`, Qt Mobility ports `Qt0Contacts/Organizer/Versit`) — the Qt this platform runs is stock-ish 5.x ARM CE builds, useful for any port.
-- **Resource tree** (1,087 files, ~219 MB): images/QML/fonts per app; Navi cluster/HUD themes `DIMTbT.symb`, `DIMTbT_HUD-V43X.symb`, `DIMTbT_LHUD.symb` (11–16 MB each) — the Symbian-heritage `.symb` theme format.
+- **Resource tree** (1,087 files, ~219 MB): images/QML/fonts per app; Navi cluster/HUD themes `DIMTbT.symb`, `DIMTbT_HUD-V43X.symb`, `DIMTbT_LHUD.symb` (11–16 MB each). Despite the extension, **not Symbian**: a custom container (0x20-byte header, u16 magic `0x482`, sparse slot table, plaintext NUL-separated name pool — 710 named icon entries in `DIMTbT.symb`); **byte-identical copies live on both app banks (p2+p3)** — raw-carved + sha cross-checked 2026-12-29 → [DIMManager](modules/DIMManager.md).
 - `MOST_ML_API.dll` — **MOST bus API on the M-CPU side** (optical network to amp/amps and other nodes) — W6/W7 lead.
 - `NVCardParserLib.dll` — vCard parsing (phone sync).
 
