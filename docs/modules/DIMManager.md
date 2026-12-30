@@ -16,7 +16,7 @@ The IHU-side host for the **DIM (Driver Information Module — the digital clust
 - **Keys/pad:** `DIMRESPONSE_KEY` (`NOBTN`, `BTNR1..3`…), `KEY_BINDING_ACTION/CHECK`, `SWS_BUTTON_ACTION` (steering-wheel switch routing), `PTT_USABLE_STATE`, `APPCLEAR_BUTTON`.
 - **Variants:** `DIMMANAGER_HUD` (same pipeline feeds an HUD), `IHU_LEVEL`, `FULLFEATURE_STATE`, `MARKET_INFO`.
 
-UI assets are Cascades-style packages referenced by `HMIManager`: `DIM/Main.csc`, `DIM/FullAppScreen/{NAVI,SOURCE,TEL}_Full…`, `DIM/Notification/*`, `DIM/SoundArea/SoundArea.csc`, `DIM/TbTArea/TbTArea.csc` [analysis: URL-encoded resource strings].
+UI assets are Cascades-style packages referenced by `HMIManager`: `DIM/Main.csc`, `DIM/FullAppScreen/{NAVI,SOURCE,TEL}_Full…`, `DIM/Notification/*`, `DIM/SoundArea/SoundArea.csc`, `DIM/TbTArea/TbTArea.csc` [analysis: URL-encoded resource strings]. **No `.csc` file exists on any FAT partition** — UTF-16 LFN sweep over p1–p4, zero hits (2026-12-29): the paths are URI-level constructs resolved against packaged resources, not files; the on-car cluster artwork we do hold is Navi's `.symb` themes (below). And nothing cluster-related was truncated out of the capture either — all four FAT partitions are fully present (hardware-storage coverage measurement); the gauge renderer's own firmware simply lives on the cluster board's MCU, never on the IHU's eMMC/NOR (W7 APX census: negative).
 
 ## Internals [analysis: imports + strings]
 
