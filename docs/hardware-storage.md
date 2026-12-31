@@ -49,7 +49,7 @@ A read-protect area sits just after the MBR: reads there return zero-filled sect
 
 ## Open questions
 
-1. `\SD`/`\SD2`/`\HDD2`/`\HDD3` ↔ MBR partition mapping. Runtime-volume evidence 2026-12-30 ([MapUpdate](modules/MapUpdate.md#storage-mapping-evidence-feeds-hardware-storage-oq)): HDD2 = map data, HDD5 = content/cache (SDS/TTS/MusicSQ/ADB + staging), HDD3 = Qt apps — the physical (eMMC vs DSK2-HDD) split per letter is what remains.
+1. `\SD`/`\SD2`/`\HDD2`/`\HDD3` ↔ MBR partition mapping. Runtime-volume evidence 2026-12-30 ([MapUpdate](modules/MapUpdate.md#storage-mapping-evidence-feeds-hardware-storage-oq)): HDD2 = map data, HDD5 = content/cache (SDS/TTS/MusicSQ/ADB + staging), HDD3 = Qt apps — the mount *namespace* is decoded (NDEV table in [MapUpdate](modules/MapUpdate.md#the-mount-namespace-ndev-what-can-be-mounted-at-all-2026-12-30): `\HDD`…`\HDD9`, `\UH`…`\UH9`, `\SD`, `\CD-ROM`, `\ramdisk[2]`, `\Remote\*` — what remains is which physical region backs each letter at runtime.
 2. GPU identity per generation (SGX vs Rogue across 3.0/3.2). **3.2 half RESOLVED 2026-12-29 (W6)** — Rogue/RGX + user-mode GLES 3.0 (see §Application processor); 3.0/3.1 still open → OQ15/OQ31.
 3. `UI_WLAN_SECURE` and remaining NOR areas: dump via backup-key walk.
 4. NAND region framing (see above).

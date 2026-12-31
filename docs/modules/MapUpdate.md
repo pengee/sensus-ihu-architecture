@@ -49,6 +49,27 @@ media (SD/USB: mediaType+mediaPath)          OTA-staged folder (m_FolderPath)
 
 Runtime volume letters the strings pin down: **HDD2 = map-data volume** (`HDD2\MAP_DATA\…` VRDB paths in HMIManager confirm; NDS DBs land here), **HDD5 = content/cache volume** (`\HDD5\SDS\Cache\…`, `\HDD5\TTS`, `\HDD5\MusicSQ\`, `\HDD5\AddressBook\` per HMIManager; MapUpdate stages here), **HDD3 = app/Qt volume** (`d/HDD3/Qt` in HMIManager; the QtArbiter home `\HDD3\Qt\0x…` in [store chain](../store-install-chain.md)). The exact \HDDx ↔ eMMC-partition / DSK2-HDD mapping stays open (hardware-storage OQ 1).
 
+### The mount namespace (`NDEV`) — what can be mounted at all (2026-12-30)
+
+`NStorageLib.dll` decompiled (`NFileManager::MakeDirPath` switch + `NFileHandlerProxy::Mount(NDEV
+→ RPC to [NEventWatcher](NEventWatcher.md)`, which performs the actual `MountDirectory`) yields the full
+fixed volume namespace [analysis]:
+
+| NDEV | Root | | NDEV | Root |
+|---:|---|---|---:|---|
+| 10 | `\HDD` | | 28–36 | `\UH` … `\UH9` |
+| 11 | `\HDD2` | | 3 | `\SD` |
+| **12** | **`\HDD3`** (Qt apps — themes) | | 6 | `\CD-ROM` |
+| 13–18 | `\HDD4` … `\HDD9` | | 8, 9 | `\ramdisk`, `\ramdisk2` |
+| 5, 7, 19–27 | `\Remote\T/S/J…R` | | 2, 4, 37–45 | `NoMount`/`NoMount2…9` (placeholders) |
+
+The names are StorageManager roots (`NoMountN` entries are registry-profile placeholders), i.e. every
+volume — **including the app bank at `\HDD3`** — is addressable through the one generic `Mount(NDEV)`
+RPC. Whether a given mount comes up read-write at runtime is a per-volume StorageManager policy question
+(the `NHDDStatEvent` ReadAccess/WriteAccess flags report it) — the car-trip test for the theme pack is
+now exactly: `Mount(12)`, check WriteAccess, drop a modified `.symb`, reboot, look at the cluster.
+
+
 ## Verdict for the theme-pack question (OQ 47)
 
 `MapUpdate` is **not a theme transport** — its content target is the map volume, not the app-bank FATs where the `.symb` themes live ([DIMManager §symb format](DIMManager.md#symb-archive-format-fully-decoded)). But it settles three things that matter for a homebrew write lane [analysis]:
@@ -69,3 +90,5 @@ Remaining for a theme pack: prove at runtime that the app-bank volume accepts wr
 ## Evidence log (dated, append-only)
 
 - 2026-12-30 — write-lane pass on the APL carve: pipeline, staging/verify, permission gates, FIM/Diag surfaces, storage-letter evidence above. Strings + imports only (script `ihu-dump-analysis/phaseA/mapupdate_pass1.py` + targeted extracts); no dumps committed. Cross-links: [apl-imports row](apl-imports.md), [store & install chain](../store-install-chain.md) (QtArbiter deploys packages to `\HDD7`/`\HDD3` — a *separate* writer from this one).
+
+- 2026-12-30 — NDEV namespace decoded: `NStorageLib.dll` IDA pass (`MakeDirPath` `0x41ea4ec4` switch → root-name strings read from the raw module; `NFileHandlerProxy::Mount` `0x41ea1f18` RPC wrapper; `MountDirectory` `0x41ea52c8` = recursive wait helper, not the mount itself). Session closed after. Extract script `phaseA/ndev_table.py`.
