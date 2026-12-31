@@ -107,6 +107,57 @@ What the receiver registers on connect: sensors `LOCATION/SPEED/PARKING_BRAKE/GE
 - **Lifecycle stats + backup:** `UI_AndroidAutoService::notifyLaunchStatus` maintains persistent counters `totalNumberOfAALaunches` / `totalNumberOfSuccessfulAALaunches` / `totalNumberOfNormalTerminations` (n=1 each) via `UI_BackupManager` (`Set name of backup-key`), and `OnIPI_RequestDataBackupEvent → NotifyBackUPDataFin` keeps the pairing store across swaps — initDB's `ANDROIDAUTO_AUTH_OVER`/`ANDROIDAUTO_PAN` items ride this lane.
 - **Liveness:** `PingRequest/PingResponse` to the phone with timeout events surfaced to HMI (`notifyPingResponseTimeout`, `notifyTimeoutAoapCommandComp`, `notifyTimeoutAOAAttach`, `notifyTimeoutUsbAttach` — each n=1); `ByeByeRequest` handled cleanly.
 
+## Steering-wheel voice key → Assistant, end to end (2026-12-30)
+
+The steering-wheel *voice* button (and the phone key on the poppad) takes a fully static-proven path.
+The short version: **the physical key is delivered by the SH core over the sub-CPU lane; HMIManager is
+the single router; on the AAP wire the voice key is the `SEARCH` keycode.**
+
+1. **Origin (SH core → bus).** [NEventWatcher](NEventWatcher.md) hosts the remote-control handler —
+   `NRmtCtlHandler` (bus-registry id 8, device `RCD1:`; the device class `NRmtCtlDeviceSubCpu` says the
+   events are fed **from the SH core over the sub-CPU lane**) — and republishes `NRmtCtlEvent`/
+   `NKeyEvent`/`NRotaryCtlEvent` on the NEvent bus ([registry catalog](NSystemInfoLib.md): handler 8;
+   event 8 default-routed to `TOM.exe`, event 9 dynamic-subscribe).
+2. **UI dispatch (HMIManager).** `OnRmtCtlEvent code[%04X]` — HMIManager consumes the raw codes and
+   re-publishes per-keycode over IPI: `IPI_HMINotifyRmtCtlEvent::Set(int keycode)
+   ([IPI catalog](ipi-event-catalog.md)); AndroidAuto.exe implements the receiver side
+   (`OnIPI_HMINotifyRmtCtlEvent keycode[%d(=%08X)]`).
+3. **Selection arbitration.** While AA is the active projection (`notifyApplicationScreenStatus :
+   AndroidAuto.`, `RET_ANDROIDAUTO_SELECTED`, gated by `EBSF_fAndroidAuto__getFunctionAvailability`),
+   HMIManager calls the AA function **`EBSF_fAndroidAuto__notifyKeyEvent`** — the FDB/EBSF function bus,
+   the same framework it uses for its *native* voice recognition (`EBSF_fVR__*…`, whose consumer is the
+   in-HMIManager `VoiceManager` + VTN engine). The voice key is therefore never broadcast: the router
+   picks one target — native VR or the active projection app. AA refuses the key unless its session is
+   up (the guard pattern is spelled out in the DiPO twin: `notifyKeyEvent : m_status is not AUTH_DONE or
+   START`).
+4. **AA-internal hop.** `UI_AndroidAutoService::notifyKeyEvent` (the EBSF entry) → `NotifyKeyEvent`
+   object (get/set + `DoAction` — posted into the app's event loop) →
+   `AndroidAutoAppEventHandler::OnNotifyKeyEvent` → `AndroidAutoAppUserInput::notifyKeyEvent`
+   (`[Reciver][reportKey]`; parses `type` + `press_type`) →
+   `AndroidAutoAppController::notifyKeyEvent` → adapter.
+5. **Wire (AAP).** At session start the head unit binds its keys with `KeyBindingRequest` — keycodes
+   `SEARCH/MEDIA_PLAY/MEDIA_PAUSE/MEDIA_PLAY_PAUSE/MEDIA_PREVIOUS/MEDIA_NEXT/ENDCALL` (§projection
+   protocol vocabulary); **voice/Assistant = `SEARCH`**. Each press is an `InputReport` carrying
+   `KeyEvent{key, isDown, timeStamp}` (exe trace `[timeStamp=%llu, button=%d, isDown=%d]`) on the TLS
+   channel — the phone starts Assistant.
+6. **Return trip (voice session).** The phone opens/closes the session with `VoiceSessionNotification` →
+   `AndroidAutoAppControllerCallbacks::voiceSessionNotificationCallback` →
+   `AndroidAutoAppAudioVoiceSession` + `AndroidAutoAppAudio::requestAcquireResource`
+   (IPI_ResourceManager `usageGuid:SPEECH` — `VOICE STATE_GAIN request get speech(mute:unmute)`), mic
+   via `AndroidAutoWaveIn` ("Voice Input") with echo canceler + `IoCtrlStartServerVr` (§video & audio
+   already covers the plumbing). Session status fans out:
+   `internalUpdateVoiceRecongnitionStatus` → `UI_AndroidAutoService::updateVoiceRecongnitionStatus` →
+   `[Chart][NOTIFY_DIM_VOICE_RECOGNITION_INFO_UPDATE_EVENT]` → cluster assistant indicator
+   (`notifyDimVoiceRecognitionInfoUpdate` on the HMI side); UI queries ride
+   `EBSF_fAndroidAuto__getVoiceRecognitionStatus`. STOP releases the resources.
+
+**Homebrew corollary:** a third-party projection host needs exactly two handles on this lane — receive
+`IPI_HMINotifyRmtCtlEvent` (or expose an FDB function the router calls) and publish selection state so
+the router hands it the key — the same two surfaces OEM AA and DiPO use. What remains numeric: the
+SWS-code → (native VR | projection app) decision table lives inside HMIManager's dispatcher; the
+routing *structure* is strings-proven, the exact code values are IDA work (OQ 8).
+
+
 ## iAP/CarPlay boundary (where each projection stack terminates)
 
 | Concern | CarPlay | Android Auto |
@@ -163,7 +214,10 @@ So: **two stacks share the MFi silicon and the DShow registry layout, but are ot
 5. `ANDROIDAUTO_PAN` (FDB): does tethering state actually traverse AA or only HMI? No PAN-related strings in the AA binaries themselves.
 6. `mGalReceiver` GAL version/capability string exchange (`setHeadUnitInfo` content) — what the phone learns; only matters if impersonating.
 7. `UI_AAP.LOG` + `DRV_AOAP.LOG` (aoap.dll, u16) locations on disk — find at runtime for the cleanest capture point.
+8. HMIManager RmtCtl dispatch table: SWS code values → target choice (native VR vs `EBSF_fAndroidAuto__notifyKeyEvent` vs other apps) — routing structure proven by strings 2026-12-30, the numeric map un-extracted.
 
 ## Evidence log (dated, append-only)
 
 - 2026-12-28 — first report (agent A, W5). pefile census: exe 2,783 imp/14 DLLs (NDeviceLib 1,633, IPILib 745), 74 template exports; adapter 220 imp/6 DLLs, 20 exports (full list in §Interface). OpenSSL + COREDLL ordinal imports resolved against the unit's own `libeay32/ssleay32` (re-carved from `DSK0.img` via `w7_install/carve_apl.py`; 1,232,896/275,968 B — present at APL root, previously un-carved) and ROM `coredll.dll` (2,193 named exports) — `TLSv1_2_client_method`/`X509_verify_cert`/memory-BIO client auth model; MFi ATC register strings; AOAP driver (`aoap.dll` AOAP-01.02.13) IOCTL/event surface; `AOA1:` handle. Startup.exe launch strings; `NATIVE_MANIFEST.ini` identity (ID 38/fn 96); initDB.dat FDB catalog entries; user.hv/default.hv GUID walk `SourceFilter\AndroidAuto → C3521B89… → DefaultAAP H264 Source → AAPSourceFilter.dll` (vs CarPlay `→ C524D951… → Symbio H264 Source`). Protobuf schema dump (~150 message/service names). IDA (adapter .i64 saved): `169.254.123.15` → `ReportDataForUDP` UDP :4000/4001 send path. All cited strings byte-counted in-file (ASCII+UTF-16LE); credential blob offsets noted, contents not extracted. Provenance correction: `AndroidAuto.exe` is **APL-only** (absent from RAMIMAGE/SWDL module banks — earlier tasking note wrong).
+
+- 2026-12-30 — §voice-key section: chain proven from strings — NEventWatcher `NRmtCtlDeviceSubCpu` (handler 8) → HMIManager sole router (`OnRmtCtlEvent code[%04X]`; IPI republish `IPI_HMINotifyRmtCtlEvent::Set(int)`) → `EBSF_fAndroidAuto__notifyKeyEvent` while AA selected (availability/auth gated) → exe `UI_AndroidAutoService::notifyKeyEvent` → `NotifyKeyEvent::DoAction` → `AndroidAutoAppEventHandler::OnNotifyKeyEvent` → `AndroidAutoAppUserInput` `[Reciver][reportKey]` → `AndroidAutoAppController` → AAP `KeyEvent{key,isDown,timeStamp}`; binding set incl. `SEARCH` = Assistant trigger; `VoiceSessionNotification` return trip (SPEECH resource, `NOTIFY_DIM_VOICE_RECOGNITION_INFO_UPDATE_EVENT`, `getVoiceRecognitionStatus` query). OEM spellings (`Recongnition`, `[Reciver]`) kept verbatim from the binaries.

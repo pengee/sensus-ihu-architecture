@@ -101,7 +101,7 @@ Confirmed by owner-class strings adjacent to the device token [analysis: string 
 | `WID1:`, `WID2:`, `WOD1:` | `NSoundHandler` wave paths (near "Voice Input"/"DVD Input"/"Compress Audio Output" labels) | **W6**: wave-in/out endpoints; labels decoded (`WID1:`="Voice Input" ASR/HFP capture, `WOD1:` carries the logical-bus out labels) — [media & graphics §Audio](../media-graphics.md) |
 | `vGPS1:` | `NGPSDataReceiver` | **virtual GPS** device: raw ephemeris/iono/fw aggregated and rebroadcast |
 | `TPL1:` | `NTouchPanelSharedMemMng` (`Shared mem open error`) | touch panel, via shared memory + `EventObjectTouch` |
-| `RCD1:` | `NRmtCtlHandler` (+TouchPanel) | remote-control (Sensus poppad/keypad) device |
+| `RCD1:` | `NRmtCtlHandler` (+TouchPanel) — device class `NRmtCtlDeviceSubCpu`: fed from the SH core | remote-control (Sensus poppad/keypad + steering-wheel keys); app-side routing incl. the voice key → [AndroidAuto §voice key](AndroidAuto.md#steering-wheel-voice-key-assistant-end-to-end-2026-12-30) |
 | `UIO1:` | `NInternetNetworkAdapterThread` (`IOCTL_NDISUIO_REQUEST_NOTIFICATION`) | NDIS user-I/O: adapter change monitor (sees `BTCENDIS1`) |
 | `DIG1:` | `NDiagHandler` | diagnostic device (`DIAG_DEVICE_NAME` from the handler info table) |
 | `SRD1:` (*) | near `CarSigHandler`/BT SPP | **W6: not audio, not CarSig** — the `NSensorHandler` sensor-data device: labels `SRD_RecvEvent`/`SRD_TemperatureEvent`/`SRD_Gyro_TemperatureEvent`/`SRD_STORE_DATA` ([media & graphics §Audio table](../media-graphics.md#audio)) |
