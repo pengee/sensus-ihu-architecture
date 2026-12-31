@@ -91,7 +91,7 @@ Remaining runtime unknowns are therefore only: (a) whether **HMIManager** gates 
 
 ## Open questions
 
-1. **Theme write path** — themes live on the app-bank FATs (p2/p3); no homebrew lane is proven for writing files there (QtArbiter deploys elsewhere, VBFs write frame regions). Candidates to evaluate: the `MapUpdate` channel (OEM large-content delivery to Navi storage) and any theme re-read from user-writable storage — the gate for a community theme pack.
+1. **Theme write path** — themes live on the app-bank FATs (p2/p3); no homebrew lane is proven for writing files there (QtArbiter deploys elsewhere, VBFs write frame regions). Candidates to evaluate: the `MapUpdate` channel (OEM large-content delivery to Navi storage) and any theme re-read from user-writable storage — the gate for a community theme pack. *MapUpdate evaluated 2026-12-30: not the theme transport (targets the map volume), but proves the \HDD volumes are ordinary RW-flagged FAT mounts and supplies the installer pattern — see [MapUpdate](MapUpdate.md#verdict-for-the-theme-pack-question-oq-47); remaining gate is the runtime mount state of the app bank + re-read timing.*
 
 2. **Wire encoding internals** — what `EncodeData` produces byte-wise and what the `Enc` update variants add on top; full per-zone operation-id table (only the `0xA01/0xA04/0xA05` exchange cases and the u16-BE-at-+2 placement are proven). Bench work — a car-side capture would shortcut it. *(bench)*
 3. **INAP375T's live role** — with content proven on TCP, what (if anything) the APIX2 serializer still carries is open; kernel/OAL material or a link capture would settle it.

@@ -83,6 +83,7 @@ nav:
           - iccom_if: modules/iccom_if.md
           - IPILib: modules/IPILib.md
           - MmngrDrv: modules/MmngrDrv.md
+          - MapUpdate: modules/MapUpdate.md
           - NDeviceLib: modules/NDeviceLib.md
           - NEventBaseLib: modules/NEventBaseLib.md
           - NEventWatcher: modules/NEventWatcher.md
