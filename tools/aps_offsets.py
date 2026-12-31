@@ -126,7 +126,7 @@ def analyze(code, va):
 
 def main():
     dll, repo = sys.argv[1], sys.argv[2]
-    pe = pefile.PE(dll, fast_load=True)
+    pe = pefile.PE(dll, fast_load=True, max_symbol_exports=0x100000)
     pe.parse_data_directories(directories=[
         pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"]])
     data = pe.get_memory_mapped_image()

@@ -5,7 +5,7 @@ import sys, pefile
 for path in sys.argv[1:]:
     print("=" * 20, path.split("\\")[-1].split("/")[-1])
     try:
-        pe = pefile.PE(path, fast_load=True)
+        pe = pefile.PE(path, fast_load=True, max_symbol_exports=0x100000)
         pe.parse_data_directories(directories=[
             pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_EXPORT'],
             pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])

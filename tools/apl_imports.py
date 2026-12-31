@@ -294,7 +294,7 @@ def scan(path):
         dom = m.group(1).decode()
         if dom not in IPI_SKIP:
             r["domains"].add(dom)
-    pe = pefile.PE(data=data, fast_load=True)
+    pe = pefile.PE(data=data, fast_load=True, max_symbol_exports=0x100000)
     pe.parse_data_directories(
         directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     for ent in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):

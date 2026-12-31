@@ -1,7 +1,7 @@
 # System exports overview — all ROM modules
 
 ??? warning "Generated file — do not edit by hand"
-    Regenerate: `python tools/sdk_sweep.py . ihu-dump-analysis/out/RAMIMAGE/modules --overview docs/reference/system-overview.md --defs-dir sdk/def` (generated 2026-12-30T18:47:41Z).
+    Regenerate: `python tools/sdk_sweep.py . ihu-dump-analysis/out/RAMIMAGE/modules --overview docs/reference/system-overview.md --defs-dir sdk/def` (generated 2026-12-31T03:58:43Z).
 
 Machine-truth export surface of every RAMIMAGE module, enumerated from the PE export directory (names only, MSVC-demangled for class counting; **no code**). This is the accuracy ground-truth table for the module reports, and the index of what the `sdk/def/` link kit covers. Columns: **named** = exports with a name; **C++** = MSVC-decorated; **C** = undecorated; **ord** = ordinal-only (unnamed); **cls** = distinct demangled classes; **inv** = the count in `inventory.py` (a ✗ mismatch is a flag, usually a counting difference).
 
@@ -60,7 +60,7 @@ Machine-truth export surface of every RAMIMAGE module, enumerated from the PE ex
 | `HMIManager` | app-shell | 23 | 20 | 3 | 0 | 1 | 23 | `NIPodTList<>` |
 | `HMI_TTSUtility` | misc | 64 | 64 | 0 | 0 | 8 | 64 | `NIPodTList<>`, `VOM_TTSUtilIpiCompDataInfoObjList`, `VOM_TTSUtility`, `VOM_TTSUtilIpiCompDataInfoObjListIterator` |
 | `INIT` | misc | 4 | 0 | 4 | 0 | 0 | 4 | — |
-| `IPILib` | ipc-bus | 8192 | 8192 | 0 | 1662 | 2053 | 9854 | `IPI_HMIManager`, `IPI_HMIRequestEventReceiver`, `IPI_VoiceMessage`, `IPI_CommunicatorExtIF` |
+| `IPILib` | ipc-bus | 11280 | 11280 | 0 | 0 | 2246 | 11280 | `IPI_HMIManager`, `IPI_Telematics`, `IPI_Navi`, `IPI_Diag` |
 | `JITDbgrDLL` | misc | 3 | 0 | 3 | 0 | 0 | 3 | — |
 | `JITDbgrEXE` | misc | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | `LGD` | misc | 10 | 0 | 10 | 0 | 0 | 10 | — |
@@ -77,7 +77,7 @@ Machine-truth export surface of every RAMIMAGE module, enumerated from the PE ex
 | `MicroDVDParser` | media | 4 | 0 | 4 | 0 | 0 | 4 | — |
 | `MmngrDrv` | misc | 10 | 0 | 10 | 0 | 0 | 10 | — |
 | `MmngrIF` | misc | 2 | 0 | 2 | 0 | 0 | 2 | — |
-| `NDeviceLib` | platform-lib | 8192 | 8192 | 0 | 1257 | 1808 | 9449 | `NIPodTList<>`, `NDiskPlayer`, `NIPodEventCallback`, `NSiriusRadioSystem` |
+| `NDeviceLib` | platform-lib | 9449 | 9449 | 0 | 0 | 1865 | 9449 | `NIPodTList<>`, `NDiskPlayer`, `NMonitorSystem`, `NTelephoneSystem` |
 | `NEventBaseLib` | ipc-bus | 464 | 464 | 0 | 0 | 83 | 464 | `NHandlerBase`, `NEventHandler`, `NEventTransmitter`, `NProcFuncProxy` |
 | `NEventWatcher` | ipc-bus | 30 | 30 | 0 | 0 | 2 | 30 | `NIPodTList<>`, `NIPodTListIterator<>` |
 | `NInputMethod` | input | 105 | 105 | 0 | 0 | 13 | 105 | `NInputMethodInternal`, `NimFindResultList`, `NInputMethod`, `NimFindResultListIterator` |

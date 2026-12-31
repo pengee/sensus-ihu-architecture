@@ -59,7 +59,7 @@ def importers_of(modules, target):
 
 def fat_imports(path):
     import pefile
-    pe = pefile.PE(path, fast_load=True)
+    pe = pefile.PE(path, fast_load=True, max_symbol_exports=0x100000)
     pe.parse_data_directories(
         directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
     names = set()

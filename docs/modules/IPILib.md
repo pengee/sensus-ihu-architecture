@@ -6,7 +6,7 @@
 
 ## Role
 
-**IPI = Inter-Process Interface** (Nokia-platform naming): the platform-wide **typed event-object bus** — 8,192 named exports / 1,028 classes / 39 domains (see [generated catalog](ipi-event-catalog.md)). It is *not* an inter-core channel despite the name — the SH-core hop is ICCom ([report](iccom_if.md)). [analysis]
+**IPI = Inter-Process Interface** (Nokia-platform naming): the platform-wide **typed event-object bus** — 11,280 named exports / 1,028 classes / 39 domains (see [generated catalog](ipi-event-catalog.md)). It is *not* an inter-core channel despite the name — the SH-core hop is ICCom ([report](iccom_if.md)). [analysis]
 
 ## Transport (proven)
 
@@ -31,3 +31,4 @@ IPILib imports from [NEventBaseLib](NEventBaseLib.md): `NProcMsgForwarder` (`Con
 ## Evidence log
 
 - 2026-12-28 — transport confirmed via imports; catalog generator built; domain taxonomy published.
+- 2026-12-31 — **export census corrected (issue #3, credit daifuku-labs)**: this dossier's 8,192-name figure was pefile's default `MAX_SYMBOL_EXPORT_COUNT` cut, not the module's real surface. Raw export directory + raised cap: **11,280 named / 0 ordinal-only** (the previous '1,662 ordinal-only' were cut names). Class count 1,028 unchanged (ctors sort first, so every class was already visible) — what the cut hid were *methods*: sender (static) functions **367 -> 854**, the whole P-Z range (`Request*`/`Set*`/`Send*`/`Update*`). Catalog + defs regenerated with `max_symbol_exports=0x100000` in every `pefile.PE()` call; cross-checked against the reporter's independent bench (IHU 3.2 JP-market 2020 S60: same truncation signature).

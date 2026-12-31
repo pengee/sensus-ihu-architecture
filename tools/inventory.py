@@ -63,7 +63,7 @@ def sha12(path):
 def pe_info(path):
     info = {"imports": [], "exports": [], "export_count": 0, "pe": False}
     try:
-        pe = pefile.PE(path, fast_load=True)
+        pe = pefile.PE(path, fast_load=True, max_symbol_exports=0x100000)
         pe.parse_data_directories(directories=[
             pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXPORT"],
             pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])

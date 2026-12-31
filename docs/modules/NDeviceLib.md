@@ -4,7 +4,7 @@
 **Buckets:** ipc-bus / vehicle-data — **Present in:** RAMIMAGE ☑ / SWDL ☑
 **Evidence base:** IHU 3.2, RAMIMAGE bank A; exports, import table, string sweep 2026-12-28 (wave **W3**).
 
-**Interface reference:** the full export/link surface for `NDeviceLib` (oversized — 8,192 named) is the def-only entry in the [System Interface Reference](../reference/index.md) (`sdk/def/NDeviceLib.def`).
+**Interface reference:** the full export/link surface for `NDeviceLib` (oversized — 9,449 named) is the def-only entry in the [System Interface Reference](../reference/index.md) (`sdk/def/NDeviceLib.def`).
 
 ## Role
 
@@ -66,3 +66,4 @@ An app can create its own `NSubCpuEventCallback`-derived sink via this DLL — t
 - 2026-12-28 — (W4) transport gap closed at the M-CPU side via [NEventWatcher](NEventWatcher.md): `SUB1:/SUB2:/IPC1:`+LVDS lanes, `NSUBCPU_RCV_EVENT_NAME_2`, `SUB2:`↔`SUBCPU_SCIF` Index=2; WLAN mislabel corrected.
 
 - 2026-12-30 — framing decoded from `NSubCpuCmdEvent` (ctor/Pack/GetLogData/DoAction), proxy `NSubCpuHandler` + `_StartEvent` announcement from `NDeviceLibInitializer::Initialize`; envelope shape from the `SendCmd` engine.
+- 2026-12-31 — export census corrected (issue #3, credit daifuku-labs): real surface is **9,449 named / 0 ordinal-only** (previously '8,192 + 1,257 ordinal-only' — pefile export-name cap; the 'ordinal-only' were cut names). Def + system-overview regenerated accordingly; class count 1,808 -> 1,865.

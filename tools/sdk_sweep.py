@@ -7,6 +7,10 @@ lists all modules; DEFS are emitted for modules with named exports unless they
 match the exclusion regex (stock Windows CE / third-party OSS that a dev gets
 from the real SDK or SasdallasSensusSDK, not from us).
 
+NOTE: every pefile.PE() call in tools/ passes max_symbol_exports=0x100000 -- pefile's default
+8192 cap SILENTLY truncates large export tables (names past the cap resurface as ordinal-only;
+issue #3 / 2026-12-31). Keep the kwarg when adding new readers.
+
 Usage:
   python tools/sdk_sweep.py REPO MODULES_DIR \
       --overview docs/reference/system-overview.md \

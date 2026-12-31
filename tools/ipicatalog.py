@@ -121,7 +121,7 @@ class ClassInfo:
 
 
 def parse_exports(path):
-    pe = pefile.PE(str(path), fast_load=True)
+    pe = pefile.PE(str(path), fast_load=True, max_symbol_exports=0x100000)
     pe.parse_data_directories(directories=[
         pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_EXPORT']])
     raw = pe.DIRECTORY_ENTRY_EXPORT.symbols

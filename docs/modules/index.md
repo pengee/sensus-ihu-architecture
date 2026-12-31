@@ -1,7 +1,7 @@
 # Module index
 
 ??? warning "Generated file — do not edit by hand"
-    Regenerate: `python tools/inventory.py <extract-dir> .` (`generated 2026-12-28T23:35:19Z`). Buckets are heuristic triage; reports override.
+    Regenerate: `python tools/inventory.py <extract-dir> .` (`generated 2026-12-31T03:55:45Z`). Buckets are heuristic triage; reports override.
 
 Evidence base: IHU 3.2 full eMMC capture, RAMIMAGE bank A unless noted.
 ¹ First 12 hex chars of the file's SHA-256 (full hashes in the local JSON inventory).
@@ -437,7 +437,7 @@ Evidence base: IHU 3.2 full eMMC capture, RAMIMAGE bank A unless noted.
 
 | Module | KiB | sha256¹ | Imports | Exps |
 |---|---:|---|---:|---:|
-| `IPILib.dll` | 1,708 | `89b5f19517df` | 3 | 9854 |
+| `IPILib.dll` | 1,708 | `89b5f19517df` | 3 | 11280 |
 | `NEventBaseLib.dll` | 104 | `87fbe4b6feec` | 3 | 464 |
 | `NEventWatcher.exe` | 7,156 | `a948c274d567` | 20 | 30 |
 | `iccom_if.dll` | 16 | `a138b19e89ac` | 1 | 5 |
