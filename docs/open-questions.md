@@ -51,7 +51,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 20. **Remaining:** ACL enforcement beyond the sanctioned `IPI_BT` request/event surface *(runtime)*. Settled: surface = `IPI_BT` request set (pairing/PBAP/MAP/AVP/talking-mode/interference) + `NBT*` events; data links via CommManager `RequestDataProfileConnect@IPI_BT` (DUN/PAN); direct `BTAPI4` shares the single stack instance ([NEventWatcher](modules/NEventWatcher.md#homebrew-notes)) → [Connectivity §Bluetooth](connectivity.md#bluetooth).
 21. **Remaining (runtime/bench):** non-CarPlay function-mode flip (→ OQ40); ECM-dongle enumeration. Settled (static, W5+W6): both directions provisioned — host class drivers (`usbecm`/`usbncm`/`usbacm_rndis`, `DeviceArrayIndex=2`) + CDC-NCM **gadget** (`ufncdcncm.dll`, `FNCM1:`, `FNCMVA1`; `HsUsbFnInterruptEvent` = optional registry name, unset in all factory hives) → [Connectivity §USB networking](connectivity.md#usb-networking); the flip = `IOCTL_URS_SWITCH_CONTROLLER_TO_FUNCTION` on `URS1:`, production consumers only `usbehid.dll` (CarPlay-gated) + `ufnipod.dll` → [USB stack](usb-stack.md).
 22. **Remaining:** dump the NOR area first *(runtime/dump → OQ14)*. Settled: workshop WLAN chain narrowed to APS `GetWLANWorkshopMode`/`GetDACMode` + PIN gate (`OnRequestWlanAccessRightPinCode`) + TEM events `WorkshopWlanDetected`/`ConnectWorkshopWlan` + `UI_WLAN_SECURE` reference in `WLAN.exe` → [Connectivity §WLAN](connectivity.md#wlan).
-23. USB zero-code tests: hub + 2 sticks count `\UH*` mounts; pad in session *(runtime)* — W6 spec with expected outcomes in [USB stack §Homebrew notes](usb-stack.md#homebrew-notes) (feeds OQ41/42).
+23. **Remaining:** `\UH*` volume *numbering* with multiple volumes *(runtime)* — pad + hub + stick coexistence answered 2026-12-30 (with the sensus-gamepad client) → [USB stack §Gamepad lane](usb-stack.md#gamepad-lane-the-loadclients-extension-in-practice-2026-12-30); feeds OQ42.
 36. Bonjour reachability: how do M-CPU `_airplay._tcp`-class advertisements (mdns.exe 1.0d1) surface to phones on the VCM/TEM-hosted AP; which interface(s) does mdns bind *(runtime capture during wireless CarPlay)* → [Connectivity](connectivity.md#discovery)
 37. WFP client interaction: CommManager (70 `CommFW` filters, callout+sublayer) vs NEventWatcher (provider contexts) — live per-interface filter dump *(runtime; pairs with the bfe/fwpuclnt static verdict)* → [Connectivity](connectivity.md#firewall-reality)
 38. TEM UDP protocol: map `IPCommandBus.ini` opcodes (0x0104…0x0B05) to the 86 `Telem_*Cmd` classes — static pass on the `Telem_AbstructCmd` codec → [Connectivity](connectivity.md#telematics)
@@ -59,7 +59,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 ## USB stack (new from W6)
 
 40. Who flips the port for a **non-CarPlay** function session? The NCM gadget has no `URS1:` consumer — production flip is CarPlay/iPhone-triggered (`usbehid.dll`/`ufnipod.dll`); candidates for other sessions: service tooling, workshop flow, or piggy-backing. Test: log `CreateFile("URS1:")` + `IOCTL_URS_*` during iPhone/CarPlay attach and a workshop session *(runtime)* → [USB stack](usb-stack.md).
-41. Pad runtime confirmation: class-3 → `UsbDummyClient` is the static verdict; confirm enumeration + absence of any input surface, and probe runtime-registered custom client feasibility *(bench, one hub + one pad)* → [USB stack §HID verdict](usb-stack.md#hid-verdict-why-there-is-no-gamepad-lane).
+
 42. `\UH` numbering semantics (`UH10…UH90` two-digit roots) + which code performs the mount given `AutoMount=0` on the USB profile *(runtime trace, one stick)* → [USB stack §storage](usb-stack.md#storage-mounts-uh-naming-no-autoplay).
 43. Accessory identities: what physical devices are `0x06D3:0x6010` (ODPClass/`VUC_*`) and `0x0424:0x2510` (flexconnect/`URS2:`) — dock interface box / SMSC hub on the console? Determines real port map + hub power budget *(bench + photos)* → [USB stack](usb-stack.md).
 
@@ -84,7 +84,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 Collapsed one-liners — the full answers live on the linked pages.
 
-??? success "Resolved (12)"
+??? success "Resolved (13)"
     1 · 2026-12-29 · live fuel level does not exist on the IHU — `AE99 FuelLevelIndication` is a flag, not a level; range proxy `B38E DistanceToEmpty` → [vehicle data](vehicle-data.md#community-message-table)
     6e · 2026-12-28 · `tools/hive_strings.py` does a full structural WEC7 hive walk (key tag `0xC000`, value tag `0xD000`), 106 driver entries + class-driver location → [driver registry](modules/driver-registry.md)
     9b · 2026-12-29 · APL partition fully inventoried (34 EXEs + Qt5 runtime, sha256'd) + mystery verdicts (`ADB`=Address-Book DB, `TOM`=Tiny Output Manager/Resona DSP, `DiPO`=Apple MFi mirroring, `customizedMalloc`=WebKit-family shim) → [APL import map](modules/apl-imports.md)
@@ -97,3 +97,4 @@ Collapsed one-liners — the full answers live on the linked pages.
     26 · 2026-12-29 · any process can post `IPI_DiagUdsEvent`/`RequestUds` (no ACL, no caller check); scope = IHU virtual ECU (~290 handlers) + 14-domain fan-out; download lane recovery-bank-only; 0x27 not in userland (→ OQ45) → [Diag §UDS lane](modules/Diag.md#uds-lane-answers-oq26)
     27 · 2026-12-29 · service history = per-event odometer×service-code octets `ct1–ct8` + `routing_delay_timer` in the NVM backup-area (`NBP_*`) store (item name → Diag OQ4) → [Diag](modules/Diag.md#service-history-answers-oq27)
     28 · 2026-12-29 · sensor record = UDS routine `31 01/02 DC0C` → Diag commands Navi to snapshot gyro/GPS to a tool-supplied path on the `NSensor*` fabric (format → Diag OQ6) → [Diag](modules/Diag.md#sensor-record-answers-oq28)
+    41 · 2026-12-30 · runtime-registered custom USB client works in-car — sensus-gamepad's `LoadClients` registration drives wired Xbox One pads (incl. via hub with a stick attached); direct class-3 leg mooted → [USB stack §Gamepad lane](usb-stack.md#gamepad-lane-the-loadclients-extension-in-practice-2026-12-30)
