@@ -78,7 +78,7 @@ The tracked research backlog. Rules: one line = one question; link the page it b
 
 ## Meta
 
-31. Version-drift policy: acquire a second firmware version and diff banks? (community ihu-emmc-dump captures from other cars make this feasible.) Cross-generation view (3.0/3.1 vs 3.2 deltas + detection recipe) is now tracked on its own page → [IHU Generations](ihu-generations.md); a 3.0/3.1 dump would feed both.
+31. Version-drift policy: acquire a second firmware version and diff banks? (community ihu-emmc-dump captures from other cars make this feasible.) Cross-generation view (3.0/3.1 vs 3.2 deltas + detection recipe) is now tracked on its own page → [IHU Generations](ihu-generations.md); a 3.0/3.1 dump would feed both. **First cross-build measurement 2026-12-31** (credit daifuku-labs, issue #3): a 3.2 JP bench with two OS images (2020-01-27 inactive + 2021-09-08, likely dealer update) diffed IPILib/NDeviceLib export names against our regenerated defs - market + dealer drift now quantified on the name plane (sibling 2020 builds identical in names; +47 `IPI_CamEvRecv` KR camera; +52 EA-session / -4 `NotInstApliSetting`) → [§3.2 cross-build drift](ihu-generations.md#32-cross-build-drift-2026-12-31-community-bench-cross-check).
 
 ## Resolved (archive)
 

@@ -38,6 +38,32 @@ No generation string/API was found in the 3.2 image — searches for `IhuGenerat
 
 The proven 3.2 chain (USB "Gracenote" VBF → `OTAManager` arbiter → `Diag.exe` writer — [store & install chain](store-install-chain.md)) is *assumed* common to 3.0/3.1 — the unit is field-swappable 3.0→3.2 with a VIDA market-certificate reload afterwards [community: spaycetech via aoihu `RESEARCH.md`], and the store serves per-generation packages via separate repo channels (AA+ beta repo) [community]. **None of the W4 chain internals (QtArbiter, manifest keys, whitelist) has been verified on 3.0/3.1** — treat every wiki page as 3.2-scoped until a second dump lands (OQ31).
 
+## 3.2 cross-build drift (2026-12-31, community bench cross-check)
+
+Everything above compares *generations*; this section compares **two builds of 3.2** - the first concrete second-source data anywhere on this page. The reporter of issue #3 (daifuku-labs) owns an IHU 3.2 JP-market 2020 S60 whose flash carries **two OS images**: the older side (inactive) built 2020-01-27, and a newer side built 2021-09-08 - most likely applied by a dealer update in Japan. Both sides were diffed **by export name** against this dump's regenerated `.def` files (be430ee):
+
+| module | bench build | named exports | only in bench | only in dump |
+|---|---|---|---|---|
+| `IPILib.dll` | 2020-01-27 `acefd4c54307` | 11,280 | 0 | 0 |
+| `IPILib.dll` | 2021-09-08 `c751305fae33` | 11,327 | 47 | 0 |
+| `NDeviceLib.dll` | 2020-01-27 `4d364ffc6c41` | 9,497 | 52 | 4 |
+| `NDeviceLib.dll` | 2021-09-08 `57bb4a72ea8a` | 9,497 | 52 | 4 |
+
+Every count and both name sets were re-verified against this dump's defs on 2026-12-31: all 47 IPILib-only names are absent here, all 52 NDeviceLib-only names are absent here, all 4 dump-only names are present, and 9,449 - 4 + 52 = 9,497 closes [verified].
+
+**IPILib - sibling builds, then one new family.** The 2020 bench build exports **exactly** the same 11,280 names as this dump despite different file hashes: one export surface, two separate builds. The sibling-build hypothesis (reporter's): their `AndroidAuto.exe` links at 2020-01-27 **19:25 UTC**, ours at **19:34:59 UTC** the same day with identical file size - plausibly different market/variant builds of one source revision; unproven, and labelled as such. Our side of the claim is verified here: PE timestamp `1580153699` = 2020-01-27 19:34:59 UTC, file 1,719,808 B [field: theirs / verified: ours]. The 2021 build adds **exactly one family: `IPI_CamEvRecv`** - 8 classes (singleton, `ExtIF`, message parser, request/reply/receiver pairs) and one sender function, `NotifyCameraActivationEvent(int)` [verified absent here]. In the same 2021 build their `HMIManager.exe` gains `PAC360KR` camera classes and `CamEvRecv.exe` gains strings such as `Enter Backing Event Korea` - Korean-market rear/surround-camera support. Cross-checked against this dump: zero hits for `Korea` / `PAC360KR` / `NotifyCameraActivation` in `CamEvRecv.exe` and `HMIManager.exe`, while our `HMIManager.exe` already carries the region-suffixed family `PAC360` / `PAC360_JP` - KR joined the suffix list later [verified] → [media & graphics §Camera](media-graphics.md#camera-rear-view-closes-most-of-oq25). For app developers this means **a camera-activation surface exists on the IPI bus in later 3.2 builds** and not in this dump's.
+
+**NDeviceLib - the iPod/CarPlay accessory plane grew.** The bench's two images export **identical** NDeviceLib name sets (both 9,497 - this module did not drift across their dealer update), and both differ from our 9,449 by the same 56 names:
+
+- **+52 on the bench builds**, mostly one cluster: External Accessory sessions for iPhone/iPod - 4 new classes (`NIPodEASessionDataMessage`, `NIPodEASessionSendDataMessage`, `NIPodEASessionSendDataParam`, `NIPodEASessionStatusMessage`), 3 virtual callbacks on `NIPodEventCallback` (`OnEASessionDataEvent` / `OnEASessionSendDataEvent` / `OnEASessionStatusEvent`), the submit call `NIPodSystemApdh::EASessionSendData`, plus their accessors; and on `NIPodIAppInfo`, **`MatchAction` and `SupportsCarPlay`** (get/set pairs). A per-app `SupportsCarPlay` flag in the accessory-management vocabulary fits the CarPlay-gated role-switch chain documented here → [USB stack §HID verdict & iPod lane](usb-stack.md#hid-verdict-why-there-is-no-gamepad-lane).
+- **-4 on the bench builds**: our `NIPodIAppInfo` `NotInstApliSetting` family (get/set + `NIPOD_NOT_INST_APLI_SETTING_MINUS/OVER` constants) is gone from **both** bench images. Since their 2020 side already lacks it, this half of the delta is a **market-branch** difference, not a time drift [verified from name sets].
+
+**Caveats (the reporter's own, and correct):** this is the **name plane only** - an export diff is not a code diff. A missing name does not prove the feature is absent from the binary (it can exist un-exported), and an identical name does not prove identical behavior.
+
+**Development guidance:** build against the **intersection** (this dump's surface, which the store toolchain uses) and `GetProcAddress`-probe anything build-dependent before calling it - `IPI_CamEvRecv` and `NIPodEASession*` in particular.
+
+**A/B note:** the bench unit physically carries the old and new images side by side with the older one inactive - an independent second confirmation of the A/B bank model next to this dump's own RAMIMAGE/RAMIMAGE2 + SWDL banks → [boot & OS](boot-os.md).
+
 ## Open questions (this page's backlog)
 
 1. **Exact 3.0 SoC part number** — community reports Cortex-A9-class; needs a source (forum thread/parts photo/service doc) before we print a part.
@@ -45,8 +71,10 @@ The proven 3.2 chain (USB "Gracenote" VBF → `OTAManager` arbiter → `Diag.exe
 3. Capture dumps for 3.0/3.1 (extends OQ31): the wiki's storage/boot/IPC/vehicle pages would gain a per-generation delta column; `ihu-emmc-dump` needs an A9 build.
 4. Do the install-chain processes exist on 3.0/3.1 (`QtArbiter.exe` presence, `ManifestFile.ini` handling)? Cheap first check once any 3.0 filesystem capture exists.
 5. DIM lane on 3.1; mic route per generation (analog vs digital) for voice-feature apps.
+6. Build coverage of the late surfaces: do all post-2020 3.2 dealer builds (all markets) export `IPI_CamEvRecv` / `NIPodEASession*`, and does the camera-activation sender respond on a patched unit? Decides whether either graduates from 'later build' to '3.2' (needs a third image or a car test).
 
 ## Evidence log (dated, append-only)
 
 - 2026-12-29 — page created (community request for a cross-generation developer sheet). Verified-this-pass: `r8a7790` strings in 3.2 (felic/Celan Ethernet drivers + hives); **zero** cross-generation tokens in the 3.2 bank (`IHU3.0`, `IhuGeneration`, `VDP1`, foreign R-Car parts — both encodings); `VDP1:` absence consistent with AA+'s 3.0-only decoder. All generation-history facts cited to: AA+ `docs/DETAILS.md`, ihu-emmc-dump README, aoihu `RESEARCH.md` (citing spaycetech forums), OpenIHU `carplay-fullscreen/README.md`, SensusProbe `platform_notes.md`.
 - 2026-12-30 — **Phase B inference audit**: this page's [verified] footing re-checked by a raw-file rescan (548 files: full module bank + `boot/default/user` hives, ASCII + UTF-16LE) — `r8a7790` confirmed in `celan_felic_r8a7790.dll` + `veim.dll` + `default.hv`; `SPAIHU` build banners in 47 modules; foreign tokens `r8a7791/r8a7778/r8a7793`, `IhuGeneration`, `IHU3.0`, `IHU 3.0`, `VDP1` — zero hits. The `-mcpu=cortex_a9` ABI baseline additionally verified directly against the SensusDoom toolchain (line 80: `-target thumb-windows-msvc -mcpu=cortex_a9`). No claim on this page required downgrading; one typo fixed (coverage row `FBHD` → `FGHD`).
+- 2026-12-31 - **§3.2 cross-build drift** added from the issue #3 comparison (credit daifuku-labs): two-image JP bench (2020-01-27 inactive + 2021-09-08, likely dealer update) diffed by export name against be430ee defs; every count/name-set claim re-verified against our defs + dump - sibling-build link time (19:34:59 UTC), `Korea`/`PAC360KR`/`NotifyCameraActivation` zero-hits, `PAC360`/`PAC360_JP` positive, 9449-4+52=9497 all confirmed.
