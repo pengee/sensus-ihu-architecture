@@ -20,6 +20,7 @@ The IHU homebrew community made this knowledge possible. This wiki stands on the
 | [sensus-ihu](https://github.com/sls13n/sensus-ihu) | sls13n | GraphicsLib screen capture, touch console, firewall manager utilities |
 | [Moonlight Overdrive](https://github.com/pengee/Moonlight-Overdrive) | pengee | network/firewall field measurements (PoC-0 UDP/TCP), WLAN.exe SH-core findings |
 | [sensus-apps](https://github.com/Enzo-Amorim/sensus-apps) | Enzo-Amorim | **IHU 3.2 message table** (`docs/ihu32-messages.csv` — 224 IDs, byte layouts, live-car-verified rows), MIT — the decode reference for the vehicle-data plane ([cross-check](vehicle-data.md#community-message-table)) |
+| [sensus-ihu-part-numbers](https://github.com/daifuku-labs/sensus-ihu-part-numbers) | daifuku-labs | community registry of IHU software part numbers per unit/build (CC BY 4.0) - provenance backbone for the [three-build timeline](ihu-generations.md#the-three-build-name-plane-timeline-2027-01-01) |
 
 ## Method credits
 
