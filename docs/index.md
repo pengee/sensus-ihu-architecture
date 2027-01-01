@@ -34,6 +34,10 @@ Claims on pages carry tags — `[field:]` measured on hardware, `[analysis:]` fr
 | [Module Index](modules/index.md) | all 407 ROM modules, triaged | generated; reports pending |
 | [Open Questions](open-questions.md) | the tracked research backlog | live |
 
+## Contribute data from your unit
+
+The cross-generation map is thin: 3.2 is fully dumped (this wiki's basis), 3.1 has **one** community read, 3.0 has none. The cheapest high-value contribution is a **read-only census** from your unit - [SensusProbe](https://github.com/pengee/SensusProbe) with the eMMC capture unchecked - sharing the hardware / GPU / module lines from its report. No registry values, no crash logs, no files are needed and none should be posted; the wiki describes data, it never collects it. Priorities, step-by-step submission rules, and what happens to your data: [Contributing - Submitting hardware data](contributing.md#submitting-hardware-data-census).
+
 ## Reading order
 
 For a first pass: [Boot & OS](boot-os.md) → [IPC & Buses](ipc-buses.md) → [Vehicle Data Plane](vehicle-data.md). For app developers: [App Platform & HMI](app-platform.md) and the [Sources & Credits](sources.md) SDK map. For how this knowledge is produced: [Methodology & Tooling](methodology.md).

@@ -12,7 +12,7 @@ Every nontrivial statement should carry a **tag** and read as a **status**:
 
 Status words: **proven** (direct evidence), **inferred** (reasoned from evidence), **open** (hypothesis/question). Use ISO dates (`2026-12-28`). Prefer timeless phrasing.
 
-Every page starts with an `Evidence base:` line naming the firmware/unit the claims apply to — findings for IHU 3.2 must not silently generalize to 3.0/other generations (known example: GPU differs — see [Hardware & Storage](hardware-storage.md)).
+Every page starts with an `Evidence base:` line naming the firmware/unit the claims apply to — findings for IHU 3.2 must not silently generalize to 3.0/other generations (known example: the video-decode lane - the 3.1 GPU turns out to match 3.2's generation, the decoder question is the real trap: see [IHU Generations](ihu-generations.md)).
 
 ## Page lifecycle
 
@@ -34,6 +34,28 @@ A report (`docs/modules/<name>.md`) states: role, key exports (table), named eve
 2. `python tools/check_sensitive.py` passes — no dumps, secrets, PII, disassembly-style blocks.
 3. Content policy from [Legal & Ethics](legal.md) respected.
 4. A reviewer (human or agent) checks claim tags and evidence-base headers.
+
+## Submitting hardware data (census)
+
+Measurements from a unit other than the one this wiki was dumped from are the fastest way to move it. Priorities, highest first: an **IHU 3.0** (the only generation with zero public hardware data), a **second 3.1** (the current column rests on one car), and **3.2 units from other markets** (export-surface drift between market builds is already proven on a JP bench, so hardware drift is plausible too).
+
+**What to send - the SensusProbe census** ([pengee/SensusProbe](https://github.com/pengee/SensusProbe)): the read-only inventory pass. It writes nothing and changes nothing on the unit. SensusProbe is verified on IHU 3.2 and built to the community's `cortex_a9` baseline, so it is ISA-safe on older generations, but treat any first run on an unfamiliar unit with normal care - parked car, as always.
+
+1. Install as any VBF (USB stick + Gracenote flow).
+2. In the picker, **run WITHOUT the eMMC capture** - that target's geometry is tuned to IHU 3.2 and on other generations it only burns an hour reading the wrong map. The census itself is generation-agnostic; the NOR walk is optional (its size is device-discovered).
+3. From the resulting `inventory.txt` on the stick, share exactly these parts:
+   - the **osinfo** block (version, `GetSystemInfo` values, RAM),
+   - the **volumes** list (names and states - no volume serials),
+   - the **GPU** block (GL/EGL strings, `DDI_*` module rows),
+   - **module rows** (name + size + date),
+   - the **psxgate** lines if your build ran them.
+4. Add context: model year, market, and how your tooling identifies the generation.
+
+**Do not post:** raw registry values (VIN, MACs and network identifiers live there), crash dumps or forensic artifacts, screen photos containing identifiers, or any file content beyond the lines listed above. `tools/check_sensitive.py` runs in CI; contributions containing dumps or PII get declined, not merged.
+
+**Where:** a new issue on this repo titled `census: IHU <generation>` with those lines. Hand-run measurements are equally welcome - a documented-WinCE-API read table in the style of the [3.1 field report](ihu-generations.md#ihu-31-field-report-2026-12-31) is exactly as useful, and needs no install.
+
+**What happens to it:** the data enters the [IHU Generations](ihu-generations.md) matrix with a dated `[community: ...]` credit to you, and gets cross-checked against our 3.2 dump where comparable (string byte-matches and file-size deltas catch transcription errors in both directions).
 
 ## Analysis waves
 
