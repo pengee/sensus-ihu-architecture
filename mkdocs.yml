@@ -6,6 +6,7 @@ docs_dir: docs
 
 theme:
   name: material
+  logo: assets/logo.png
   features:
     - navigation.sections
     - navigation.top
@@ -13,7 +14,8 @@ theme:
     - search.suggest
   palette:
     - scheme: default
-      primary: blue grey
+      primary: blue
+      accent: yellow
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
