@@ -7,17 +7,17 @@ Purpose: the community now builds for all three SPA-platform IHU generations, bu
 | | **IHU 3.0** | **IHU 3.1** | **IHU 3.2** |
 |---|---|---|---|
 | Vendor/build | Mitsubishi-made, swappable unit family [community: aoihu `RESEARCH.md`, spaycetech forum] | — same — | — same — [verified in dump: `C:\SPAIHU\M-CPU\…` source banners] |
-| OS | WEC7, 9″ portrait, R-Car family [community: OpenIHU `carplay-fullscreen/README.md`] | unknown (assumed same OS line) | WEC7 **build 2824** [verified] |
-| SoC (M-CPU) | "different chip" than 3.2 [community: ihu-emmc-dump README]; community reports an **ARM Cortex-A9-class** part — *exact part number pending source* | **internals unknown** [community: AA+ `docs/DETAILS.md`: "What a 3.1 has inside is not known"] | **Renesas R-Car H2 (`r8a7790`), quad Cortex-A15** — `r8a7790` driver/hive strings [verified]; A15/quad per [community: OpenIHU `toolchain.md`, SensusProbe `platform_notes.md`] |
-| Video decode (app path) | **no `libomxr_core.dll`** — a **second processor decodes**, reached via drivers **`VDP1:` + `CPM1:`**; **single client** (exclusive) [community: AA+ `docs/DETAILS.md`] | unknown — apps probe (see §detection) | user-mode **`libomxr_core.dll`**, `OMX.RENESAS.VIDEO.DECODER.H264`, ≤1080p [community: AA+ `src/video.c`; OpenIHU] — `VDP1:` **absent** from the 3.2 image [verified negative, this pass] |
+| OS | WEC7, 9″ portrait, R-Car family [community: OpenIHU `carplay-fullscreen/README.md`] | WEC7 build **2824** - identical build number to 3.2 despite provably different stacks: build number is not a generation discriminator [community: rolandwunderlich, issue #4] | WEC7 **build 2824** [verified] |
+| SoC (M-CPU) | "different chip" than 3.2 [community: ihu-emmc-dump README]; community reports an **ARM Cortex-A9-class** part — *exact part number pending source* | **Renesas R8A7790 (R-Car H2), quad Cortex-A15** - live kernel reads whose strings byte-match this dump's `nk.exe`; the 'early models are A9-class' reports do **not** describe 3.1 [community: rolandwunderlich, issue #4 → [§3.1 field report](#ihu-31-field-report-2026-12-31)] | **Renesas R-Car H2 (`r8a7790`), quad Cortex-A15** — `r8a7790` driver/hive strings [verified]; A15/quad per [community: OpenIHU `toolchain.md`, SensusProbe `platform_notes.md`] |
+| Video decode (app path) | **no `libomxr_core.dll`** — a **second processor decodes**, reached via drivers **`VDP1:` + `CPM1:`**; **single client** (exclusive) [community: AA+ `docs/DETAILS.md`] | user-mode OMX lane works: SensusCarPlay unmodified, EGLImage import of OMX buffers passes its pixel check [community: rolandwunderlich, issue #4] — `VDP1:` remains 3.0-only | user-mode **`libomxr_core.dll`**, `OMX.RENESAS.VIDEO.DECODER.H264`, ≤1080p [community: AA+ `src/video.c`; OpenIHU] — `VDP1:` **absent** from the 3.2 image [verified negative, this pass] |
 | DIM / cluster | Now-Playing **text lines accepted, picture NOT** [community: AA+ `docs/DETAILS.md`] | unknown | zone model incl. media images [verified: [DIMManager report](modules/DIMManager.md)] |
 | Mics | analog, 3-concentric [community: aoihu `RESEARCH.md`] | analog [community: aoihu `RESEARCH.md`] | **digital**, 2-wire, plug B8/B9 [community: aoihu `RESEARCH.md`; spaycetech thread has part numbers] |
 | Performance (third-party proxy) | slowest — a shipping CarPlay product claims 30 fps center / 24 fps DIM | grouped with 3.2 at 45/30 fps [community: ihudeployment product claims, relayed in aoihu `RESEARCH.md`] | 45/30 [community, same source] — "faster" also reported [community: aoihu] |
-| RAM | unknown | unknown | **2,076 MiB** [field: SensusProbe `platform_notes.md`] |
-| GPU | unknown | unknown | PowerVR **Rogue (RGX)** — proven (W6: `DDI_RGX.dll` Renesas DDK, no SGX libraries), user-mode **OpenGL ES 3.0** [verified: [media & graphics §GPU identity](media-graphics.md#gpu-identity-closes-oq15)] |
+| RAM | unknown | **2,076 MB** - identical to 3.2's field value [community: rolandwunderlich, issue #4] | **2,076 MiB** [field: SensusProbe `platform_notes.md`] |
+| GPU | unknown | PowerVR **Rogue** - `DDI_RGX.dll` present, `DDI_SGX.dll` absent; same generation as 3.2, different build (all four GPU-stack files differ in size) [community: rolandwunderlich, issue #4] | PowerVR **Rogue (RGX)** — proven (W6: `DDI_RGX.dll` Renesas DDK, no SGX libraries), user-mode **OpenGL ES 3.0** [verified: [media & graphics §GPU identity](media-graphics.md#gpu-identity-closes-oq15)] |
 | eMMC tail layout | **FGHD sound bank + ANC variant table at `0x16C000000`** — a community owner reports both, structure-identical, from their 3.0 dump (container `FGFT` end differs per unit: `0x169190A900` vs our `0x16919440C`) [community: 3.0 dump owner, 2026-12-29] | unknown | [verified: hardware & storage](hardware-storage.md) |
 | Dump/tool coverage | no **published** dump; **ihu-emmc-dump refuses it** (targets A15) [community: README] — but at least one private capture exists (the FGHD/ANC cross-check above) | no dump | **full eMMC/NOR dump** — this entire wiki [verified] |
-| Homebrew | runs the same WEC7 ARMv7 binaries (see §ABI) — AA+ ships a separate **beta repo** for non-3.2 [community: AA+ README/DETAILS] | same lane, untested | everything demonstrated (SensNES/SensNES9X on-car) [field] |
+| Homebrew | runs the same WEC7 ARMv7 binaries (see §ABI) — AA+ ships a separate **beta repo** for non-3.2 [community: AA+ README/DETAILS] | SensusCarPlay runs unmodified [community: rolandwunderlich, 2026-12-31] | everything demonstrated (SensNES/SensNES9X on-car) [field] |
 
 ## Runtime detection (the pattern AA+ actually uses)
 
@@ -27,6 +27,8 @@ No generation string/API was found in the 3.2 image — searches for `IhuGenerat
 2. Else `CreateFile("VDP1:")` → 3.0-style second-processor decoder lane (treat as **exclusive**: one client at a time — the car's own film playback collides [community: AA+]).
 3. Neither → unknown generation (likely 3.1): degrade to CPU decode or refuse video features.
 4. Correlate with `GlobalMemoryStatus` (RAM), `GetCurrentProcessorNumber` (cores), `GetSystemMetrics` (768×1024 portrait common) for logging — not for behavior [analysis: API availability; values on 3.0/3.1 unmeasured].
+
+Update 2026-12-31: **3.1 answers probe 1** - user-mode OMX confirmed working on a live 3.1 [community: rolandwunderlich, issue #4]. The probe recipe stands: 3.0 is still open, and `GetVersionEx` is not a discriminator (build 2824 on both generations, over different stacks).
 
 ## Build/ABI guidance
 
@@ -64,10 +66,36 @@ Every count and both name sets were re-verified against this dump's defs on 2026
 
 **A/B note:** the bench unit physically carries the old and new images side by side with the older one inactive - an independent second confirmation of the A/B bank model next to this dump's own RAMIMAGE/RAMIMAGE2 + SWDL banks → [boot & OS](boot-os.md).
 
+## IHU 3.1 field report (2026-12-31)
+
+The first live hardware read from any non-3.2 generation. rolandwunderlich (issue #4) read a **2018 XC90 (built February 2018; homebrew tooling identifies it as IHU 3.1)** with a small read-only app using documented WinCE APIs - no other process opened, nothing changed:
+
+| read with | answer |
+|---|---|
+| `KernelIoControl(IOCTL_PROCESSOR_INFORMATION)` | vendor `Renesas Electronics`, name `R8A7790`, core `Cortex-A15` |
+| `SystemParametersInfo(SPI_GETPLATFORMTYPE)` | `RTP0RC7790SEB00010S` |
+| `SystemParametersInfo(SPI_GETOEMINFO)` | `Renesas Electronics RTP0RC7790SEB00010S` |
+| `GetSystemInfo` | 4 cores, architecture 5, level 7, revision 2 |
+| `GetVersionEx` | WEC7.0 build **2824** |
+| `GlobalMemoryStatus` | 2,076 MB |
+
+**Verdict: 3.1 ships the same silicon as 3.2** - Renesas R-Car H2 (`R8A7790`), quad Cortex-A15, 2,076 MB. The "early models are A9-class" community reports do not describe 3.1; whether 3.0 differs is still open, and the community toolchain's `-mcpu=cortex_a9` floor remains the right build baseline regardless.
+
+Cross-checks against this dump, same pass:
+
+- **Kernel identity strings, byte-for-byte.** The extracted banks include the OS kernel itself (`nk.exe`), and its data holds `Cortex-A15`, `R8A7790` and `Renesas Electronics RTP0RC7790SEB00010S` in UTF-16 (around `0x9830`-`0x9880`) - exactly the values the reporter's 3.1 kernel returned through `IOCTL_PROCESSOR_INFORMATION` / `SPI_GETPLATFORMTYPE` / `SPI_GETOEMINFO` [verified: ours / community: their read]. These are OAL identity constants, so shared strings do not prove a shared kernel build - but they do tie both generations to the same board support package.
+- **`GetSystemInfo` four-for-four.** Our own unit's SensusProbe census reports architecture 5 / level 7 / revision 2 / 4 processors [field: `sensusprobe-20261225-225022-QF/inventory.txt`] - identical to the reporter's values, one generation apart.
+- **GPU: same generation, different build.** `DDI_RGX.dll` present and `DDI_SGX.dll` absent on both (our SGX-zero matches W6), but all four of their `\Windows` GPU-stack files differ in size from ours - `DDI_RGX` 557,056 vs 541,184, `wsegl_usermem` 24,576 vs 13,312, `libGLESv2` 634,880 vs 617,984, `libegl` 20,480 vs 9,216 - so their unit is not running our image, and the Rogue lane predates it here.
+- **Build number is not a discriminator.** Both report WEC7 build 2824 across provably different stacks: the number identifies the OS release family, not the head-unit generation. Apps that need the generation must keep probing (above).
+
+Behavioral evidence from the reporter: SensusCarPlay runs **unchanged** on the unit, and its EGLImage import of OMX buffers passes the app's own pixel check - so 3.1 carries the user-mode OMX decode lane (probe 1 in §detection), not the `VDP1:` second-processor path reported for 3.0.
+
+**Limits kept (the reporter's own):** one car; the kernel left clock speed, catalogue number and instruction set empty (our kernel carries the name strings, so that gap is kernel policy on both sides, not missing strings - hunt them in a software-release string instead); no eMMC read, unit not opened. The 3.1 column entries are `[community]`-tagged until a second unit corroborates.
+
 ## Open questions (this page's backlog)
 
 1. **Exact 3.0 SoC part number** — community reports Cortex-A9-class; needs a source (forum thread/parts photo/service doc) before we print a part.
-2. **3.1 internals** — the only generation with zero public hardware data [community: AA+]; a single `platform_notes`-style run on a 3.1 would fix this.
+2. **3.1 internals** — RESOLVED 2026-12-31 by a live single-unit read → [§3.1 field report](#ihu-31-field-report-2026-12-31). Residuals: corroboration on a second 3.1 unit; clock speed / catalogue number / instruction set came back empty from the kernel - hunt them in a software-release string instead.
 3. Capture dumps for 3.0/3.1 (extends OQ31): the wiki's storage/boot/IPC/vehicle pages would gain a per-generation delta column; `ihu-emmc-dump` needs an A9 build.
 4. Do the install-chain processes exist on 3.0/3.1 (`QtArbiter.exe` presence, `ManifestFile.ini` handling)? Cheap first check once any 3.0 filesystem capture exists.
 5. DIM lane on 3.1; mic route per generation (analog vs digital) for voice-feature apps.
@@ -78,3 +106,4 @@ Every count and both name sets were re-verified against this dump's defs on 2026
 - 2026-12-29 — page created (community request for a cross-generation developer sheet). Verified-this-pass: `r8a7790` strings in 3.2 (felic/Celan Ethernet drivers + hives); **zero** cross-generation tokens in the 3.2 bank (`IHU3.0`, `IhuGeneration`, `VDP1`, foreign R-Car parts — both encodings); `VDP1:` absence consistent with AA+'s 3.0-only decoder. All generation-history facts cited to: AA+ `docs/DETAILS.md`, ihu-emmc-dump README, aoihu `RESEARCH.md` (citing spaycetech forums), OpenIHU `carplay-fullscreen/README.md`, SensusProbe `platform_notes.md`.
 - 2026-12-30 — **Phase B inference audit**: this page's [verified] footing re-checked by a raw-file rescan (548 files: full module bank + `boot/default/user` hives, ASCII + UTF-16LE) — `r8a7790` confirmed in `celan_felic_r8a7790.dll` + `veim.dll` + `default.hv`; `SPAIHU` build banners in 47 modules; foreign tokens `r8a7791/r8a7778/r8a7793`, `IhuGeneration`, `IHU3.0`, `IHU 3.0`, `VDP1` — zero hits. The `-mcpu=cortex_a9` ABI baseline additionally verified directly against the SensusDoom toolchain (line 80: `-target thumb-windows-msvc -mcpu=cortex_a9`). No claim on this page required downgrading; one typo fixed (coverage row `FBHD` → `FGHD`).
 - 2026-12-31 - **§3.2 cross-build drift** added from the issue #3 comparison (credit daifuku-labs): two-image JP bench (2020-01-27 inactive + 2021-09-08, likely dealer update) diffed by export name against be430ee defs; every count/name-set claim re-verified against our defs + dump - sibling-build link time (19:34:59 UTC), `Korea`/`PAC360KR`/`NotifyCameraActivation` zero-hits, `PAC360`/`PAC360_JP` positive, 9449-4+52=9497 all confirmed.
+- 2026-12-31 - **§IHU 3.1 field report** (issue #4, credit rolandwunderlich): live reads from a Feb-2018 XC90 identify 3.1 as quad Cortex-A15 R-Car H2, 2,076 MB, build 2824, Rogue GPU. Cross-checked: kernel identity strings byte-match our `nk.exe` (Cortex-A15 / R8A7790 / RTP0RC7790SEB00010S, UTF-16 ~0x9830-0x9880); our unit's SensusProbe census matches their GetSystemInfo 4/4; `DDI_SGX.dll` absent both sides; all four GPU-stack file sizes differ (same generation, different build); 3.1 matrix column filled, detection + backlog item 2 updated.
