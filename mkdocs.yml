@@ -20,6 +20,8 @@ theme:
         icon: material/weather-night
         name: Switch to dark mode
     - scheme: slate
+      primary: blue
+      accent: yellow
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
