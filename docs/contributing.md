@@ -39,7 +39,7 @@ A report (`docs/modules/<name>.md`) states: role, key exports (table), named eve
 
 Measurements from a unit other than the one this wiki was dumped from are the fastest way to move it. Priorities, highest first: an **IHU 3.0** (the only generation with zero public hardware data), a **second 3.1** (the current column rests on one car), and **3.2 units from other markets** (export-surface drift between market builds is already proven on a JP bench, so hardware drift is plausible too).
 
-**What to send - the SensusProbe census** ([pengee/SensusProbe](https://github.com/pengee/SensusProbe)): the read-only inventory pass. It writes nothing and changes nothing on the unit. SensusProbe is verified on IHU 3.2 and built to the community's `cortex_a9` baseline, so it is ISA-safe on older generations, but treat any first run on an unfamiliar unit with normal care - parked car, as always.
+**What to send - the SensusProbe census** ([pengee/sensus-apps](https://github.com/pengee/sensus-apps)): the read-only inventory pass. It writes nothing and changes nothing on the unit. SensusProbe is verified on IHU 3.2 and built to the community's `cortex_a9` baseline, so it is ISA-safe on older generations, but treat any first run on an unfamiliar unit with normal care - parked car, as always.
 
 1. Install as any VBF (USB stick + Gracenote flow).
 2. In the picker, **run WITHOUT the eMMC capture** - that target's geometry is tuned to IHU 3.2 and on other generations it only burns an hour reading the wrong map. The census itself is generation-agnostic; the NOR walk is optional (its size is device-discovered).

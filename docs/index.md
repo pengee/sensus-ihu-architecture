@@ -36,7 +36,7 @@ Claims on pages carry tags — `[field:]` measured on hardware, `[analysis:]` fr
 
 ## Contribute data from your unit
 
-The cross-generation map is thin: 3.2 is fully dumped (this wiki's basis), 3.1 has **one** community read, 3.0 has none. The cheapest high-value contribution is a **read-only census** from your unit - [SensusProbe](https://github.com/pengee/SensusProbe) with the eMMC capture unchecked - sharing the hardware / GPU / module lines from its report. No registry values, no crash logs, no files are needed and none should be posted; the wiki describes data, it never collects it. Priorities, step-by-step submission rules, and what happens to your data: [Contributing - Submitting hardware data](contributing.md#submitting-hardware-data-census).
+Cross-generation map is thin: 3.2 is fully dumped (this wiki's basis). A valuable contribution would be a read-only report from your unit using [SensusProbe](https://github.com/pengee/sensus-apps), sharing only the hardware, GPU module lines. No registry values, no crash logs, and no files are needed, nor should they be posted. Priorities, step-by-step submission rules, and what happens to your data: [Contributing - Submitting hardware data](contributing.md#submitting-hardware-data-census).
 
 ## Reading order
 
