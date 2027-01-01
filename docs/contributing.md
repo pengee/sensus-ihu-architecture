@@ -41,7 +41,7 @@ Measurements from a unit other than the one this wiki was dumped from are the fa
 
 **What to send - the SensusProbe census** ([pengee/sensus-apps](https://github.com/pengee/sensus-apps)): the read-only inventory pass. It writes nothing and changes nothing on the unit. SensusProbe is verified on IHU 3.2 and built to the community's `cortex_a9` baseline, so it is ISA-safe on older generations, but treat any first run on an unfamiliar unit with normal care - parked car, as always.
 
-1. Install as any VBF (USB stick + Gracenote flow).
+1. Install from the [app store](https://github.com/pengee/sensus-apps) (or via the classic USB-stick VBF flow).
 2. In the picker, **run WITHOUT the eMMC capture** - that target's geometry is tuned to IHU 3.2 and on other generations it only burns an hour reading the wrong map. The census itself is generation-agnostic; the NOR walk is optional (its size is device-discovered).
 3. From the resulting `inventory.txt` on the stick, share exactly these parts:
    - the **osinfo** block (version, `GetSystemInfo` values, RAM),
