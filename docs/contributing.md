@@ -14,6 +14,8 @@ Status words: **proven** (direct evidence), **inferred** (reasoned from evidence
 
 Every page starts with an `Evidence base:` line naming the firmware/unit the claims apply to — findings for IHU 3.2 must not silently generalize to 3.0/other generations (known example: the video-decode lane - the 3.1 GPU turns out to match 3.2's generation, the decoder question is the real trap: see [IHU Generations](ihu-generations.md)).
 
+When referencing a unit - page, issue, or PR - name it by **model + generation** (`XC40 3.2`, `XC90 3.1`), not *my/your unit*; the units already on the map are listed in [IHU Generations §Source units](ihu-generations.md#source-units-2027-01-01).
+
 ## Page lifecycle
 
 - **Living pages** (the taxonomy pages) are consolidated knowledge; update them directly.

@@ -19,6 +19,19 @@ Purpose: the community now builds for all three SPA-platform IHU generations, bu
 | Dump/tool coverage | no **published** dump; **ihu-emmc-dump refuses it** (targets A15) [community: README] — but at least one private capture exists (the FGHD/ANC cross-check above) | no dump | **full eMMC/NOR dump** — this entire wiki [verified] |
 | Homebrew | runs the same WEC7 ARMv7 binaries (see §ABI) — AA+ ships a separate **beta repo** for non-3.2 [community: AA+ README/DETAILS] | SensusCarPlay runs unmodified [community: rolandwunderlich, 2026-12-31] | everything demonstrated (SensNES/SensNES9X on-car) [field] |
 
+## Source units (2027-01-01)
+
+Conversations between units go wrong when the units stay anonymous - "this dump" hid for a day that the XC40's flash holds **two** different installs. Convention: refer to a unit by **model + generation**, in the wiki and in issues alike, rather than *my/your unit*.
+
+| Unit tag | What it is | Role |
+|---|---|---|
+| **XC40 3.2** | penggee's 2020 XC40 | this wiki's basis dump - two install sides: side A PE 2019-02-07 (`00.88.08`), side B PE 2020-01-27 (`08.13.05`); never received the 2021 update |
+| **V90 3.2** | daifuku-labs' MY2019 (JP-market) V90 | second dumped unit; its February-2019 build anchors the name-plane timeline |
+| **S60 3.2** | daifuku-labs' bench unit (JP-market) | the original cross-check unit; carries both the May-2020 and Sep-2021 sides |
+| **XC90 3.1** | rolandwunderlich's unit, build 2824 | the live 3.1 reads - hardware, GPU stack, OMX lane |
+
+Per-unit build detail: [three-build timeline](#the-three-build-name-plane-timeline-2027-01-01); 3.1 measurements: [§3.1 field report](#ihu-31-field-report-2026-12-31). Contributors adding a unit to the map follow the same tag format (model + generation, market only if the owner chooses to state it).
+
 ## Runtime detection (the pattern AA+ actually uses)
 
 No generation string/API was found in the 3.2 image — searches for `IhuGeneration`, `IHU 3.0`, foreign R-Car part numbers (`r8a7791/7778/7793`), `VDP1` return **zero hits in all 407+ modules and hives** [verified]: the 3.2 firmware carries no cross-generation shims, so **probe, don't parse**:
