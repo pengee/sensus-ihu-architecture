@@ -6,6 +6,8 @@ Evidence base: IHU 3.2 dump study, 2026-12-29 — full-image raw sweeps (6 GiB),
 
 Every install channel — USB stick, SPA cloud OTA, workshop UDS — funnels through **`OTAManager.exe` as the arbiter** and **`Diag.exe` as the executor** that writes the eMMC. Integrity is **CRC16/CRC32 only**; gatekeeping is **version-compatibility + user consent + UDS security-access keys**. **No cryptographic verification of update payloads exists anywhere reachable in the dump** (details and sweep coverage in §Signature verdict). Crypto capability *is* present on the ROM (ARM CryptoCell lib `CRYS.dll`, `crypt32`/schannel, `libeay32`) but no install-path binary imports or links it.
 
+OTAManager's own state lives on **p1** as `\OTAManager\OTAM.dat` - the per-unit install registry (part number / package ID / display name / icon path per package, plus the purchasable map-region catalog). It accepts **synthetic part numbers**, which is how homebrew installed through the stick/store channels shows up alongside OEM apps - see [Hardware & Storage](hardware-storage.md) [verified on the XC40, 2027-01-02].
+
 ## The chain
 
 ```mermaid
